@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101522">
-<title>OUR KICKERS</title>
+<meta name="theme-color" content="#111827">
+<title>OUR KICKERS FOREVER</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#101522;
- color:#fff;
+ background:#101827;
+ color:#f8fafc;
  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;
 }
 header{
- padding:25px 20px 18px;
+ padding:25px 20px;
  background:#151d2d;
  border-bottom:1px solid #283247;
 }
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
 .logo span{color:#ff812d}
 .sub{font-size:12px;color:#9ba8bd;margin-top:6px}
-main{padding:18px 16px 100px;max-width:600px;margin:auto}
+main{padding:20px 16px 110px;max-width:600px;margin:auto}
 .card{
  background:#1b2639;
  border:1px solid #2b3850;
@@ -31,97 +31,61 @@ main{padding:18px 16px 100px;max-width:600px;margin:auto}
  margin-bottom:15px;
 }
 h2{font-size:18px;margin:0 0 15px}
-h3{font-size:14px;color:#aab7ca;margin:0 0 12px}
-.date{font-size:23px;font-weight:800;margin:8px 0}
-.orange{color:#ff812d}
-.muted{color:#9ba8bd;font-size:13px}
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
+h3{font-size:15px;margin:12px 0}
+p{color:#aab6ca;font-size:13px;line-height:1.6}
+button{
+ border:0;border-radius:11px;padding:13px 16px;
+ background:#ff812d;color:#fff;font-weight:800;
+ font-size:14px;cursor:pointer;
+}
+button.secondary{background:#34435c}
+button.danger{background:#d94b4b}
+input,select{
+ width:100%;padding:13px;margin:7px 0;
+ background:#101827;color:white;border:1px solid #39465d;
+ border-radius:10px;font-size:14px;
+}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.badge{
+ display:inline-block;padding:6px 10px;border-radius:20px;
+ background:#30415c;color:#ffb16d;font-size:12px;
 }
 .stat{
- background:#26344b;
- padding:15px 5px;
- border-radius:12px;
- text-align:center;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
 }
-.stat strong{font-size:23px;display:block}
-.stat small{color:#aab7ca}
-button{
- border:0;
- border-radius:11px;
- padding:13px 15px;
- font-size:14px;
- font-weight:700;
- cursor:pointer;
+.stat div{
+ background:#263650;border-radius:12px;padding:13px 5px;text-align:center;
 }
-.primary{background:#ff812d;color:white;width:100%}
-.secondary{background:#293950;color:white}
-button:active{opacity:.75}
-.nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:#151d2d;
- border-top:1px solid #2b3850;
- display:flex;
- justify-content:space-around;
- padding:12px 2px calc(12px + env(safe-area-inset-bottom));
- z-index:10;
-}
-.nav button{
- background:none;
- color:#8e9bb0;
- padding:5px 3px;
- font-size:11px;
-}
-.nav button.active{color:#ff812d}
-.nav span{display:block;font-size:20px;margin-bottom:4px}
-input,select{
- background:#111b2c;
- color:white;
- border:1px solid #34445c;
- border-radius:9px;
- padding:12px;
- width:100%;
- margin:6px 0 12px;
+.stat strong{display:block;font-size:22px;color:#ff9a50}
+.stat small{color:#aab6ca;font-size:11px}
+.member{
+ padding:12px 0;border-bottom:1px solid #344158;
+ display:flex;justify-content:space-between;align-items:center;
  font-size:14px;
 }
-.row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding:12px 0;
- border-bottom:1px solid #303d52;
+.member:last-child{border:0}
+.tabs{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#151d2d;border-top:1px solid #344158;
+ display:flex;justify-content:space-around;
+ padding:10px 3px 18px;z-index:10;
 }
-.badge{
- padding:6px 10px;
- border-radius:20px;
- background:#263950;
- font-size:12px;
+.tabs button{
+ background:none;color:#aab6ca;padding:8px 2px;
+ font-size:11px;flex:1;
 }
-.green{color:#55d69a}
-.red{color:#ff6666}
-.player{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:12px 0;
- border-bottom:1px solid #303d52;
-}
-.player button{padding:8px 11px}
+.tabs button.active{color:#ff812d}
+.page{display:none}
+.page.active{display:block}
+.notice{color:#ffad68;font-size:12px}
 .team{
- padding:15px;
- background:#263950;
- border-radius:12px;
- margin-bottom:12px;
+ background:#263650;border-radius:12px;padding:13px;margin:10px 0;
 }
-.team h3{font-size:17px;color:#ff812d}
-.hidden{display:none}
-.section-title{margin:20px 0 12px}
+.team h3{color:#ffad68}
+label{font-size:13px}
+.check{display:flex;gap:10px;align-items:center;padding:9px 0}
+.check input{width:19px;margin:0}
 </style>
 </head>
 
@@ -129,268 +93,323 @@ input,select{
 
 <header>
  <div class="logo">OUR <span>KICKERS</span></div>
- <div class="sub">OUR TEAM · OUR GAME · OUR RECORD</div>
+ <div class="sub">FOREVER · TOGETHER WE PLAY</div>
 </header>
 
 <main>
 
-<!-- 홈 -->
-<section id="home">
- <div class="card">
-  <h3>NEXT MATCH</h3>
-  <div class="date" id="homeDate">12월 14일 (일) 21:00</div>
-  <div class="muted" id="homePlace">송파 풋살파크 A구장</div>
-  <br>
-  <button class="primary" onclick="show('attendance')">출석 체크하기 →</button>
- </div>
+<!-- HOME -->
+<section id="home" class="page active">
 
  <div class="card">
-  <h2>이번 주 경기 현황</h2>
-  <div class="stats">
-   <div class="stat"><strong class="green" id="yesCount">0</strong><small>참석</small></div>
-   <div class="stat"><strong id="maybeCount">0</strong><small>미정</small></div>
-   <div class="stat"><strong class="red" id="noCount">0</strong><small>불참</small></div>
+  <span class="badge">OUR TEAM</span>
+  <h2 style="margin-top:15px">우리의 풋살 이야기 ⚽</h2>
+  <p>함께 뛰고, 함께 즐기고,<br>우리의 기록을 만들어 갑니다.</p>
+  <div class="stat">
+   <div><strong id="totalCount">0</strong><small>전체 회원</small></div>
+   <div><strong id="attendCount">0</strong><small>참석 인원</small></div>
+   <div><strong id="matchCount">0</strong><small>경기 기록</small></div>
   </div>
  </div>
 
  <div class="card">
-  <h2>시즌 요약</h2>
-  <div class="stats">
-   <div class="stat"><strong id="matchCount">0</strong><small>경기</small></div>
-   <div class="stat"><strong id="winCount">0</strong><small>승리</small></div>
-   <div class="stat"><strong id="winRate">0%</strong><small>승률</small></div>
-  </div>
+  <h2>📅 풋살 일정</h2>
+  <input id="gameDate" type="date">
+  <button onclick="saveDate()">일정 등록</button>
+  <p id="dateText">등록된 일정이 없습니다.</p>
  </div>
 
  <div class="card">
-  <h2>QUICK MENU</h2>
-  <button class="secondary" onclick="show('attendance')">출석관리</button>
-  <button class="secondary" onclick="show('teams')">팀 배정</button>
-  <button class="secondary" onclick="show('records')">경기기록</button>
-  <button class="secondary" onclick="show('stats')">개인통계</button>
+  <h2>⚡ QUICK MENU</h2>
+  <div class="row">
+   <button onclick="showPage('attendance')">출석 체크</button>
+   <button class="secondary" onclick="showPage('teams')">팀 편성</button>
+  </div>
  </div>
+
 </section>
 
-<!-- 출석 -->
-<section id="attendance" class="hidden">
+<!-- ATTENDANCE -->
+<section id="attendance" class="page">
  <div class="card">
-  <h2>출석관리</h2>
-  <div class="muted">이번 주 경기 참석 여부를 등록하세요.</div>
-  <br>
-  <label>경기 날짜</label>
-  <input type="date" id="matchDate" value="2026-12-14">
-  <label>경기 시간</label>
-  <input type="time" id="matchTime" value="21:00">
-  <label>경기 장소</label>
-  <input id="matchPlace" value="송파 풋살파크 A구장">
-  <button class="primary" onclick="saveMatch()">경기 일정 저장</button>
+  <h2>🙋 출석 체크</h2>
+  <p>본인 이름을 선택하고 참석 여부를 등록하세요.</p>
+  <select id="myName">
+   <option value="">이름 선택</option>
+  </select>
+  <div class="row">
+   <button onclick="setAttendance('참석')">참석</button>
+   <button class="secondary" onclick="setAttendance('불참')">불참</button>
+  </div>
  </div>
 
  <div class="card">
-  <h2>회원 출석 현황</h2>
-  <div class="stats">
-   <div class="stat"><strong id="aYes">0</strong><small>참석</small></div>
-   <div class="stat"><strong id="aMaybe">0</strong><small>미정</small></div>
-   <div class="stat"><strong id="aNo">0</strong><small>불참</small></div>
-  </div>
-  <br>
+  <h2>출석 현황</h2>
   <div id="attendanceList"></div>
  </div>
 
  <div class="card">
-  <h2>회원 추가</h2>
-  <input id="newName" placeholder="회원 이름 입력">
-  <button class="primary" onclick="addPlayer()">회원 등록</button>
+  <h2>회원 등록</h2>
+  <input id="newMember" placeholder="회원 이름 입력">
+  <button onclick="addMember()">회원 추가</button>
+  <p class="notice">최대 32명까지 등록할 수 있습니다.</p>
  </div>
 </section>
 
-<!-- 팀 배정 -->
-<section id="teams" class="hidden">
+<!-- TEAMS -->
+<section id="teams" class="page">
  <div class="card">
-  <h2>팀 배정</h2>
-  <div class="muted">참석 확정 인원을 기준으로 팀을 구성합니다.</div>
-  <br>
-  <label>팀 구성</label>
-  <select id="teamNumber">
-   <option value="2">2팀 구성</option>
-   <option value="3">3팀 구성</option>
-  </select>
-  <button class="primary" onclick="makeTeams()">팀 자동 배정하기</button>
- </div>
- <div id="teamResult"></div>
-</section>
-
-<!-- 경기기록 -->
-<section id="records" class="hidden">
- <div class="card">
-  <h2>경기기록</h2>
-  <label>경기 날짜</label>
-  <input type="date" id="recordDate">
-  <div class="stats">
-   <div><label>A팀 득점</label><input type="number" id="scoreA" value="0" min="0"></div>
-   <div><label>B팀 득점</label><input type="number" id="scoreB" value="0" min="0"></div>
-   <div><label>경기 유형</label><select id="recordType"><option>정규 경기</option><option>연습 경기</option></select></div>
+  <h2>⚽ 팀 편성</h2>
+  <p>참석자 중 함께 뛰고 싶은 팀원을 선택하세요.</p>
+  <p class="notice">희망 팀원 선택은 현재 개인 기기에서만 표시됩니다.</p>
+  <div id="teamMembers"></div>
+  <div class="row">
+   <select id="teamCount">
+    <option value="2">2팀 운영</option>
+    <option value="3">3팀 운영</option>
+   </select>
+   <button onclick="makeTeams()">팀 편성</button>
   </div>
-  <label>득점 선수</label>
-  <select id="scorer"></select>
-  <button class="primary" onclick="saveRecord()">경기 결과 저장</button>
  </div>
  <div class="card">
-  <h2>경기 기록 목록</h2>
-  <div id="recordList"></div>
+  <h2>편성 결과</h2>
+  <div id="teamResult">아직 편성된 팀이 없습니다.</div>
  </div>
 </section>
 
-<!-- 개인통계 -->
-<section id="stats" class="hidden">
+<!-- MATCH -->
+<section id="match" class="page">
  <div class="card">
-  <h2>선수별 시즌 통계</h2>
-  <div id="playerStats"></div>
+  <h2>🏆 경기 기록</h2>
+  <input id="matchTitle" placeholder="경기명 (예: 1경기)">
+  <select id="goalPlayer">
+   <option value="">득점 선수 선택</option>
+  </select>
+  <select id="assistPlayer">
+   <option value="">도움 선수 선택</option>
+  </select>
+  <select id="mvpPlayer">
+   <option value="">MVP 선택</option>
+  </select>
+  <button onclick="saveMatch()">경기 기록 저장</button>
+ </div>
+ <div class="card">
+  <h2>최근 경기 기록</h2>
+  <div id="matchList"></div>
+ </div>
+</section>
+
+<!-- RANKING -->
+<section id="ranking" class="page">
+ <div class="card">
+  <h2>🥇 PLAYER RANKING</h2>
+  <div id="rankingList"></div>
  </div>
 </section>
 
 </main>
 
-<nav class="nav">
- <button class="active" onclick="show('home',this)"><span>⌂</span>홈</button>
- <button onclick="show('attendance',this)"><span>✓</span>출석</button>
- <button onclick="show('teams',this)"><span>⚽</span>팀 배정</button>
- <button onclick="show('records',this)"><span>▤</span>기록</button>
- <button onclick="show('stats',this)"><span>♙</span>통계</button>
+<nav class="tabs">
+ <button class="active" onclick="showPage('home',this)">🏠<br>홈</button>
+ <button onclick="showPage('attendance',this)">🙋<br>출석</button>
+ <button onclick="showPage('teams',this)">⚽<br>팀 편성</button>
+ <button onclick="showPage('match',this)">📋<br>경기 기록</button>
+ <button onclick="showPage('ranking',this)">🏆<br>랭킹</button>
 </nav>
 
-<script>
-const KEY="ourKickers2027";
+<script type="module">
 
-let data=JSON.parse(localStorage.getItem(KEY))||{
- players:["김민수","박지훈","이동현","정우성","최준호","한지민"],
+// Firebase 설정
+// 아래 값은 Firebase 콘솔의 웹 앱 설정값으로 교체하세요.
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getFirestore,doc,getDoc,setDoc,onSnapshot
+} from
+"https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_STORAGE_BUCKET",
+ messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ref = doc(db,"kickers","main");
+
+let data={
+ members:[],
  attendance:{},
- records:[],
+ matches:[],
+ date:"",
  teams:[]
 };
 
-function save(){
- localStorage.setItem(KEY,JSON.stringify(data));
- render();
+let busy=false;
+
+async function save(){
+ if(busy)return;
+ busy=true;
+ try{
+  await setDoc(ref,data);
+ }catch(e){
+  alert("저장 실패: "+e.message);
+ }finally{
+  busy=false;
+ }
 }
 
-function show(id,btn){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+onSnapshot(ref,snap=>{
+ if(snap.exists()){
+  data={...data,...snap.data()};
+ }else{
+  save();
+ }
+ render();
+},error=>{
+ alert("Firebase 연결 오류: "+error.message);
+});
+
+window.showPage=function(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
  if(btn)btn.classList.add("active");
  render();
-}
+};
 
-function addPlayer(){
- let n=document.getElementById("newName").value.trim();
- if(!n)return alert("이름을 입력하세요.");
- if(data.players.includes(n))return alert("이미 등록된 회원입니다.");
- if(data.players.length>=32)return alert("회원은 최대 32명까지 등록할 수 있습니다.");
- data.players.push(n);
- document.getElementById("newName").value="";
- save();
-}
+window.addMember=async function(){
+ const name=document.getElementById("newMember").value.trim();
+ if(!name)return alert("이름을 입력하세요.");
+ if(data.members.includes(name))return alert("이미 등록된 회원입니다.");
+ if(data.members.length>=32)return alert("회원은 최대 32명입니다.");
+ data.members.push(name);
+ await save();
+ document.getElementById("newMember").value="";
+};
 
-function setAttendance(name,status){
+window.setAttendance=async function(status){
+ const name=document.getElementById("myName").value;
+ if(!name)return alert("이름을 선택하세요.");
  data.attendance[name]=status;
- save();
-}
+ await save();
+};
 
-function saveMatch(){
- let d=document.getElementById("matchDate").value;
- let t=document.getElementById("matchTime").value;
- let p=document.getElementById("matchPlace").value;
- if(!d)return alert("경기 날짜를 입력하세요.");
- localStorage.setItem("ourKickersMatch",JSON.stringify({d,t,p}));
- render();
- alert("경기 일정이 저장되었습니다.");
-}
+window.saveDate=async function(){
+ data.date=document.getElementById("gameDate").value;
+ await save();
+};
 
-function getMatch(){
- return JSON.parse(localStorage.getItem("ourKickersMatch"))||
- {d:"2026-12-14",t:"21:00",p:"송파 풋살파크 A구장"};
-}
+window.makeTeams=async function(){
+ const count=Number(document.getElementById("teamCount").value);
+ const players=data.members.filter(n=>data.attendance[n]==="참석");
+ if(players.length<count)return alert("참석 인원이 부족합니다.");
 
-function makeTeams(){
- let names=data.players.filter(n=>data.attendance[n]==="yes");
- let count=Number(document.getElementById("teamNumber").value);
- if(names.length<count*2)return alert("팀별 최소 2명 이상 참석해야 합니다.");
+ const teams=Array.from({length:count},()=>[]);
+ players.forEach((p,i)=>teams[i%count].push(p));
 
- names.sort(()=>Math.random()-.5);
- let teams=Array.from({length:count},()=>[]);
- names.forEach((n,i)=>teams[i%count].push(n));
  data.teams=teams;
- save();
-}
+ await save();
+};
 
-function saveRecord(){
- let date=document.getElementById("recordDate").value;
- let a=Number(document.getElementById("scoreA").value);
- let b=Number(document.getElementById("scoreB").value);
- let scorer=document.getElementById("scorer").value;
- if(!date)return alert("경기 날짜를 입력하세요.");
- data.records.push({
-  date,a,b,scorer,
-  type:document.getElementById("recordType").value
- });
- save();
- alert("경기 기록이 저장되었습니다.");
-}
+window.saveMatch=async function(){
+ const title=document.getElementById("matchTitle").value.trim()||"경기";
+ const goal=document.getElementById("goalPlayer").value;
+ const assist=document.getElementById("assistPlayer").value;
+ const mvp=document.getElementById("mvpPlayer").value;
+
+ if(!goal&&!assist&&!mvp)return alert("경기 기록을 입력하세요.");
+
+ data.matches.unshift({title,goal,assist,mvp,date:new Date().toLocaleDateString("ko-KR")});
+ await save();
+ document.getElementById("matchTitle").value="";
+};
 
 function render(){
- let yes=data.players.filter(n=>data.attendance[n]==="yes").length;
- let maybe=data.players.filter(n=>data.attendance[n]==="maybe").length;
- let no=data.players.filter(n=>data.attendance[n]==="no").length;
+ const members=data.members||[];
+ const attendance=data.attendance||{};
+ const matches=data.matches||[];
 
- ["yesCount","aYes"].forEach(id=>document.getElementById(id).textContent=yes);
- ["maybeCount","aMaybe"].forEach(id=>document.getElementById(id).textContent=maybe);
- ["noCount","aNo"].forEach(id=>document.getElementById(id).textContent=no);
+ document.getElementById("totalCount").textContent=members.length;
+ document.getElementById("attendCount").textContent=
+ members.filter(n=>attendance[n]==="참석").length;
+ document.getElementById("matchCount").textContent=matches.length;
 
- let m=getMatch();
- document.getElementById("homeDate").textContent=m.d+" "+m.t;
- document.getElementById("homePlace").textContent=m.p;
- document.getElementById("matchDate").value=m.d;
- document.getElementById("matchTime").value=m.t;
- document.getElementById("matchPlace").value=m.p;
+ document.getElementById("dateText").textContent=
+ data.date?"예정일: "+data.date:"등록된 일정이 없습니다.";
 
- document.getElementById("attendanceList").innerHTML=data.players.map(n=>`
- <div class="player">
- <b>${n}</b>
- <div>
- <button class="${data.attendance[n]==='yes'?'primary':'secondary'}" onclick="setAttendance('${n}','yes')">참석</button>
- <button class="${data.attendance[n]==='maybe'?'primary':'secondary'}" onclick="setAttendance('${n}','maybe')">미정</button>
- <button class="${data.attendance[n]==='no'?'primary':'secondary'}" onclick="setAttendance('${n}','no')">불참</button>
- </div></div>`).join("");
+ document.getElementById("gameDate").value=data.date||"";
 
- document.getElementById("teamResult").innerHTML=data.teams.map((team,i)=>`
+ const options='<option value="">이름 선택</option>'+
+ members.map(n=>`<option>${esc(n)}</option>`).join("");
+
+ document.getElementById("myName").innerHTML=options;
+ document.getElementById("goalPlayer").innerHTML=options;
+ document.getElementById("assistPlayer").innerHTML=options;
+ document.getElementById("mvpPlayer").innerHTML=options;
+
+ document.getElementById("attendanceList").innerHTML=
+ members.map(n=>`
+ <div class="member">
+ <span>${esc(n)}</span>
+ <span class="badge">${esc(attendance[n]||"미등록")}</span>
+ </div>`).join("")||"등록된 회원이 없습니다.";
+
+ document.getElementById("teamMembers").innerHTML=
+ members.filter(n=>attendance[n]==="참석").map(n=>`
+ <label class="check">
+ <input type="checkbox" value="${esc(n)}" class="wish">
+ ${esc(n)}
+ </label>`).join("")||"참석자가 없습니다.";
+
+ document.getElementById("teamResult").innerHTML=
+ (data.teams||[]).map((team,i)=>`
  <div class="team">
- <h3>${String.fromCharCode(65+i)}팀</h3>
- ${team.map(n=>`<div class="row">${n}</div>`).join("")}
- </div>`).join("");
+ <h3>TEAM ${i+1}</h3>
+ ${team.map(n=>`<div>${esc(n)}</div>`).join("")}
+ </div>`).join("")||"아직 편성된 팀이 없습니다.";
 
- document.getElementById("scorer").innerHTML=data.players.map(n=>`<option>${n}</option>`).join("");
+ document.getElementById("matchList").innerHTML=
+ matches.map(m=>`
+ <div class="member">
+ <div>
+ <strong>${esc(m.title)}</strong><br>
+ <small>${esc(m.date)}</small><br>
+ <small>⚽ ${esc(m.goal||"-")} · 도움 ${esc(m.assist||"-")} · MVP ${esc(m.mvp||"-")}</small>
+ </div>
+ </div>`).join("")||"경기 기록이 없습니다.";
 
- document.getElementById("recordList").innerHTML=data.records.slice().reverse().map(r=>`
- <div class="row">
- <div>${r.date}<br><small>${r.type} · ${r.scorer} 득점</small></div>
- <b>${r.a} : ${r.b}</b>
- </div>`).join("")||'<p class="muted">등록된 경기 기록이 없습니다.</p>';
+ const scores={};
+ members.forEach(n=>scores[n]={goal:0,assist:0,mvp:0});
+ matches.forEach(m=>{
+  if(scores[m.goal])scores[m.goal].goal++;
+  if(scores[m.assist])scores[m.assist].assist++;
+  if(scores[m.mvp])scores[m.mvp].mvp++;
+ });
 
- let wins=data.records.filter(r=>r.a>r.b).length;
- document.getElementById("matchCount").textContent=data.records.length;
- document.getElementById("winCount").textContent=wins;
- document.getElementById("winRate").textContent=
- data.records.length?Math.round(wins/data.records.length*100)+"%":"0%";
-
- document.getElementById("playerStats").innerHTML=data.players.map(n=>{
- let goals=data.records.filter(r=>r.scorer===n).length;
- return `<div class="row"><b>${n}</b><span class="badge">${goals}골</span></div>`;
- }).join("");
+ document.getElementById("rankingList").innerHTML=
+ members.map(n=>({name:n,...scores[n]}))
+ .sort((a,b)=>(b.goal*3+b.assist*2+b.mvp*3)-(a.goal*3+a.assist*2+a.mvp*3))
+ .map((p,i)=>`
+ <div class="member">
+ <span>${i+1}. ${esc(p.name)}</span>
+ <span>⚽ ${p.goal} · 도움 ${p.assist} · MVP ${p.mvp}</span>
+ </div>`).join("")||"등록된 회원이 없습니다.";
 }
 
-render();
-</script>
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
 
+</script>
 </body>
 </html>
