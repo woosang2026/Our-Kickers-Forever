@@ -9,534 +9,629 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#101827;
- color:#f8fafc;
+ margin:0;background:#101827;color:#f8fafc;
  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;
- padding-bottom:110px;
 }
 header{
- padding:25px 20px;
- background:#172236;
- border-bottom:1px solid #334155;
+ padding:22px 18px 16px;background:#111c2e;
+ border-bottom:1px solid #29364a;
 }
-header h1{font-size:25px;margin:0}
-header p{color:#94a3b8;margin:8px 0 0;font-size:13px}
-.container{padding:18px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#ff8b35}
+.sub{font-size:12px;color:#94a3b8;margin-top:6px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;overflow-x:auto;background:#111c2e;
+ border-top:1px solid #29364a;z-index:10;
+}
+nav button{
+ flex:1;min-width:65px;border:0;background:none;
+ color:#94a3b8;padding:13px 5px;font-size:11px;
+}
+nav button.active{color:#ff963f;font-weight:800}
 .card{
- background:#1c293e;
- border:1px solid #33445f;
- border-radius:25px;
- padding:22px;
- margin-bottom:18px;
+ background:#1b293d;border:1px solid #2c3b50;
+ border-radius:15px;padding:16px;margin-bottom:13px;
 }
-h2{font-size:22px;margin:0 0 20px}
-h3{font-size:17px;margin:15px 0}
+h2{font-size:19px;margin:5px 0 16px}
+h3{font-size:15px;margin:0 0 12px}
+.label{font-size:12px;color:#94a3b8;margin-bottom:6px}
+.big{font-size:27px;font-weight:900}
+.orange{color:#ff963f}
 input,select,textarea{
- width:100%;
- padding:17px;
- background:#101827;
- border:2px solid #384963;
- border-radius:18px;
- color:white;
- font-size:16px;
- margin-bottom:12px;
+ width:100%;padding:12px;margin:5px 0 12px;
+ border-radius:9px;border:1px solid #40516a;
+ background:#101827;color:white;font-size:14px;
 }
-textarea{min-height:90px}
+textarea{min-height:75px;resize:vertical}
 button{
- border:0;
- border-radius:18px;
- padding:16px 20px;
- font-size:16px;
- font-weight:700;
- color:white;
- background:#ff8129;
- cursor:pointer;
+ cursor:pointer;border:0;border-radius:9px;
+ padding:11px 14px;font-weight:700;font-size:13px;
 }
-button.gray{background:#35445f}
-button.red{background:#b84040}
-button.small{padding:10px 14px;font-size:13px}
-.row{display:flex;gap:10px}
+.primary{background:#ff8b35;color:#111827}
+.secondary{background:#34445b;color:white}
+.danger{background:#713b42;color:white}
+.small{padding:7px 10px;font-size:11px}
+.row{display:flex;gap:8px;align-items:center}
 .row>*{flex:1;min-width:0}
-.item{
- background:#26364e;
- border-radius:16px;
- padding:16px;
- margin:10px 0;
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.member,.item{
+ padding:12px 0;border-bottom:1px solid #34445b;
 }
-.item strong{font-size:17px}
-.sub{color:#aab8ca;font-size:13px;margin-top:6px}
-.orange{color:#ff9b50}
-.hidden{display:none!important}
-.nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- display:flex;
- justify-content:space-around;
- background:#172236;
- border-top:1px solid #384963;
- padding:12px 2px 25px;
- z-index:10;
-}
-.nav button{
- background:none;
- padding:5px 2px;
- font-size:11px;
- color:#aab8ca;
- border-radius:0;
-}
-.nav button.active{color:#ff923f}
-.nav span{display:block;font-size:22px;margin-bottom:5px}
+.member:last-child,.item:last-child{border:0}
+.muted{color:#94a3b8;font-size:12px}
 .badge{
- display:inline-block;
- padding:5px 10px;
- border-radius:10px;
- background:#35445f;
- font-size:12px;
- margin:4px;
+ display:inline-block;padding:4px 8px;border-radius:20px;
+ background:#34445b;color:#dbeafe;font-size:11px;
 }
-.stat{
- display:flex;
- justify-content:space-between;
- padding:12px 0;
- border-bottom:1px solid #384963;
+.team{
+ background:#142238;border:1px solid #43546d;
+ border-radius:12px;padding:12px;margin-bottom:10px;
 }
-.notice{color:#ffad68;font-size:13px;line-height:1.6}
+.hidden{display:none!important}
+.empty{color:#94a3b8;text-align:center;padding:20px}
+.notice{font-size:11px;color:#fbbf24;line-height:1.6}
+hr{border:0;border-top:1px solid #34445b;margin:14px 0}
 </style>
 </head>
 
 <body>
-
 <header>
-<h1>⚽ OUR KICKERS FOREVER</h1>
-<p>함께 뛰고, 함께 즐기는 우리들의 풋살</p>
+ <div class="logo">OUR <span>KICKERS</span> FOREVER</div>
+ <div class="sub">FOOTBALL · TEAM MANAGEMENT</div>
 </header>
 
-<div class="container">
+<main>
 
-<!-- 홈 -->
-<section id="home">
-<div class="card">
-<h2>⚽ OUR KICKERS FOREVER</h2>
-<p>우리 팀의 소중한 기록을 관리하는 공간입니다.</p>
-<div class="row">
-<div class="item">
-<div class="sub">전체 회원</div>
-<h2 id="homeMembers">0명</h2>
-</div>
-<div class="item">
-<div class="sub">오늘 출석</div>
-<h2 id="homeAttendance">0명</h2>
-</div>
-</div>
-</div>
-<div class="card">
-<h2>📢 팀 소식</h2>
-<div id="homeNews">등록된 소식이 없습니다.</div>
-</div>
+<section id="home" class="page">
+ <h2>TEAM DASHBOARD</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="label">TOTAL MEMBERS</div>
+   <div class="big orange" id="homeMembers">0</div>
+  </div>
+  <div class="card">
+   <div class="label">MATCHES</div>
+   <div class="big" id="homeMatches">0</div>
+  </div>
+  <div class="card">
+   <div class="label">TOTAL GOALS</div>
+   <div class="big" id="homeGoals">0</div>
+  </div>
+  <div class="card">
+   <div class="label">TOTAL ASSISTS</div>
+   <div class="big" id="homeAssists">0</div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>UPCOMING MATCH</h3>
+  <div id="upcoming" class="muted">등록된 경기가 없습니다.</div>
+ </div>
+ <div class="card">
+  <h3>TEAM STATUS</h3>
+  <div id="syncStatus" class="muted">Firebase 연결 확인 중...</div>
+ </div>
 </section>
 
-<!-- 출석 -->
-<section id="attendance" class="hidden">
-<div class="card">
-<h2>🙋 출석 체크</h2>
-<select id="attendanceMember"></select>
-<div class="row">
-<button onclick="attendance('참석')">참석</button>
-<button class="gray" onclick="attendance('불참')">불참</button>
-<button class="gray" onclick="attendance('미정')">미정</button>
-</div>
-</div>
-<div class="card">
-<h2>출석 현황</h2>
-<div id="attendanceList"></div>
-</div>
+<section id="attendance" class="page hidden">
+ <h2>ATTENDANCE</h2>
+ <div class="card">
+  <div class="label">출석 날짜</div>
+  <input type="date" id="attendanceDate">
+  <div id="attendanceList"></div>
+  <button class="primary" onclick="saveAttendance()">출석 저장</button>
+ </div>
 </section>
 
-<!-- 회원 -->
-<section id="members" class="hidden">
-<div class="card">
-<h2>👥 회원 가입</h2>
-<input id="newName" placeholder="이름">
-<select id="newPosition">
-<option value="FW 공격수">FW 공격수</option>
-<option value="MF 미드필더">MF 미드필더</option>
-<option value="DF 수비수">DF 수비수</option>
-<option value="GK 골키퍼">GK 골키퍼</option>
-<option value="멀티 플레이어">멀티 플레이어</option>
-</select>
-<button onclick="addMember()">회원 가입</button>
-<p class="notice">회원 가입 후 본인의 회원 정보를 수정할 수 있습니다.</p>
-</div>
-
-<div class="card">
-<h2>회원 명단</h2>
-<div id="memberList"></div>
-</div>
-
-<div class="card hidden" id="editBox">
-<h2>회원 정보 수정</h2>
-<input type="hidden" id="editId">
-<input id="editName" placeholder="이름">
-<select id="editPosition">
-<option value="FW 공격수">FW 공격수</option>
-<option value="MF 미드필더">MF 미드필더</option>
-<option value="DF 수비수">DF 수비수</option>
-<option value="GK 골키퍼">GK 골키퍼</option>
-<option value="멀티 플레이어">멀티 플레이어</option>
-</select>
-<button onclick="saveMember()">수정 저장</button>
-<button class="gray" onclick="closeEdit()">취소</button>
-</div>
+<section id="members" class="page hidden">
+ <h2>MEMBERS</h2>
+ <div class="card">
+  <h3>회원 등록</h3>
+  <input id="memberName" placeholder="이름">
+  <div class="row">
+   <select id="memberPosition">
+    <option value="FW">FW</option>
+    <option value="MF">MF</option>
+    <option value="DF">DF</option>
+    <option value="GK">GK</option>
+    <option value="ALL">ALL</option>
+   </select>
+   <select id="memberLevel">
+    <option value="상">상</option>
+    <option value="중">중</option>
+    <option value="하">하</option>
+   </select>
+  </div>
+  <button class="primary" onclick="addMember()">회원 등록</button>
+  <div class="notice">최대 32명까지 등록할 수 있습니다.</div>
+ </div>
+ <div class="card">
+  <h3>회원 목록</h3>
+  <div id="memberList"></div>
+ </div>
 </section>
 
-<!-- 팀 편성 -->
-<section id="teams" class="hidden">
-<div class="card">
-<h2>⚽ 팀 편성</h2>
-<select id="teamCount">
-<option value="2">2개 팀</option>
-<option value="3">3개 팀</option>
-</select>
-<button onclick="makeTeams()">팀 자동 편성</button>
-<div id="teamResult"></div>
-</div>
+<section id="teams" class="page hidden">
+ <h2>TEAM BUILDING</h2>
+ <div class="card">
+  <div class="label">팀 개수</div>
+  <select id="teamCount">
+   <option value="2">2개 팀</option>
+   <option value="3">3개 팀</option>
+  </select>
+  <button class="primary" onclick="makeTeams()">팀 자동 편성</button>
+  <button class="secondary" onclick="saveTeams()">편성 결과 저장</button>
+  <div class="notice">포지션과 실력 수준을 고려해 팀을 나눕니다. 자동 편성 결과는 직접 확인 후 저장하세요.</div>
+ </div>
+ <div id="teamResult"></div>
 </section>
 
-<!-- 희망 구성 -->
-<section id="wish" class="hidden">
-<div class="card">
-<h2>🤝 희망 팀원 구성</h2>
-<select id="wishMember"></select>
-<textarea id="wishText" placeholder="함께 뛰고 싶은 회원이나 원하는 팀 구성을 적어주세요."></textarea>
-<button onclick="addWish()">희망 구성 등록</button>
-</div>
-<div class="card">
-<h2>희망 구성 현황</h2>
-<div id="wishList"></div>
-</div>
+<section id="wish" class="page hidden">
+ <h2>PLAYER PREFERENCE</h2>
+ <div class="card">
+  <h3>함께 뛰고 싶은 회원</h3>
+  <select id="wishMember"></select>
+  <div class="muted">선호 회원은 최대 3명까지 선택할 수 있습니다.</div>
+  <div id="wishChoices"></div>
+  <button class="primary" onclick="saveWish()">선호 회원 저장</button>
+ </div>
+ <div class="card">
+  <h3>저장된 선호</h3>
+  <div id="wishList"></div>
+  <div class="notice">현재 버전은 로그인 및 서버 권한 설정 전 단계입니다. 선호 정보의 실제 비공개 보장은 아직 적용되지 않았습니다.</div>
+ </div>
 </section>
 
-<!-- 경기 -->
-<section id="matches" class="hidden">
-<div class="card">
-<h2>📋 경기 일정 등록</h2>
-<input type="date" id="matchDate">
-<input placeholder="경기 장소" id="matchPlace">
-<input placeholder="경기 내용" id="matchTitle">
-<button onclick="addMatch()">경기 등록</button>
-</div>
-
-<div class="card">
-<h2>경기 일정 및 결과</h2>
-<div id="matchList"></div>
-</div>
+<section id="matches" class="page hidden">
+ <h2>MATCH MANAGEMENT</h2>
+ <div class="card">
+  <h3>경기 등록</h3>
+  <input type="date" id="matchDate">
+  <input id="matchTitle" placeholder="경기명 (예: 정기 풋살)">
+  <input id="matchPlace" placeholder="장소">
+  <button class="primary" onclick="addMatch()">경기 등록</button>
+ </div>
+ <div class="card">
+  <h3>경기 기록</h3>
+  <div id="matchList"></div>
+ </div>
 </section>
 
-<!-- 통계 -->
-<section id="stats" class="hidden">
-<div class="card">
-<h2>🏆 개인별 통계</h2>
-<div id="playerStats"></div>
-</div>
-<div class="card">
-<h2>📊 팀 통계</h2>
-<div id="teamStats"></div>
-</div>
+<section id="stats" class="page hidden">
+ <h2>PLAYER STATS</h2>
+ <div class="card">
+  <h3>개인 기록 입력</h3>
+  <select id="recordMember"></select>
+  <select id="recordMatch"></select>
+  <div class="row">
+   <input type="number" id="recordGoals" min="0" placeholder="득점">
+   <input type="number" id="recordAssists" min="0" placeholder="도움">
+  </div>
+  <label class="muted"><input type="checkbox" id="recordMvp" style="width:auto"> MVP</label>
+  <button class="primary" onclick="addRecord()">기록 저장</button>
+ </div>
+ <div class="card">
+  <h3>개인 누적 기록</h3>
+  <div id="ranking"></div>
+ </div>
 </section>
 
-</div>
+</main>
 
-<nav class="nav">
-<button class="active" onclick="show('home',this)"><span>🏠</span>홈</button>
-<button onclick="show('attendance',this)"><span>🙋</span>출석</button>
-<button onclick="show('members',this)"><span>👥</span>회원</button>
-<button onclick="show('teams',this)"><span>⚽</span>팀 편성</button>
-<button onclick="show('wish',this)"><span>🤝</span>희망 구성</button>
-<button onclick="show('matches',this)"><span>📋</span>경기</button>
-<button onclick="show('stats',this)"><span>🏆</span>통계</button>
+<nav>
+ <button class="active" onclick="showPage('home',this)">홈</button>
+ <button onclick="showPage('attendance',this)">출석</button>
+ <button onclick="showPage('members',this)">회원</button>
+ <button onclick="showPage('teams',this)">팀 편성</button>
+ <button onclick="showPage('wish',this)">선호</button>
+ <button onclick="showPage('matches',this)">경기</button>
+ <button onclick="showPage('stats',this)">기록</button>
 </nav>
 
 <script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
-getFirestore,
-doc,
-onSnapshot,
-runTransaction
+ getFirestore, doc, onSnapshot, runTransaction
+} from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* 기존 Firebase 프로젝트 설정 */
+const firebaseConfig = {
+ apiKey:"AIzaSyCBZNwj67NUpiCckfoxlFAdfMIuTo7JD-M",
+ authDomain:"our-kickers-2027-c7e88.firebaseapp.com",
+ projectId:"our-kickers-2027-c7e88",
+ storageBucket:"our-kickers-2027-c7e88.firebasestorage.app",
+ messagingSenderId:"1079447051514",
+ appId:"1:1079447051514:web:cd429c1d17d0f71133bd43",
+ measurementId:"G-2VRGBX9ZH6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ref = doc(db,"appData","main");
+
+let data = {
+ members:[],
+ attendance:{},
+ wishes:[],
+ matches:[],
+ records:[],
+ teamAssignments:[]
+};
+
+let selectedWish = [];
+let generatedTeams = [];
+
+const today = () => {
+ const d = new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+};
+
+document.getElementById("attendanceDate").value=today();
+document.getElementById("matchDate").value=today();
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
-from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-
-const firebaseConfig={
-apiKey:"AIzaSyCBZNwj67NUpiCckfoxlFAdfMIuTo7JD-M",
-authDomain:"our-kickers-2027-c7e88.firebaseapp.com",
-projectId:"our-kickers-2027-c7e88",
-storageBucket:"our-kickers-2027-c7e88.firebasestorage.app",
-messagingSenderId:"1079447051514",
-appId:"1:1079447051514:web:cd429c1d17d0f71133bd43",
-measurementId:"G-2VRGBX9ZH6"
-};
-
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-const ref=doc(db,"appData","main");
-
-let data={
-members:[],
-attendance:{},
-wishes:[],
-matches:[],
-records:[]
-};
-
-let currentDate=new Date().toISOString().slice(0,10);
 
 function uid(){
-return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 }
 
+/* 최신 Firestore 문서를 기준으로 변경사항만 저장 */
 async function change(fn){
-try{
-await runTransaction(db,async tx=>{
-const snap=await tx.get(ref);
-let d=snap.exists()?snap.data():data;
-d={...data,...d};
-fn(d);
-tx.set(ref,d);
-});
-}catch(e){
-alert("저장 오류: "+e.message);
-}
+ try{
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);
+   const latest=snap.exists()?snap.data():{};
+   const d={
+    members:[],
+    attendance:{},
+    wishes:[],
+    matches:[],
+    records:[],
+    teamAssignments:[],
+    ...latest
+   };
+   fn(d);
+   tx.set(ref,d);
+  });
+ }catch(e){
+  alert("저장 실패: "+e.message);
+ }
 }
 
 onSnapshot(ref,snap=>{
-if(snap.exists()){
-data={...data,...snap.data()};
-render();
-}
-},err=>{
-console.error(err);
-alert("데이터 연결 오류: "+err.message);
+ if(snap.exists()){
+  data={
+   members:[],
+   attendance:{},
+   wishes:[],
+   matches:[],
+   records:[],
+   teamAssignments:[],
+   ...snap.data()
+  };
+ }
+ document.getElementById("syncStatus").textContent=
+  "Firebase 데이터 동기화 완료";
+ render();
+},error=>{
+ document.getElementById("syncStatus").textContent=
+  "연결 오류: "+error.message;
 });
 
-window.show=(id,btn)=>{
-document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-render();
+window.showPage=(id,btn)=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
 };
 
 window.addMember=async()=>{
-const name=document.getElementById("newName").value.trim();
-const position=document.getElementById("newPosition").value;
-if(!name)return alert("이름을 입력하세요.");
-if(data.members.some(m=>m.name===name))return alert("이미 등록된 이름입니다.");
-if(data.members.length>=32)return alert("회원은 최대 32명까지 등록 가능합니다.");
+ const name=document.getElementById("memberName").value.trim();
+ const position=document.getElementById("memberPosition").value;
+ const level=document.getElementById("memberLevel").value;
 
-await change(d=>{
-d.members.push({id:uid(),name,position,created:Date.now()});
-});
-document.getElementById("newName").value="";
+ if(!name)return alert("이름을 입력하세요.");
+ if(data.members.length>=32)return alert("회원은 최대 32명입니다.");
+ if(data.members.some(m=>m.name===name))return alert("이미 등록된 회원입니다.");
+
+ await change(d=>{
+  if(d.members.length>=32)throw new Error("회원은 최대 32명입니다.");
+  d.members.push({id:uid(),name,position,level});
+ });
+ document.getElementById("memberName").value="";
 };
 
-window.editMember=id=>{
-const m=data.members.find(x=>x.id===id);
-if(!m)return;
-document.getElementById("editBox").classList.remove("hidden");
-document.getElementById("editId").value=id;
-document.getElementById("editName").value=m.name;
-document.getElementById("editPosition").value=m.position;
-document.getElementById("editBox").scrollIntoView({behavior:"smooth"});
+window.deleteMember=async(id)=>{
+ if(!confirm("이 회원을 삭제하시겠습니까?"))return;
+ await change(d=>{
+  d.members=d.members.filter(m=>m.id!==id);
+  d.wishes=d.wishes.filter(w=>w.memberId!==id);
+  d.records=d.records.filter(r=>r.memberId!==id);
+ });
 };
 
-window.closeEdit=()=>{
-document.getElementById("editBox").classList.add("hidden");
+window.editMember=async(id)=>{
+ const m=data.members.find(x=>x.id===id);
+ if(!m)return;
+ const name=prompt("회원 이름",m.name);
+ if(name===null)return;
+ const position=prompt("포지션 (FW/MF/DF/GK/ALL)",m.position);
+ if(position===null)return;
+ const level=prompt("실력 수준 (상/중/하)",m.level);
+ if(level===null)return;
+ await change(d=>{
+  const target=d.members.find(x=>x.id===id);
+  if(target)Object.assign(target,{
+   name:name.trim(),position:position.toUpperCase(),level
+  });
+ });
 };
 
-window.saveMember=async()=>{
-const id=document.getElementById("editId").value;
-const name=document.getElementById("editName").value.trim();
-const position=document.getElementById("editPosition").value;
-if(!name)return alert("이름을 입력하세요.");
-if(data.members.some(m=>m.name===name&&m.id!==id))return alert("이미 사용 중인 이름입니다.");
-
-await change(d=>{
-const m=d.members.find(x=>x.id===id);
-if(m){m.name=name;m.position=position;}
-});
-closeEdit();
-};
-
-window.deleteMember=async id=>{
-if(!confirm("회원을 삭제하시겠습니까?"))return;
-await change(d=>{
-d.members=d.members.filter(m=>m.id!==id);
-});
-};
-
-window.attendance=async status=>{
-const id=document.getElementById("attendanceMember").value;
-if(!id)return alert("먼저 회원을 선택하세요.");
-await change(d=>{
-if(!d.attendance[currentDate])d.attendance[currentDate]={};
-d.attendance[currentDate][id]=status;
-});
-};
-
-window.makeTeams=()=>{
-const members=data.members.filter(m=>
-data.attendance[currentDate]?.[m.id]==="참석"
-);
-if(members.length<2)return alert("참석 회원이 부족합니다.");
-
-const count=Number(document.getElementById("teamCount").value);
-const shuffled=[...members].sort(()=>Math.random()-.5);
-const teams=Array.from({length:count},()=>[]);
-shuffled.forEach((m,i)=>teams[i%count].push(m));
-
-document.getElementById("teamResult").innerHTML=
-teams.map((t,i)=>`
-<div class="item">
-<h3>TEAM ${i+1}</h3>
-${t.map(m=>`<div>${m.name} <span class="badge">${m.position}</span></div>`).join("")}
-</div>`).join("");
-};
-
-window.addWish=async()=>{
-const id=document.getElementById("wishMember").value;
-const text=document.getElementById("wishText").value.trim();
-if(!id||!text)return alert("회원과 내용을 입력하세요.");
-await change(d=>{
-d.wishes.push({
-id:uid(),
-memberId:id,
-text,
-date:currentDate
-});
-});
-document.getElementById("wishText").value="";
-};
-
-window.addMatch=async()=>{
-const date=document.getElementById("matchDate").value;
-const place=document.getElementById("matchPlace").value.trim();
-const title=document.getElementById("matchTitle").value.trim();
-if(!date||!place||!title)return alert("경기 정보를 모두 입력하세요.");
-await change(d=>{
-d.matches.push({id:uid(),date,place,title,score:"",done:false});
-});
-document.getElementById("matchPlace").value="";
-document.getElementById("matchTitle").value="";
-};
-
-window.recordMatch=async id=>{
-const match=data.matches.find(m=>m.id===id);
-if(!match)return;
-const score=prompt("경기 결과를 입력하세요. 예: 3 : 2",match.score||"");
-if(score===null)return;
-await change(d=>{
-const m=d.matches.find(x=>x.id===id);
-if(m){m.score=score;m.done=true;}
-});
-};
-
-window.deleteMatch=async id=>{
-if(!confirm("경기를 삭제하시겠습니까?"))return;
-await change(d=>{
-d.matches=d.matches.filter(m=>m.id!==id);
-});
-};
-
-function render(){
-const members=data.members||[];
-const att=data.attendance?.[currentDate]||{};
-
-document.getElementById("homeMembers").textContent=members.length+"명";
-document.getElementById("homeAttendance").textContent=
-Object.values(att).filter(x=>x==="참석").length+"명";
-
-const options=members.map(m=>
-`<option value="${m.id}">${m.name}</option>`
-).join("");
-
-document.getElementById("attendanceMember").innerHTML=
-`<option value="">이름 선택</option>`+options;
-
-document.getElementById("wishMember").innerHTML=
-`<option value="">회원 선택</option>`+options;
-
-document.getElementById("memberList").innerHTML=members.length?
-members.map(m=>`
-<div class="item">
-<strong>${m.name}</strong>
-<div class="sub">${m.position}</div>
-<div style="margin-top:12px">
-<button class="small" onclick="editMember('${m.id}')">수정</button>
-<button class="small red" onclick="deleteMember('${m.id}')">삭제</button>
-</div>
-</div>`).join("")
-:"등록된 회원이 없습니다.";
-
-document.getElementById("attendanceList").innerHTML=members.length?
-members.map(m=>`
-<div class="stat">
-<span>${m.name}</span>
-<strong>${att[m.id]||"미정"}</strong>
-</div>`).join("")
-:"등록된 회원이 없습니다.";
-
-document.getElementById("wishList").innerHTML=
-(data.wishes||[]).map(w=>{
-const m=members.find(x=>x.id===w.memberId);
-return `<div class="item">
-<strong>${m?.name||"삭제된 회원"}</strong>
-<div class="sub">${w.date}</div>
-<p>${escapeHtml(w.text)}</p>
-</div>`;
-}).join("")||"등록된 희망 구성이 없습니다.";
-
-document.getElementById("matchList").innerHTML=
-(data.matches||[]).sort((a,b)=>a.date.localeCompare(b.date)).map(m=>`
-<div class="item">
-<strong>${escapeHtml(m.title)}</strong>
-<div class="sub">${m.date} · ${escapeHtml(m.place)}</div>
-<p>${m.done?"경기 결과: "+escapeHtml(m.score):"경기 예정"}</p>
-<button class="small" onclick="recordMatch('${m.id}')">결과 입력</button>
-<button class="small red" onclick="deleteMatch('${m.id}')">삭제</button>
-</div>`).join("")||"등록된 경기가 없습니다.";
-
-document.getElementById("playerStats").innerHTML=
-members.map(m=>{
-const count=Object.values(data.attendance||{}).filter(a=>a[m.id]==="참석").length;
-return `<div class="stat"><span>${m.name}</span><strong>출석 ${count}회</strong></div>`;
-}).join("")||"회원 정보가 없습니다.";
-
-document.getElementById("teamStats").innerHTML=`
-<div class="stat"><span>전체 회원</span><strong>${members.length}명</strong></div>
-<div class="stat"><span>누적 경기</span><strong>${data.matches.length}경기</strong></div>
-<div class="stat"><span>전체 희망 구성 제보</span><strong>${data.wishes.length}건</strong></div>
-`;
-
-document.getElementById("homeNews").textContent=
-data.matches.length?
-"다음 경기: "+data.matches.slice().sort((a,b)=>a.date.localeCompare(b.date))[0].date:
-"등록된 경기가 없습니다.";
+function renderMembers(){
+ const list=document.getElementById("memberList");
+ list.innerHTML=data.members.length?data.members.map(m=>`
+ <div class="member">
+  <div class="row">
+   <div>
+    <b>${escapeHTML(m.name)}</b>
+    <div class="muted">${escapeHTML(m.position)} · ${escapeHTML(m.level)}</div>
+   </div>
+   <button class="secondary small" onclick="editMember('${m.id}')">수정</button>
+   <button class="danger small" onclick="deleteMember('${m.id}')">삭제</button>
+  </div>
+ </div>`).join(""):`<div class="empty">등록된 회원이 없습니다.</div>`;
 }
 
-function escapeHtml(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function renderAttendance(){
+ const date=document.getElementById("attendanceDate").value||today();
+ const list=document.getElementById("attendanceList");
+ const attendance=data.attendance[date]||{};
+ list.innerHTML=data.members.length?data.members.map(m=>`
+ <div class="member row">
+  <b>${escapeHTML(m.name)}</b>
+  <label><input type="checkbox" class="attCheck" value="${m.id}"
+   ${attendance[m.id]?"checked":""} style="width:auto"> 출석</label>
+ </div>`).join(""):`<div class="empty">회원 등록 후 출석을 체크하세요.</div>`;
+}
+
+window.saveAttendance=async()=>{
+ const date=document.getElementById("attendanceDate").value;
+ if(!date)return alert("날짜를 선택하세요.");
+ const checked=[...document.querySelectorAll(".attCheck:checked")].map(x=>x.value);
+ await change(d=>{
+  d.attendance[date]={};
+  checked.forEach(id=>d.attendance[date][id]=true);
+ });
+ alert("출석 저장 완료");
+};
+
+document.getElementById("attendanceDate").addEventListener("change",renderAttendance);
+
+function renderWishes(){
+ const select=document.getElementById("wishMember");
+ const current=select.value;
+ select.innerHTML=data.members.map(m=>
+  `<option value="${m.id}">${escapeHTML(m.name)}</option>`
+ ).join("");
+ if(data.members.some(m=>m.id===current))select.value=current;
+
+ const choices=document.getElementById("wishChoices");
+ choices.innerHTML=data.members.filter(m=>m.id!==select.value).map(m=>`
+ <label class="member">
+  <input type="checkbox" class="wishCheck" value="${m.id}"
+   ${selectedWish.includes(m.id)?"checked":""} style="width:auto">
+  ${escapeHTML(m.name)}
+ </label>`).join("");
+
+ document.getElementById("wishList").innerHTML=data.wishes.length?
+ data.wishes.map(w=>{
+  const owner=data.members.find(m=>m.id===w.memberId);
+  const names=(w.preferred||[]).map(id=>data.members.find(m=>m.id===id)?.name).filter(Boolean);
+  return `<div class="item"><b>${escapeHTML(owner?.name||"탈퇴 회원")}</b>
+  <div class="muted">${names.map(escapeHTML).join(", ")||"선호 없음"}</div></div>`;
+ }).join(""):`<div class="empty">등록된 선호가 없습니다.</div>`;
+}
+
+document.getElementById("wishMember").addEventListener("change",()=>{
+ selectedWish=[];
+ renderWishes();
+});
+
+window.saveWish=async()=>{
+ const memberId=document.getElementById("wishMember").value;
+ const preferred=[...document.querySelectorAll(".wishCheck:checked")].map(x=>x.value);
+ if(!memberId)return alert("회원이 없습니다.");
+ if(preferred.length>3)return alert("최대 3명까지 선택할 수 있습니다.");
+
+ await change(d=>{
+  d.wishes=d.wishes.filter(w=>w.memberId!==memberId);
+  d.wishes.push({memberId,preferred});
+ });
+ selectedWish=[];
+ alert("선호 정보 저장 완료");
+};
+
+function renderMatches(){
+ document.getElementById("matchList").innerHTML=data.matches.length?
+ [...data.matches].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`
+ <div class="item">
+  <b>${escapeHTML(m.title)}</b>
+  <div class="muted">${escapeHTML(m.date)} · ${escapeHTML(m.place||"장소 미정")}</div>
+  <div>${m.score?`결과: ${escapeHTML(m.score)}`:"경기 결과 미입력"}</div>
+  <button class="secondary small" onclick="editMatch('${m.id}')">결과 입력</button>
+  <button class="danger small" onclick="deleteMatch('${m.id}')">삭제</button>
+ </div>`).join(""):`<div class="empty">등록된 경기가 없습니다.</div>`;
+}
+
+window.addMatch=async()=>{
+ const date=document.getElementById("matchDate").value;
+ const title=document.getElementById("matchTitle").value.trim();
+ const place=document.getElementById("matchPlace").value.trim();
+ if(!date||!title)return alert("날짜와 경기명을 입력하세요.");
+
+ await change(d=>d.matches.push({
+  id:uid(),date,title,place,score:""
+ }));
+ document.getElementById("matchTitle").value="";
+ document.getElementById("matchPlace").value="";
+};
+
+window.editMatch=async(id)=>{
+ const m=data.matches.find(x=>x.id===id);
+ if(!m)return;
+ const score=prompt("경기 결과 입력 (예: 3 : 2)",m.score||"");
+ if(score===null)return;
+ await change(d=>{
+  const target=d.matches.find(x=>x.id===id);
+  if(target)target.score=score;
+ });
+};
+
+window.deleteMatch=async(id)=>{
+ if(!confirm("경기를 삭제하시겠습니까?"))return;
+ await change(d=>{
+  d.matches=d.matches.filter(m=>m.id!==id);
+  d.records=d.records.filter(r=>r.matchId!==id);
+ });
+};
+
+function renderRecordOptions(){
+ const member=document.getElementById("recordMember");
+ const match=document.getElementById("recordMatch");
+ const oldMember=member.value,oldMatch=match.value;
+ member.innerHTML=data.members.map(m=>
+  `<option value="${m.id}">${escapeHTML(m.name)}</option>`).join("");
+ match.innerHTML=data.matches.map(m=>
+  `<option value="${m.id}">${escapeHTML(m.date)} ${escapeHTML(m.title)}</option>`).join("");
+ if(data.members.some(m=>m.id===oldMember))member.value=oldMember;
+ if(data.matches.some(m=>m.id===oldMatch))match.value=oldMatch;
+}
+
+window.addRecord=async()=>{
+ const memberId=document.getElementById("recordMember").value;
+ const matchId=document.getElementById("recordMatch").value;
+ const goals=Math.max(0,Number(document.getElementById("recordGoals").value)||0);
+ const assists=Math.max(0,Number(document.getElementById("recordAssists").value)||0);
+ const mvp=document.getElementById("recordMvp").checked;
+ if(!memberId||!matchId)return alert("회원과 경기를 선택하세요.");
+
+ await change(d=>d.records.push({
+  id:uid(),memberId,matchId,goals,assists,mvp
+ }));
+ document.getElementById("recordGoals").value="";
+ document.getElementById("recordAssists").value="";
+ document.getElementById("recordMvp").checked=false;
+ alert("개인 기록 저장 완료");
+};
+
+function renderStats(){
+ const totals=data.members.map(m=>{
+  const records=data.records.filter(r=>r.memberId===m.id);
+  return {
+   name:m.name,
+   goals:records.reduce((s,r)=>s+(Number(r.goals)||0),0),
+   assists:records.reduce((s,r)=>s+(Number(r.assists)||0),0),
+   mvp:records.filter(r=>r.mvp).length
+  };
+ }).sort((a,b)=>b.goals-a.goals||b.assists-a.assists);
+
+ document.getElementById("ranking").innerHTML=totals.length?
+ totals.map((m,i)=>`
+ <div class="item row">
+  <b>${i+1}. ${escapeHTML(m.name)}</b>
+  <span class="muted">득점 ${m.goals} · 도움 ${m.assists} · MVP ${m.mvp}</span>
+ </div>`).join(""):`<div class="empty">기록이 없습니다.</div>`;
+}
+
+function shuffle(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+window.makeTeams=()=>{
+ const count=Number(document.getElementById("teamCount").value);
+ if(data.members.length<count)return alert("팀 수보다 회원 수가 많아야 합니다.");
+
+ const levelScore={상:3,중:2,하:1};
+ const sorted=shuffle(data.members).sort((a,b)=>
+  (levelScore[b.level]||2)-(levelScore[a.level]||2)
+ );
+
+ generatedTeams=Array.from({length:count},()=>[]);
+ const scores=Array(count).fill(0);
+
+ sorted.forEach(m=>{
+  let candidates=scores.map((s,i)=>i).sort((a,b)=>scores[a]-scores[b]);
+  const idx=candidates[0];
+  generatedTeams[idx].push(m);
+  scores[idx]+=(levelScore[m.level]||2);
+ });
+
+ renderTeams();
+};
+
+function renderTeams(){
+ document.getElementById("teamResult").innerHTML=generatedTeams.map((team,i)=>`
+ <div class="team">
+  <h3>TEAM ${i+1} <span class="badge">${team.length}명</span></h3>
+  ${team.map(m=>`
+   <div class="item">
+    ${escapeHTML(m.name)}
+    <span class="muted">${escapeHTML(m.position)} · ${escapeHTML(m.level)}</span>
+   </div>`).join("")}
+ </div>`).join("");
+}
+
+window.saveTeams=async()=>{
+ if(!generatedTeams.length)return alert("먼저 팀 자동 편성을 실행하세요.");
+ await change(d=>{
+  d.teamAssignments.push({
+   id:uid(),
+   date:today(),
+   teams:generatedTeams.map(t=>t.map(m=>m.id))
+  });
+ });
+ alert("팀 편성 결과 저장 완료");
+};
+
+function renderHome(){
+ const goals=data.records.reduce((s,r)=>s+(Number(r.goals)||0),0);
+ const assists=data.records.reduce((s,r)=>s+(Number(r.assists)||0),0);
+ document.getElementById("homeMembers").textContent=data.members.length;
+ document.getElementById("homeMatches").textContent=data.matches.length;
+ document.getElementById("homeGoals").textContent=goals;
+ document.getElementById("homeAssists").textContent=assists;
+
+ const upcoming=[...data.matches].filter(m=>m.date>=today()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ document.getElementById("upcoming").innerHTML=upcoming?
+ `<b>${escapeHTML(upcoming.title)}</b><div class="muted">${escapeHTML(upcoming.date)} · ${escapeHTML(upcoming.place||"장소 미정")}</div>`:
+ "예정된 경기가 없습니다.";
+}
+
+function render(){
+ renderHome();
+ renderMembers();
+ renderAttendance();
+ renderWishes();
+ renderMatches();
+ renderRecordOptions();
+ renderStats();
 }
 
 render();
-
 </script>
 </body>
 </html>
