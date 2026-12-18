@@ -775,6 +775,104 @@ input[type="checkbox"].wishCheck:checked{background-color:#d93848;border-color:#
 .section-toggle.in-card{margin:0 0 10px;background:#122923;border-color:rgba(241,245,249,.12);border-radius:11px;padding:10px 12px;box-shadow:none;font-size:13px}
 .peer-scale-note{background:#081713;border:1px solid rgba(241,245,249,.08);border-radius:10px;padding:8px 10px;margin:0 0 11px;font-size:11px;font-weight:800;color:#cbd5e1;line-height:1.55;text-align:center;word-break:keep-all}
 .my-name-bar .myname-label{white-space:nowrap;flex:none}
+
+/* ---------- ⚔️ 1:1 라이벌 · 🤝 케미 · 🏅 자동 칭호 ---------- */
+.stats-sub-tabs{gap:3px}
+.stats-sub-tabs button{padding:9px 2px;font-size:11.5px;letter-spacing:-.4px;white-space:nowrap;min-width:0}
+.auto-badge-row{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px;min-width:0}
+.auto-badge-row.sm{gap:4px;margin:4px 0 0}
+.auto-badge{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:4px 8px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.25;white-space:nowrap;border:1px solid rgba(240,199,94,.34);background:linear-gradient(135deg,rgba(240,199,94,.16),rgba(240,199,94,.06));color:#fbe7b4;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.auto-badge.crimson{border-color:rgba(229,72,87,.46);background:linear-gradient(135deg,rgba(229,72,87,.24),rgba(229,72,87,.08));color:#ffd9dd}
+.auto-badge.emerald{border-color:rgba(134,191,168,.4);background:linear-gradient(135deg,rgba(134,191,168,.2),rgba(134,191,168,.06));color:#d7f0e4}
+.auto-badge.gold{border-color:rgba(240,199,94,.44);background:linear-gradient(135deg,rgba(240,199,94,.2),rgba(240,199,94,.06));color:#fbe7b4}
+.auto-badge-row.sm .auto-badge{padding:3px 7px;font-size:9.5px;letter-spacing:-.2px}
+.rank-info{flex:1 1 auto;min-width:0}
+.chem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chem-card{background:#081713;border:1px solid rgba(241,245,249,.09);border-radius:12px;padding:10px 8px;text-align:center;min-width:0}
+.chem-card.soul{border-color:rgba(240,199,94,.32);background:linear-gradient(180deg,rgba(240,199,94,.1),#081713 70%)}
+.chem-card.nem{border-color:rgba(229,72,87,.32);background:linear-gradient(180deg,rgba(229,72,87,.12),#081713 70%)}
+.chem-card.prey{border-color:rgba(134,191,168,.32);background:linear-gradient(180deg,rgba(134,191,168,.12),#081713 70%)}
+.chem-k{display:block;font-size:10px;font-weight:800;color:#9ab3aa;white-space:nowrap;margin-bottom:4px;letter-spacing:-.2px}
+.chem-card b{display:block;font-size:14px;font-weight:900;color:#f8fafc;overflow-wrap:anywhere;line-height:1.3}
+.chem-card em{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#9ab3aa;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.chem-card.empty b{font-size:11.5px;color:#cbd5e1;font-weight:800}
+.chem-sum{text-align:center;margin-top:8px}
+.chem-empty{font-size:12.5px;line-height:1.7}
+.vs-selectors{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.vs-selectors .label{margin-bottom:4px;white-space:nowrap}
+.vs-selectors .vs-a .label{color:#ff9aa4}
+.vs-selectors .vs-b .label{color:#f0c75e}
+.vs-vs{font-size:13px;font-weight:900;color:#f0c75e;padding-bottom:12px;letter-spacing:.5px}
+.vs-selectors select{margin-bottom:0}
+.vs-faceoff{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:14px}
+.vs-side{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.vs-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;border:2px solid}
+.vs-avatar.a{background:rgba(229,72,87,.2);border-color:#e54857;color:#ffd9dd}
+.vs-avatar.b{background:rgba(240,199,94,.18);border-color:#f0c75e;color:#fbe7b4}
+.vs-name{font-size:13.5px;font-weight:900;margin-top:5px;max-width:100%;overflow-wrap:anywhere;line-height:1.25}
+.vs-side.a .vs-name{color:#ffd9dd}
+.vs-side.b .vs-name{color:#fbe7b4}
+.vs-mid{text-align:center;min-width:60px}
+.vs-big{font-size:20px;font-weight:900;color:#f0c75e;letter-spacing:.5px;line-height:1}
+.vs-score{font-size:17px;font-weight:900;margin-top:4px;white-space:nowrap}
+.vs-score .a{color:#e54857}.vs-score .b{color:#f0c75e}
+.vs-tie{font-size:9.5px;font-weight:700;color:#9ab3aa;margin-top:3px;white-space:nowrap}
+.vs-metric{padding:9px 0;border-bottom:1px solid rgba(241,245,249,.07)}
+.vs-metric:last-child{border-bottom:0}
+.vs-metric-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:baseline;margin-bottom:5px}
+.vs-mval{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.vs-mval.a{text-align:left}
+.vs-mval.b{text-align:right}
+.vs-mval b{font-size:14px;font-weight:900;color:#cbd5e1}
+.vs-mval small{font-size:9px;font-weight:700;color:#6a857c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-mval.a.lead b{color:#ff8b96}
+.vs-mval.b.lead b{color:#f0c75e}
+.vs-mlabel{font-size:11.5px;font-weight:800;color:#9ab3aa;white-space:nowrap;text-align:center}
+.vs-bar-row{display:flex;align-items:center;gap:5px;margin-top:3px}
+.vs-bar-tag{font-size:9px;font-weight:900;width:10px;flex:none}
+.vs-bar-tag.a{color:#e54857}.vs-bar-tag.b{color:#f0c75e}
+.vs-bar-track{flex:1;height:7px;border-radius:999px;background:#081713;border:1px solid rgba(241,245,249,.07);overflow:hidden;min-width:0}
+.vs-bar-track i{display:block;height:100%;border-radius:999px;transition:width .25s ease}
+.vs-bar-track i.a{background:linear-gradient(90deg,#d93848,#e54857)}
+.vs-bar-track i.b{background:linear-gradient(90deg,#c99a2e,#f0c75e)}
+.vs-radar-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:2px}
+.vs-radar-legend span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;max-width:100%;min-width:0}
+.vs-radar-legend i{width:9px;height:9px;border-radius:50%;flex:none}
+.vs-radar-legend .a{color:#ffd9dd}.vs-radar-legend .a i{background:#e54857}
+.vs-radar-legend .b{color:#fbe7b4}.vs-radar-legend .b i{background:#f0c75e}
+.vs-radar-legend small{color:#9ab3aa;font-weight:700;font-size:10px}
+.vs-radar-attrs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+.vs-radar-attr{background:#081713;border:1px solid rgba(241,245,249,.08);border-radius:9px;padding:6px 1px;text-align:center;min-width:0}
+.vs-radar-attr span{display:block;font-size:9.5px;font-weight:800;color:#9ab3aa;white-space:nowrap}
+.vs-radar-attr b{font-size:12px;font-weight:900}
+.vs-radar-attr b.a{color:#ff8b96}.vs-radar-attr b.b{color:#f0c75e}
+.vs-radar-attr em{font-style:normal;font-size:8px;color:#6a857c;margin:0 2px}
+.h2h-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.h2h-box{background:#081713;border:1px solid rgba(241,245,249,.09);border-radius:12px;padding:11px 10px;min-width:0}
+.h2h-box.duel{border-color:rgba(240,199,94,.22)}
+.h2h-title{font-size:11.5px;font-weight:800;color:#cbd5e1;display:flex;justify-content:space-between;gap:4px;align-items:baseline}
+.h2h-title span{font-size:10px;color:#9ab3aa;font-weight:700;white-space:nowrap}
+.h2h-big{font-size:22px;font-weight:900;color:#f0c75e;line-height:1.25;margin-top:4px}
+.h2h-duel{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px}
+.h2h-player{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.h2h-player.b{text-align:right}
+.h2h-player b{font-size:10.5px;font-weight:800;overflow-wrap:anywhere}
+.h2h-player.a b{color:#ffd9dd}.h2h-player.b b{color:#fbe7b4}
+.h2h-player span{font-size:13px;font-weight:900}
+.h2h-player.a span{color:#e54857}.h2h-player.b span{color:#f0c75e}
+.h2h-duel em{font-style:normal;font-size:9.5px;font-weight:900;color:#6a857c;flex:none}
+.h2h-sub{font-size:10px;font-weight:700;color:#9ab3aa;line-height:1.5;margin-top:5px;overflow-wrap:anywhere}
+.h2h-note{margin-top:8px;text-align:center;line-height:1.6}
+.vs-chem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vs-chem-col{background:#081713;border:1px solid rgba(241,245,249,.09);border-radius:12px;padding:10px 9px;min-width:0}
+.vs-chem-head{font-size:12.5px;font-weight:900;margin-bottom:6px;overflow-wrap:anywhere}
+.vs-chem-head.a{color:#ff9aa4}.vs-chem-head.b{color:#f0c75e}
+.vs-chem-row{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid rgba(241,245,249,.07);min-width:0}
+.vs-chem-row .k{font-size:9.5px;font-weight:800;color:#9ab3aa;white-space:nowrap}
+.vs-chem-row b{font-size:12.5px;font-weight:900;color:#f8fafc;overflow-wrap:anywhere;line-height:1.3}
+.vs-chem-row small{font-size:9.5px;font-weight:700;color:#9ab3aa;overflow-wrap:anywhere;line-height:1.4}
+.vs-chem-row.empty b{font-size:10.5px;color:#9ab3aa;font-weight:700}
+.vs-chem-empty{font-size:11px;color:#9ab3aa;line-height:1.6;padding:4px 0}
 </style>
 </head>
 
@@ -1134,11 +1232,12 @@ input[type="checkbox"].wishCheck:checked{background-color:#d93848;border-color:#
   <h2>통계</h2>
  </div>
 
- <div class="seg-tabs">
+ <div class="seg-tabs stats-sub-tabs">
   <button data-act="statsSub" data-arg="personal" class="active">개인 통계</button>
   <button data-act="statsSub" data-arg="ranking">시즌 랭킹</button>
   <button data-act="statsSub" data-arg="attendance">출석 통계</button>
   <button data-act="statsSub" data-arg="peer">동료 칭찬</button>
+  <button data-act="statsSub" data-arg="versus">⚔️ 1:1 비교</button>
  </div>
 
  <div id="statsPersonalPane">
@@ -1146,6 +1245,10 @@ input[type="checkbox"].wishCheck:checked{background-color:#d93848;border-color:#
    <label class="label">선수 선택</label>
    <select id="statsMember"></select>
    <div id="personalSummary"></div>
+  </div>
+  <div class="card">
+   <h3>🤝 영혼의 단짝 &amp; 😈 천적 케미</h3>
+   <div id="personalChemistry"></div>
   </div>
   <div class="card">
    <h3>경기별 기록</h3>
@@ -1197,6 +1300,34 @@ input[type="checkbox"].wishCheck:checked{background-color:#d93848;border-color:#
   <div class="card">
    <h3>회원별 출석 현황</h3>
    <div id="attStatsList"></div>
+  </div>
+ </div>
+
+ <div id="statsVersusPane" class="hidden">
+  <div class="card">
+   <h3>⚔️ 1:1 라이벌 비교 <span class="muted">VS</span></h3>
+   <div class="vs-selectors">
+    <div class="vs-a"><label class="label" for="vsPlayerA">🔴 플레이어 A</label><select id="vsPlayerA" aria-label="플레이어 A 선택"></select></div>
+    <div class="vs-vs" aria-hidden="true">VS</div>
+    <div class="vs-b"><label class="label" for="vsPlayerB">🟡 플레이어 B</label><select id="vsPlayerB" aria-label="플레이어 B 선택"></select></div>
+   </div>
+   <div id="vsSummary"></div>
+  </div>
+  <div class="card">
+   <h3>📊 항목별 비교</h3>
+   <div id="vsBars"></div>
+  </div>
+  <div class="card">
+   <h3>🕸️ 장점 오각형 오버레이 <span class="muted">동료 칭찬 평균</span></h3>
+   <div id="vsRadar"></div>
+  </div>
+  <div class="card">
+   <h3>⚔️ 직접 맞대결 전적</h3>
+   <div id="vsHeadToHead"></div>
+  </div>
+  <div class="card">
+   <h3>🤝 영혼의 단짝 &amp; 😈 천적 케미</h3>
+   <div id="vsChemistry"></div>
   </div>
  </div>
 </section>
@@ -1524,9 +1655,11 @@ let guestSnapshot = [];             // 저장된 팀배정을 볼 때 사용한 
 
 let recordsSubTab = "matches";      // matches | reports
 
-let statsSubTab = "personal";       // personal | ranking | peer
+let statsSubTab = "personal";       // personal | ranking | peer | attendance | versus
 let statsMemberId = "";
 let rankingMetric = "goals";        // goals | assists | mom | attendance (legacy: mvp)
+let vsPlayerAId = "";               // ⚔️ 1:1 라이벌 비교 — 플레이어 A
+let vsPlayerBId = "";               // ⚔️ 1:1 라이벌 비교 — 플레이어 B
 let peerEvaluatorId = "";
 let peerTargetId = "";
 let peerDraft = {};                  // { shooting:0, passing:0, ... }
@@ -6060,6 +6193,7 @@ function renderStats(){
  }
  renderPeerPane();
  renderRanking();
+ renderVsPane();
 }
 
 function svgProgressRingHTML(label, pct, color){
@@ -6083,6 +6217,7 @@ function renderPersonalStats(){
  if(!m){
   $("personalSummary").innerHTML = `<div class="empty">회원을 선택하세요.</div>`;
   $("personalMatches").innerHTML = `<div class="empty">기록이 없습니다.</div>`;
+  renderChemistrySection($("personalChemistry"), null);
   return;
  }
 
@@ -6102,6 +6237,7 @@ function renderPersonalStats(){
     <div class="muted">시즌 개인 기록</div>
    </div>
   </div>
+  ${autoBadgeRowHTML(m.id)}
   <div class="stat-rings">
    ${svgProgressRingHTML("공격 기여도", contribPct, "#e54857")}
    ${svgProgressRingHTML("출석률", attPct, "#86bfa8")}
@@ -6116,6 +6252,8 @@ function renderPersonalStats(){
    <div class="stat-mini"><span>🏆 MOM</span><b>${st.mom}<small>회</small></b><em>투표 승 ${st.momVoteWins}</em></div>
    <div class="stat-mini"><span>공격 포인트</span><b>${st.attack}<small>P</small></b><em>골+도움</em></div>
   </div>`;
+
+ renderChemistrySection($("personalChemistry"), m);
 
  /* 개인 통계는 SVG 진행률 링 + 개인 스탯 + 경기별 기록만 — 동료 칭찬 오각형은 '동료 칭찬' 탭으로 분리 */
 
@@ -6384,15 +6522,514 @@ function renderRanking(){
   .filter(r => r.value > 0)
   .sort((a,b) => b.value - a.value || b.sec - a.sec || String(a.name).localeCompare(String(b.name), "ko"));
 
+ const badgeMap = computeAutoBadges();
  $("rankingList").innerHTML = rows.length
   ? rows.map((r, i) => `<div class="rank-row${i < 3 ? ` top${i + 1}` : ""}">
      <div class="rank-no ${i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : ""}">${i + 1}</div>
      <div class="rank-info">
       <div class="rank-name">${escapeHTML(r.name)}</div>
+      ${autoBadgeRowHTML(r.id, true, badgeMap)}
      </div>
      <div class="rank-value">${r.value}${escapeHTML(metric.unit)}</div>
     </div>`).join("")
   : `<div class="empty">아직 ${escapeHTML(metric.label)} 기록이 없습니다.</div>`;
+}
+
+/* =========================================================
+   ⚔️ 1:1 라이벌 비교 · 🤝 단짝/천적 케미 · 🏅 자동 칭호 · 🔥 스트릭
+   ========================================================= */
+const VS_COLOR_A = "#e54857";   // 플레이어 A — Crimson
+const VS_COLOR_B = "#f0c75e";   // 플레이어 B — Champagne Gold
+
+/* 확정 팀 배정의 조끼/이름을 내부 키(A/B/C)로 — 형광/하양/주황 · 레거시 A/B/C 모두 호환 */
+function assignmentTeamKey(team, index){
+ const named = scrimmageTeamKey(team && (team.name || team.label || team.color));
+ if(named) return named;
+ const vest = String(team && team.vest || "").trim().toLowerCase();
+ if(vest === "#c8f900" || vest === "형광" || vest === "형광팀") return "A";
+ if(vest === "#f8fafc" || vest === "하양" || vest === "하양팀") return "B";
+ if(vest === "#ff8b35" || vest === "주황" || vest === "주황팀") return "C";
+ return SCRIMMAGE_TEAMS[index] || "";
+}
+
+function scrimmageResultScores(src){
+ if(!src) return null;
+ if(typeof src === "string" || (typeof src === "object" && !Array.isArray(src))) return parseScrimmageScore(src);
+ return null;
+}
+
+function matchScrimmageScores(m){
+ if(!m) return null;
+ return scrimmageResultScores(m.teamScores) || scrimmageResultScores(m.scrimmageResult) || scrimmageResultScores(m.score) || null;
+}
+
+/* 팀 배정 자체에 기록된 scrimmageResult 우선, 전역 scrimmageResults(있으면)도 호환 */
+function assignmentScrimmageScores(a){
+ if(!a) return null;
+ const direct = scrimmageResultScores(a.scrimmageResult) || scrimmageResultScores(a.teamScores) || scrimmageResultScores(a.result);
+ if(direct) return direct;
+ const bag = data.scrimmageResults;
+ if(bag && typeof bag === "object"){
+  let hit = null;
+  if(Array.isArray(bag)){
+   hit = bag.find(r => r && ((r.assignmentId && r.assignmentId === a.id) || (r.date && r.date === a.date))) || null;
+  }else{
+   hit = bag[a.id] || bag[a.date] || null;
+  }
+  if(hit) return scrimmageResultScores((typeof hit === "object" && (hit.teamScores || hit.scrimmageResult || hit.result || hit.scores)) || hit);
+ }
+ return null;
+}
+
+/* 자체전 경기 목록: 확정된 teams(팀 배정) + 기록된 결과(scrimmageResult · teamScores · score) */
+function scrimmageGames(){
+ const list = [];
+ const asgs = (data.teamAssignments || []).filter(a => a && a.confirmed && Array.isArray(a.teams) && a.teams.length);
+ if(!asgs.length) return list;
+ const matches = (data.matches || []).filter(Boolean);
+ const byDate = {};
+ asgs.forEach(a => { const d = String(a.date || ""); (byDate[d] = byDate[d] || []).push(a); });
+ const latestByDate = {};
+ Object.keys(byDate).forEach(d => {
+  const arr = byDate[d].slice().sort((x,y) => String(x.createdAt || "").localeCompare(String(y.createdAt || "")));
+  latestByDate[d] = arr.length ? (arr[arr.length - 1].id || "") : "";
+ });
+ asgs.forEach(a => {
+  const teams = {};
+  assignmentTeams(a).forEach((t, i) => {
+   const key = assignmentTeamKey(t, i);
+   if(!key) return;
+   teams[key] = (teams[key] || []).concat((t.ids || []).map(String));
+  });
+  if(!Object.keys(teams).length) return;
+  let scores = assignmentScrimmageScores(a);
+  let matchId = "";
+  if(!scores){
+   const candidates = matches.filter(m => {
+    if(!matchScrimmageScores(m)) return false;
+    if(m.assignmentId) return String(m.assignmentId) === String(a.id || "");
+    return m.date === a.date && latestByDate[a.date] === (a.id || "");
+   });
+   if(candidates.length){
+    const pick = candidates.slice().sort((x,y) => String(y.date || "").localeCompare(String(x.date || "")) || String(x.time || "").localeCompare(String(y.time || "")))[0];
+    scores = matchScrimmageScores(pick);
+    matchId = pick.id || "";
+   }
+  }
+  if(!scores) return;
+  list.push({ id: a.id || (matchId + "@" + a.date), assignmentId: a.id || "", matchId, date: String(a.date || ""), teams, scores });
+ });
+ list.sort((x,y) => String(x.date || "").localeCompare(String(y.date || "")) || String(x.id || "").localeCompare(String(y.id || "")));
+ return list;
+}
+
+/* 팀 기준 승/무/패 (3팀이면 최고점 팀이 승, 동점이면 무) */
+function scrimmageOutcomeFor(scores, teamKey){
+ if(!scores || !teamKey) return "";
+ const keys = Object.keys(scores).filter(k => scores[k] !== null && scores[k] !== undefined && scores[k] !== "" && Number.isFinite(Number(scores[k])));
+ if(keys.length < 2 || keys.indexOf(teamKey) < 0) return "";
+ const mine = Number(scores[teamKey]);
+ const maxOther = Math.max.apply(null, keys.filter(k => k !== teamKey).map(k => Number(scores[k])));
+ if(mine > maxOther) return "win";
+ if(mine < maxOther) return "loss";
+ return "draw";
+}
+
+/* 두 팀 직접 대결 결과 ("a" = keyA 승 · "b" = keyB 승 · "draw") */
+function scrimmageDuelResult(scores, keyA, keyB){
+ if(!scores || !keyA || !keyB || keyA === keyB) return "";
+ const a = scores[keyA], b = scores[keyB];
+ if(a === null || a === undefined || a === "" || b === null || b === undefined || b === "") return "";
+ const av = Number(a), bv = Number(b);
+ if(!Number.isFinite(av) || !Number.isFinite(bv)) return "";
+ return av > bv ? "a" : av < bv ? "b" : "draw";
+}
+
+function memberScrimmageEntries(memberId, gamesOpt){
+ const games = gamesOpt || scrimmageGames();
+ const out = [];
+ games.forEach(g => {
+  let teamKey = "";
+  Object.keys(g.teams).forEach(k => { if((g.teams[k] || []).indexOf(memberId) >= 0) teamKey = k; });
+  if(!teamKey) return;
+  const outcome = scrimmageOutcomeFor(g.scores, teamKey);
+  if(!outcome) return;
+  out.push({ game: g, teamKey, outcome });
+ });
+ return out;
+}
+
+/* 🤝 단짝 · 😈 천적 · 🎯 내가 강한 상대 + 연승 스트릭 */
+function memberScrimmageSummary(memberId, gamesOpt){
+ const games = gamesOpt || scrimmageGames();
+ const entries = memberScrimmageEntries(memberId, games);
+ let wins = 0, losses = 0, draws = 0;
+ const tm = {}, op = {};
+ const memberSet = new Set((data.members || []).filter(Boolean).map(m => String(m.id)));
+ const bump = (bucket, id) => {
+  if(!bucket[id]) bucket[id] = { id, games:0, wins:0, losses:0, draws:0 };
+  return bucket[id];
+ };
+ entries.forEach(e => {
+  if(e.outcome === "win") wins++; else if(e.outcome === "loss") losses++; else draws++;
+  const mine = Number(e.game.scores[e.teamKey]);
+  (e.game.teams[e.teamKey] || []).forEach(id => {
+   if(id === memberId || !memberSet.has(id)) return;
+   const row = bump(tm, id);
+   row.games++;
+   if(e.outcome === "win") row.wins++; else if(e.outcome === "loss") row.losses++; else row.draws++;
+  });
+  Object.keys(e.game.scores).forEach(k => {
+   if(k === e.teamKey) return;
+   const oppScore = Number(e.game.scores[k]);
+   if(!Number.isFinite(oppScore)) return;
+   (e.game.teams[k] || []).forEach(id => {
+    if(id === memberId || !memberSet.has(id)) return;
+    const row = bump(op, id);
+    row.games++;
+    if(mine > oppScore) row.wins++; else if(mine < oppScore) row.losses++; else row.draws++;
+   });
+  });
+ });
+ const pct = (n, d) => d ? (n / d * 100) : 0;
+ const decorate = x => ({ ...x, name: memberName(x.id), winRate: pct(x.wins, x.games), lossRate: pct(x.losses, x.games) });
+ const teammates = Object.keys(tm).map(k => decorate(tm[k]));
+ const opponents = Object.keys(op).map(k => decorate(op[k]));
+ const byName = (a,b) => String(a.name).localeCompare(String(b.name), "ko");
+ let streak = 0;
+ for(let i = entries.length - 1; i >= 0; i--){
+  if(entries[i].outcome === "win") streak++; else break;
+ }
+ const soul = teammates.filter(t => t.wins > 0).sort((a,b) => b.wins - a.wins || b.winRate - a.winRate || b.games - a.games || byName(a,b));
+ const nem = opponents.filter(o => o.losses > 0).sort((a,b) => b.losses - a.losses || b.lossRate - a.lossRate || a.games - b.games || byName(a,b));
+ const prey = opponents.filter(o => o.wins > 0).sort((a,b) => b.wins - a.wins || b.winRate - a.winRate || a.games - b.games || byName(a,b));
+ return {
+  games: entries.length, wins, losses, draws, winRate: pct(wins, entries.length), streak,
+  teammates, opponents,
+  soulmate: soul[0] || null,
+  nemesis: nem[0] || null,
+  prey: prey[0] || null
+ };
+}
+
+function scrimmageWinStreakFor(memberId, gamesOpt){
+ return memberScrimmageSummary(memberId, gamesOpt).streak;
+}
+
+/* 🔥 연속 출석 스트릭 (가장 최근 기록된 출석일부터 거꾸로 참석한 날 수) */
+function attendanceStreakFor(memberId){
+ const att = data.attendance || {};
+ const dates = Object.keys(att).filter(d => att[d] && typeof att[d] === "object" && Object.keys(att[d]).length).sort();
+ let streak = 0;
+ for(let i = dates.length - 1; i >= 0; i--){
+  if(attendanceStatus(dates[i], memberId) === "attending") streak++;
+  else break;
+ }
+ return streak;
+}
+
+function peerGivenCounts(){
+ const counts = {};
+ (data.peerRatings || []).forEach(r => {
+  if(!r || !r.evaluatorId || r.evaluatorId === r.targetId) return;
+  counts[r.evaluatorId] = (counts[r.evaluatorId] || 0) + 1;
+ });
+ return counts;
+}
+
+/* 🏅 자동 칭호·배지: 데이터에서 자동 계산 */
+function computeAutoBadges(){
+ const members = (data.members || []).filter(Boolean);
+ const map = {};
+ const add = (id, badge) => { if(!map[id]) map[id] = []; map[id].push(badge); };
+ if(!members.length) return map;
+ const stats = members.map(m => ({ m, st: computeMemberStats(m) }));
+ const maxOf = arr => Math.max.apply(null, arr.concat([0]));
+ const maxGoals = maxOf(stats.map(x => x.st.goals));
+ const maxAssists = maxOf(stats.map(x => x.st.assists));
+ const maxMom = maxOf(stats.map(x => x.st.mom));
+ if(maxGoals > 0) stats.forEach(x => { if(x.st.goals === maxGoals) add(x.m.id, { key:"top-goals", icon:"🔥", label:"득점 1위", tone:"crimson" }); });
+ if(maxAssists > 0) stats.forEach(x => { if(x.st.assists === maxAssists) add(x.m.id, { key:"top-assists", icon:"🎯", label:"도움 1위", tone:"gold" }); });
+ if(maxMom >= 2) stats.forEach(x => { if(x.st.mom === maxMom) add(x.m.id, { key:"mom-collector", icon:"🏆", label:"MOM 수집가", tone:"gold" }); });
+ members.forEach(m => {
+  const attStreak = attendanceStreakFor(m.id);
+  if(attStreak >= 2) add(m.id, { key:"att-streak", icon:"🛡️", label:`연속 출석 ${attStreak}회`, tone:"emerald" });
+ });
+ const games = scrimmageGames();
+ members.forEach(m => {
+  const winStreak = scrimmageWinStreakFor(m.id, games);
+  if(winStreak >= 2) add(m.id, { key:"win-streak", icon:"⚡", label:`${winStreak}연승 중`, tone:"crimson" });
+ });
+ const given = peerGivenCounts();
+ const maxGiven = maxOf(members.map(m => given[m.id] || 0));
+ if(maxGiven > 0) members.forEach(m => { if((given[m.id] || 0) === maxGiven) add(m.id, { key:"mood-maker", icon:"👏", label:"분위기 메이커", tone:"emerald" }); });
+ return map;
+}
+
+function autoBadgeRowHTML(memberId, compact, badgeMap){
+ const map = badgeMap || computeAutoBadges();
+ const badges = map[memberId] || [];
+ if(!badges.length) return "";
+ return `<div class="auto-badge-row${compact ? " sm" : ""}">` + badges.map(b =>
+  `<span class="auto-badge ${escapeHTML(b.tone || "gold")}">${b.icon} ${escapeHTML(b.label)}</span>`
+ ).join("") + `</div>`;
+}
+
+/* ---------- 🤝 케미 렌더 ---------- */
+function chemistryForMemberHTML(memberId){
+ const m = memberById(memberId);
+ if(!m) return `<div class="empty small-empty">회원을 선택하세요.</div>`;
+ const c = memberScrimmageSummary(memberId);
+ if(!c.games){
+  return `<div class="empty chem-empty">🌱 아직 ${escapeHTML(m.name)} 선수의 자체전 결과가 쌓이지 않았어요.<br>확정된 팀 배정과 경기 결과가 입력되면 단짝·천적 케미가 자동으로 계산됩니다.</div>`;
+ }
+ const cards = [];
+ cards.push(c.soulmate
+  ? `<div class="chem-card soul"><span class="chem-k">🤝 영혼의 단짝</span><b>${escapeHTML(c.soulmate.name)}</b><em>함께 ${c.soulmate.games}경기 · ${c.soulmate.wins}승 ${c.soulmate.losses}패 ${c.soulmate.draws}무 (승률 ${c.soulmate.winRate.toFixed(0)}%)</em></div>`
+  : `<div class="chem-card soul empty"><span class="chem-k">🤝 영혼의 단짝</span><b>아직 함께 이긴 팀원이 없어요</b><em>같은 팀으로 승리하면 단짝이 나타납니다</em></div>`);
+ cards.push(c.nemesis
+  ? `<div class="chem-card nem"><span class="chem-k">😈 천적 상대</span><b>${escapeHTML(c.nemesis.name)}</b><em>상대 ${c.nemesis.games}경기 · ${c.nemesis.losses}패 (패율 ${c.nemesis.lossRate.toFixed(0)}%)</em></div>`
+  : `<div class="chem-card nem empty"><span class="chem-k">😈 천적 상대</span><b>아직 천적이 없어요</b><em>${c.losses ? "상대에게 지면 천적이 생깁니다" : "자체전에서 아직 지지 않았어요!"}</em></div>`);
+ cards.push(c.prey
+  ? `<div class="chem-card prey"><span class="chem-k">🎯 내가 강한 상대</span><b>${escapeHTML(c.prey.name)}</b><em>상대 ${c.prey.games}경기 · ${c.prey.wins}승 (승률 ${c.prey.winRate.toFixed(0)}%)</em></div>`
+  : `<div class="chem-card prey empty"><span class="chem-k">🎯 내가 강한 상대</span><b>아직 이겨본 상대가 없어요</b><em>상대 팀을 꺾으면 표시됩니다</em></div>`);
+ return `<div class="chem-grid">${cards.join("")}</div>
+  <div class="muted chem-sum">자체전 ${c.games}경기 · ${c.wins}승 ${c.losses}패 ${c.draws}무${c.streak >= 2 ? ` · ⚡ ${c.streak}연승 중` : ""}</div>`;
+}
+
+function renderChemistrySection(el, member){
+ if(!el) return;
+ if(!member){ el.innerHTML = `<div class="empty">회원을 선택하세요.</div>`; return; }
+ el.innerHTML = chemistryForMemberHTML(member.id);
+}
+
+/* ---------- ⚔️ 1:1 라이벌 비교 ---------- */
+function vsRankedMembers(){
+ const scored = (data.members || []).filter(Boolean).map(m => {
+  const st = computeMemberStats(m);
+  return { m, attack: st.attack, goals: st.goals, assists: st.assists, mom: st.mom };
+ });
+ scored.sort((a,b) => b.attack - a.attack || b.goals - a.goals || b.mom - a.mom || String(a.m.name).localeCompare(String(b.m.name), "ko"));
+ return scored.map(x => x.m);
+}
+
+function defaultVsPlayerA(){
+ const me = myIdentityMember();
+ if(me) return me.id;
+ const ranked = vsRankedMembers();
+ return ranked.length ? ranked[0].id : "";
+}
+
+function defaultVsPlayerB(aId){
+ const other = vsRankedMembers().find(m => m.id !== aId);
+ return other ? other.id : "";
+}
+
+/* 6개 항목 비교 (득점 · 도움 · 공격P · 출석률 · 자체전 승률 · MOM) */
+function vsComparison(mA, mB){
+ const stA = computeMemberStats(mA), stB = computeMemberStats(mB);
+ const attA = attendanceStatsFor(mA.id), attB = attendanceStatsFor(mB.id);
+ const scA = memberScrimmageSummary(mA.id), scB = memberScrimmageSummary(mB.id);
+ const hasScA = scA.games > 0, hasScB = scB.games > 0;
+ const rows = [
+  { key:"goals", label:"득점", a:stA.goals, b:stB.goals, aText:`${stA.goals}골`, bText:`${stB.goals}골`, aSub:"", bSub:"" },
+  { key:"assists", label:"도움", a:stA.assists, b:stB.assists, aText:`${stA.assists}개`, bText:`${stB.assists}개`, aSub:"", bSub:"" },
+  { key:"attack", label:"공격P", a:stA.attack, b:stB.attack, aText:`${stA.attack}P`, bText:`${stB.attack}P`, aSub:"", bSub:"" },
+  { key:"attendance", label:"출석률", a:attA.total ? attA.rate : null, b:attB.total ? attB.rate : null, aText:attA.total ? `${attA.rate.toFixed(1)}%` : "-", bText:attB.total ? `${attB.rate.toFixed(1)}%` : "-", aSub:`${attA.attending}/${attA.total}회`, bSub:`${attB.attending}/${attB.total}회` },
+  { key:"scrimmage", label:"자체전 승률", a:hasScA ? scA.winRate : null, b:hasScB ? scB.winRate : null, aText:hasScA ? `${scA.winRate.toFixed(0)}%` : "-", bText:hasScB ? `${scB.winRate.toFixed(0)}%` : "-", aSub:`${scA.wins}승 ${scA.losses}패 ${scA.draws}무`, bSub:`${scB.wins}승 ${scB.losses}패 ${scB.draws}무` },
+  { key:"mom", label:"MOM 횟수", a:stA.mom, b:stB.mom, aText:`${stA.mom}회`, bText:`${stB.mom}회`, aSub:"", bSub:"" }
+ ];
+ rows.forEach(r => {
+  const av = (r.a === null || r.a === undefined) ? null : Number(r.a);
+  const bv = (r.b === null || r.b === undefined) ? null : Number(r.b);
+  const max = Math.max(av === null ? 0 : av, bv === null ? 0 : bv);
+  r.aPct = (max > 0 && av !== null) ? Math.max(0, Math.min(100, av / max * 100)) : 0;
+  r.bPct = (max > 0 && bv !== null) ? Math.max(0, Math.min(100, bv / max * 100)) : 0;
+  r.winner = (av === null && bv === null) ? "tie" : (av === null) ? "b" : (bv === null) ? "a" : (av > bv ? "a" : av < bv ? "b" : "tie");
+ });
+ return {
+  rows,
+  aWins: rows.filter(r => r.winner === "a").length,
+  bWins: rows.filter(r => r.winner === "b").length,
+  ties: rows.filter(r => r.winner === "tie").length,
+  stA, stB, attA, attB, scA, scB
+ };
+}
+
+/* 두 선수 오각형 오버레이 (A 크림슨 · B 샴페인 골드) */
+function buildVsRadarSvg(avgA, avgB){
+ const W = 340, H = 300, cx = 170, cy = 150, R = 92, n = PEER_ATTRIBUTES.length;
+ const angleAt = i => (-Math.PI / 2) + i * (2 * Math.PI / n);
+ const pt = (i, ratio) => [cx + Math.cos(angleAt(i)) * R * ratio, cy + Math.sin(angleAt(i)) * R * ratio];
+ let out = `<svg class="vs-radar-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="1:1 라이벌 오각형 레이더 차트 — 플레이어 A 크림슨 vs 플레이어 B 샴페인 골드" xmlns="http://www.w3.org/2000/svg">`;
+ for(let lvl = 5; lvl >= 1; lvl--){
+  const pts = Array.from({ length:n }, (_, i) => pt(i, lvl / 5).map(v => v.toFixed(1)).join(",")).join(" ");
+  out += `<polygon points="${pts}" fill="${lvl === 5 ? "rgba(8,23,19,.55)" : "none"}" stroke="${lvl === 5 ? "rgba(241,245,249,.18)" : "rgba(241,245,249,.08)"}" stroke-width="${lvl === 5 ? 1.4 : 1}"/>`;
+ }
+ for(let i = 0; i < n; i++){
+  const [x, y] = pt(i, 1);
+  out += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(241,245,249,.08)" stroke-width="1"/>`;
+ }
+ for(let lvl = 1; lvl <= 5; lvl++){
+  const [x, y] = pt(0, lvl / 5);
+  out += `<text x="${(x + 7).toFixed(1)}" y="${(y + 3).toFixed(1)}" font-size="9" font-weight="700" fill="#6a857c">${lvl}</text>`;
+ }
+ const drawShape = (avg, stroke, fill) => {
+  if(!avg || !(avg.count > 0)) return "";
+  const poly = PEER_ATTRIBUTES.map((a, i) => {
+   const ratio = Math.max(0, Math.min(5, Number(avg.avgs[a.key]) || 0)) / 5;
+   return pt(i, ratio).map(v => v.toFixed(1)).join(",");
+  }).join(" ");
+  let s = `<polygon class="vs-radar-poly" points="${poly}" fill="${fill}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  PEER_ATTRIBUTES.forEach((a, i) => {
+   const ratio = Math.max(0, Math.min(5, Number(avg.avgs[a.key]) || 0)) / 5;
+   const [x, y] = pt(i, ratio);
+   s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${stroke}" stroke="#071411" stroke-width="1.3"/>`;
+  });
+  return s;
+ };
+ out += drawShape(avgA, VS_COLOR_A, "rgba(229,72,87,.22)");
+ out += drawShape(avgB, VS_COLOR_B, "rgba(240,199,94,.20)");
+ PEER_ATTRIBUTES.forEach((a, i) => {
+  const [lx, ly] = pt(i, 1.34);
+  const cos = Math.cos(angleAt(i));
+  const anchor = cos > 0.25 ? "start" : cos < -0.25 ? "end" : "middle";
+  const valA = avgA && avgA.count > 0 ? (Number(avgA.avgs[a.key]) || 0).toFixed(1) : "-";
+  const valB = avgB && avgB.count > 0 ? (Number(avgB.avgs[a.key]) || 0).toFixed(1) : "-";
+  out += `<text x="${lx.toFixed(1)}" y="${(ly - (i === 0 ? 4 : 0)).toFixed(1)}" text-anchor="${anchor}" font-size="13" font-weight="800" fill="#f8fafc">${escapeHTML(a.label)}</text>`;
+  out += `<text x="${lx.toFixed(1)}" y="${(ly + 16).toFixed(1)}" text-anchor="${anchor}" font-size="13" font-weight="900"><tspan fill="${VS_COLOR_A}">${valA}</tspan><tspan fill="#6a857c">·</tspan><tspan fill="${VS_COLOR_B}">${valB}</tspan></text>`;
+ });
+ out += `</svg>`;
+ return out;
+}
+
+/* ⚔️ 직접 맞대결: 같은 팀 전적(승률) vs 상대 팀 전적(A 승 · B 승 · 무) */
+function headToHeadBetween(idA, idB){
+ const res = { sameGames:0, sameWins:0, sameLosses:0, sameDraws:0, sameWinRate:0, vsGames:0, aWins:0, bWins:0, draws:0 };
+ if(!idA || !idB || idA === idB) return res;
+ scrimmageGames().forEach(g => {
+  let ta = "", tb = "";
+  Object.keys(g.teams).forEach(k => {
+   if((g.teams[k] || []).indexOf(idA) >= 0) ta = k;
+   if((g.teams[k] || []).indexOf(idB) >= 0) tb = k;
+  });
+  if(!ta || !tb) return;
+  if(ta === tb){
+   const oc = scrimmageOutcomeFor(g.scores, ta);
+   if(!oc) return;
+   res.sameGames++;
+   if(oc === "win") res.sameWins++; else if(oc === "loss") res.sameLosses++; else res.sameDraws++;
+  }else{
+   const duel = scrimmageDuelResult(g.scores, ta, tb);
+   if(!duel) return;
+   res.vsGames++;
+   if(duel === "a") res.aWins++; else if(duel === "b") res.bWins++; else res.draws++;
+  }
+ });
+ res.sameWinRate = res.sameGames ? (res.sameWins / res.sameGames * 100) : 0;
+ return res;
+}
+
+function vsChemColumnHTML(m, side){
+ const cls = side === "a" ? "a" : "b";
+ const c = memberScrimmageSummary(m.id);
+ const head = `<div class="vs-chem-head ${cls}">${escapeHTML(m.name)}</div>`;
+ if(!c.games) return `<div class="vs-chem-col">${head}<div class="vs-chem-empty">아직 자체전 결과가 쌓이지 않았어요</div></div>`;
+ const row = (icon, label, item, detail, empty) => `<div class="vs-chem-row${item ? "" : " empty"}"><span class="k">${icon} ${label}</span><b>${item ? escapeHTML(item.name) : empty}</b>${item ? `<small>${escapeHTML(detail)}</small>` : ""}</div>`;
+ return `<div class="vs-chem-col">${head}
+  ${row("🤝", "영혼의 단짝", c.soulmate, c.soulmate ? `${c.soulmate.wins}승 ${c.soulmate.losses}패 · 승률 ${c.soulmate.winRate.toFixed(0)}%` : "", "함께 이긴 팀원 없음")}
+  ${row("😈", "천적 상대", c.nemesis, c.nemesis ? `${c.nemesis.losses}패 · 패율 ${c.nemesis.lossRate.toFixed(0)}%` : "", "천적 없음")}
+  ${row("🎯", "내가 강한 상대", c.prey, c.prey ? `${c.prey.wins}승 · 승률 ${c.prey.winRate.toFixed(0)}%` : "", "이겨본 상대 없음")}
+ </div>`;
+}
+
+function renderVsPane(){
+ const selA = $("vsPlayerA"), selB = $("vsPlayerB");
+ const summaryEl = $("vsSummary"), barsEl = $("vsBars"), radarEl = $("vsRadar"), h2hEl = $("vsHeadToHead"), chemEl = $("vsChemistry");
+ if(!selA || !selB) return;
+ const members = (data.members || []).filter(Boolean);
+ const emptyHTML = `<div class="empty">회원을 먼저 등록하면 1:1 라이벌 비교를 할 수 있어요.</div>`;
+ if(!members.length){
+  selA.innerHTML = `<option value="">회원 없음</option>`;
+  selB.innerHTML = `<option value="">회원 없음</option>`;
+  if(summaryEl) summaryEl.innerHTML = emptyHTML;
+  if(barsEl) barsEl.innerHTML = emptyHTML;
+  if(radarEl) radarEl.innerHTML = emptyHTML;
+  if(h2hEl) h2hEl.innerHTML = emptyHTML;
+  if(chemEl) chemEl.innerHTML = emptyHTML;
+  return;
+ }
+ if(!members.some(m => m.id === vsPlayerAId)) vsPlayerAId = defaultVsPlayerA();
+ if(!members.some(m => m.id === vsPlayerBId) || vsPlayerBId === vsPlayerAId) vsPlayerBId = defaultVsPlayerB(vsPlayerAId) || vsPlayerAId;
+ const optHTML = cur => members.map(m => `<option value="${escapeHTML(m.id)}" ${m.id === cur ? "selected" : ""}>${escapeHTML(m.name)}</option>`).join("");
+ selA.innerHTML = optHTML(vsPlayerAId);
+ selB.innerHTML = optHTML(vsPlayerBId);
+ if(members.length < 2){
+  const need = `<div class="empty">1:1 비교를 하려면 회원이 2명 이상 필요합니다.</div>`;
+  if(summaryEl) summaryEl.innerHTML = need;
+  if(barsEl) barsEl.innerHTML = need;
+  if(radarEl) radarEl.innerHTML = need;
+  if(h2hEl) h2hEl.innerHTML = need;
+  if(chemEl) chemEl.innerHTML = need;
+  return;
+ }
+ const mA = memberById(vsPlayerAId), mB = memberById(vsPlayerBId);
+ if(!mA || !mB) return;
+ const cmp = vsComparison(mA, mB);
+ const first = m => String(m.name || "?").trim().charAt(0) || "?";
+ if(summaryEl) summaryEl.innerHTML = `
+  <div class="vs-faceoff">
+   <div class="vs-side a"><div class="vs-avatar a">${escapeHTML(first(mA))}</div><div class="vs-name">${escapeHTML(mA.name)}</div></div>
+   <div class="vs-mid"><div class="vs-big">VS</div><div class="vs-score"><b class="a">${cmp.aWins}</b> : <b class="b">${cmp.bWins}</b></div><div class="vs-tie">${cmp.ties ? `무승부 ${cmp.ties}항목` : "6개 항목 비교"}</div></div>
+   <div class="vs-side b"><div class="vs-avatar b">${escapeHTML(first(mB))}</div><div class="vs-name">${escapeHTML(mB.name)}</div></div>
+  </div>`;
+ if(barsEl) barsEl.innerHTML = cmp.rows.map(r => `
+  <div class="vs-metric" data-metric="${escapeHTML(r.key)}">
+   <div class="vs-metric-top">
+    <span class="vs-mval a${r.winner === "a" ? " lead" : ""}"><b>${escapeHTML(r.aText)}</b>${r.aSub ? `<small>${escapeHTML(r.aSub)}</small>` : ""}</span>
+    <span class="vs-mlabel">${escapeHTML(r.label)}</span>
+    <span class="vs-mval b${r.winner === "b" ? " lead" : ""}"><b>${escapeHTML(r.bText)}</b>${r.bSub ? `<small>${escapeHTML(r.bSub)}</small>` : ""}</span>
+   </div>
+   <div class="vs-bar-row"><span class="vs-bar-tag a">A</span><div class="vs-bar-track"><i class="a" style="width:${r.aPct.toFixed(1)}%"></i></div></div>
+   <div class="vs-bar-row"><span class="vs-bar-tag b">B</span><div class="vs-bar-track"><i class="b" style="width:${r.bPct.toFixed(1)}%"></i></div></div>
+  </div>`).join("");
+ const avgA = peerAverageFor(mA.id), avgB = peerAverageFor(mB.id);
+ if(radarEl){
+  radarEl.innerHTML = `
+   <div class="vs-radar-legend">
+    <span class="a"><i></i>${escapeHTML(mA.name)} <small>${avgA.count ? `${avgA.count}명 평균 ${avgA.overall.toFixed(1)}` : "칭찬 대기"}</small></span>
+    <span class="b"><i></i>${escapeHTML(mB.name)} <small>${avgB.count ? `${avgB.count}명 평균 ${avgB.overall.toFixed(1)}` : "칭찬 대기"}</small></span>
+   </div>
+   <div class="radar-wrap">${buildVsRadarSvg(avgA, avgB)}</div>
+   <div class="vs-radar-attrs">${PEER_ATTRIBUTES.map(a => `<div class="vs-radar-attr"><span>${escapeHTML(a.label)}</span><b class="a">${avgA.count ? (avgA.avgs[a.key] || 0).toFixed(1) : "-"}</b><em>vs</em><b class="b">${avgB.count ? (avgB.avgs[a.key] || 0).toFixed(1) : "-"}</b></div>`).join("")}</div>
+   ${(avgA.count || avgB.count) ? "" : `<div class="radar-empty-txt">아직 두 선수에 대한 동료 칭찬이 없습니다.<br><b>동료 칭찬</b> 탭에서 강점을 남기면 두 오각형이 겹쳐 그려집니다.</div>`}`;
+ }
+ const h2h = headToHeadBetween(mA.id, mB.id);
+ if(h2hEl){
+  if(!h2h.sameGames && !h2h.vsGames){
+   h2hEl.innerHTML = `<div class="empty chem-empty">⚔️ 아직 ${escapeHTML(mA.name)} · ${escapeHTML(mB.name)} 두 선수가 함께 뛴 자체전 기록이 없어요.<br>확정된 팀 배정과 경기 결과가 입력되면 맞대결 전적이 자동으로 계산됩니다.</div>`;
+  }else{
+   h2hEl.innerHTML = `
+    <div class="h2h-grid">
+     <div class="h2h-box">
+      <div class="h2h-title">🤝 같은 팀 <span>${h2h.sameGames}경기</span></div>
+      <div class="h2h-big">${h2h.sameGames ? `${h2h.sameWinRate.toFixed(0)}%` : "-"}</div>
+      <div class="h2h-sub">${h2h.sameGames ? `${h2h.sameWins}승 ${h2h.sameLosses}패 ${h2h.sameDraws}무 · 같은 팀 승률` : "같은 팀으로 뛴 경기 없음"}</div>
+     </div>
+     <div class="h2h-box duel">
+      <div class="h2h-title">⚔️ 상대 팀 <span>${h2h.vsGames}경기</span></div>
+      <div class="h2h-duel">
+       <div class="h2h-player a"><b>${escapeHTML(mA.name)}</b><span>${h2h.aWins}승</span></div>
+       <em>vs</em>
+       <div class="h2h-player b"><b>${escapeHTML(mB.name)}</b><span>${h2h.bWins}승</span></div>
+      </div>
+      <div class="h2h-sub">${h2h.vsGames ? `${h2h.aWins}승 ${h2h.bWins}승 · 무승부 ${h2h.draws}` : "상대 팀으로 맞붙은 경기 없음"}</div>
+     </div>
+    </div>
+    <div class="muted h2h-note">같은 팀 ${h2h.sameGames}경기 · 상대 팀 ${h2h.vsGames}경기 · 확정 팀 배정 + 자체전 결과 기준</div>`;
+  }
+ }
+ if(chemEl) chemEl.innerHTML = `<div class="vs-chem-grid">${vsChemColumnHTML(mA, "a")}${vsChemColumnHTML(mB, "b")}</div>`;
 }
 
 /* =========================================================
@@ -7480,6 +8117,7 @@ function syncTabsUI(){
  $("statsRankingPane").classList.toggle("hidden", statsSubTab !== "ranking");
  $("statsPeerPane").classList.toggle("hidden", statsSubTab !== "peer");
  $("statsAttendancePane").classList.toggle("hidden", statsSubTab !== "attendance");
+ $("statsVersusPane").classList.toggle("hidden", statsSubTab !== "versus");
  const duesKey = (duesSubTab === "court" || duesSubTab === "ledger") ? duesSubTab : "annual";
  document.querySelectorAll('[data-act="duesSub"]').forEach(b => b.classList.toggle("active", b.dataset.arg === duesKey));
  $("duesAnnualPane").classList.toggle("hidden", duesKey !== "annual");
@@ -8002,6 +8640,24 @@ $("wishChoices").addEventListener("change", onWishChoiceChange);
 $("statsMember").addEventListener("change", e => {
  statsMemberId = e.target.value;
  renderPersonalStats();
+});
+
+$("vsPlayerA").addEventListener("change", e => {
+ const v = String(e && e.target ? e.target.value || "" : "");
+ const prevA = vsPlayerAId;
+ if(!memberById(v)) return;
+ vsPlayerAId = v;
+ if(vsPlayerBId === v) vsPlayerBId = (prevA && prevA !== v && memberById(prevA)) ? prevA : (defaultVsPlayerB(v) || v);
+ renderVsPane();
+});
+
+$("vsPlayerB").addEventListener("change", e => {
+ const v = String(e && e.target ? e.target.value || "" : "");
+ const prevB = vsPlayerBId;
+ if(!memberById(v)) return;
+ vsPlayerBId = v;
+ if(vsPlayerAId === v) vsPlayerAId = (prevB && prevB !== v && memberById(prevB)) ? prevB : (defaultVsPlayerB(v) || v);
+ renderVsPane();
 });
 
 $("peerTarget").addEventListener("change", e => {
