@@ -726,7 +726,8 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
 .section-toggle .toggle-caret{flex:none;color:#ff963f;font-size:14px;font-weight:900}
 .section-toggle[aria-expanded="true"]{border-color:rgba(255,139,53,.45)}
 .section-toggle.in-card{margin:0 0 10px;background:#142238;border-color:#33465e;border-radius:11px;padding:10px 12px;box-shadow:none;font-size:13px}
-.peer-scale-note{background:#0f1a2b;border:1px solid #24344a;border-radius:10px;padding:8px 10px;margin:0 0 11px;font-size:11.5px;font-weight:800;color:#cbd5e1;line-height:1.55;text-align:center}
+.peer-scale-note{background:#0f1a2b;border:1px solid #24344a;border-radius:10px;padding:8px 10px;margin:0 0 11px;font-size:11px;font-weight:800;color:#cbd5e1;line-height:1.55;text-align:center;word-break:keep-all}
+.my-name-bar .myname-label{white-space:nowrap;flex:none}
 </style>
 </head>
 
@@ -2327,8 +2328,8 @@ function renderMyNameBars(){
   const el = $(id);
   if(!el) return;
   el.innerHTML = me
-   ? `👤 내 이름: <b>${escapeHTML(me.name)}</b> ${roleBadgeHTML(me.role)}<button class="link-btn" data-act="changeMemberPin">비밀번호 변경</button>`
-   : `👤 내 이름: <span class="chip-muted">로그인 전 · 홈에서 이름과 4자리 비밀번호로 로그인하세요</span>`;
+   ? `<span class="myname-label">👤 내 이름:</span> <b>${escapeHTML(me.name)}</b> ${roleBadgeHTML(me.role)}<button class="link-btn" data-act="changeMemberPin">비밀번호 변경</button>`
+   : `<span class="myname-label">👤 내 이름:</span> <span class="chip-muted">로그인 전 · 홈에서 이름과 4자리 비밀번호로 로그인하세요</span>`;
  });
 
  /* 기록 제보는 '내가 기록한 선수'를 고르는 화면이므로 내 이름을 덮어쓰지 않고 기본값으로만 쓴다 */
