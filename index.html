@@ -435,6 +435,70 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 #bottomNav button svg{width:22px;height:22px}
 #bottomNav button.active{color:#ff963f;box-shadow:inset 0 2px 0 #ff963f}
 
+/* ---------- 홈 팀 공지 배너 ---------- */
+.notice-card{position:relative;background:linear-gradient(135deg,rgba(255,139,53,.18) 0%,rgba(255,139,53,.04) 100%);border:1px solid rgba(255,139,53,.42);border-radius:18px;padding:13px 14px 13px 18px;margin-bottom:13px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.notice-card:before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:4px;border-radius:0 4px 4px 0;background:#ff8b35}
+.notice-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.notice-kicker{font-size:12px;font-weight:900;color:#ffb27a;letter-spacing:.8px}
+.notice-text{font-size:15px;font-weight:800;color:#f8fafc;line-height:1.55;white-space:pre-line;word-break:break-word}
+.notice-card textarea{margin:2px 0 9px;background:#101a2b;min-height:76px}
+.notice-actions{margin-top:9px}
+.notice-add{width:100%;background:rgba(255,139,53,.08);border:1px dashed rgba(255,139,53,.55);color:#ffb27a;font-size:13px;font-weight:900;padding:11px;border-radius:13px}
+
+/* ---------- 총무 인증(PIN) ---------- */
+.admin-bar{margin-bottom:13px}
+.admin-bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#16243a;border:1px solid #2c3b50;border-radius:14px;padding:10px 12px}
+.admin-badge{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900;background:#2c3e56;color:#dbeafe;white-space:nowrap}
+.admin-badge.unlocked{background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.38)}
+.admin-badge.locked{background:rgba(255,139,53,.14);color:#ffb27a;border:1px solid rgba(255,139,53,.36)}
+.admin-bar-btns{display:flex;gap:6px;margin-left:auto}
+.lock-hint{display:flex;gap:7px;background:rgba(148,163,184,.1);border:1px solid #2a3a50;color:#94a3b8;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700;line-height:1.5;margin-bottom:13px}
+.modal-back{position:fixed;inset:0;z-index:80;background:rgba(6,11,20,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-card{width:100%;max-width:370px;background:#16243a;border:1px solid #33445d;border-radius:20px;padding:18px;box-shadow:0 22px 54px rgba(0,0,0,.55)}
+.modal-card h3{font-size:17px;margin-bottom:5px}
+.modal-card .label{margin-top:10px}
+.pin-input{text-align:center;letter-spacing:14px;font-size:24px;font-weight:900;padding:13px 8px;background:#0f1a2b;text-indent:14px}
+.pin-err{color:#fca5a5;font-size:12px;font-weight:800;margin:-4px 0 9px}
+.pin-tip{background:rgba(255,139,53,.1);border:1px solid rgba(255,139,53,.28);color:#fdba74;border-radius:11px;padding:9px 11px;font-size:11.5px;font-weight:700;line-height:1.5;margin:10px 0 12px}
+
+/* ---------- 주장(캡틴) ---------- */
+.team-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 6px;padding:9px 11px;border-radius:12px;background:rgba(255,139,53,.12);border:1px solid rgba(255,139,53,.34)}
+.team-cap-main{font-size:12px;font-weight:900;color:#ffb27a;letter-spacing:.2px}
+.team-cap-main b{font-size:15px;color:#f8fafc;margin-left:3px}
+.cap-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;background:#ff8b35;color:#1a1206;font-size:11px;font-weight:900;white-space:nowrap}
+button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
+.saved-cap{font-size:12px;color:#ffb27a;font-weight:800}
+
+/* ---------- 결과 리포트 이미지 버튼 ---------- */
+.report-btn{width:100%;margin-top:8px;background:#22344b;border:1px solid #3d5170;color:#f8fafc;padding:11px;font-size:13px;border-radius:12px;font-weight:900}
+
+/* ---------- 경기 소감 ---------- */
+.fb-box{margin-top:10px;background:#0f1a2b;border:1px solid #2a3a50;border-radius:13px;padding:11px 12px}
+.fb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.fb-title{font-size:14px;font-weight:900;color:#f8fafc}
+.fb-form{background:#142238;border:1px solid #26364c;border-radius:12px;padding:10px 11px;margin-bottom:9px}
+.fb-form textarea{min-height:56px;font-size:14px}
+.fb-form .label{margin-top:2px}
+.fb-need-name{font-size:12px;line-height:1.6;margin-bottom:8px}
+.fb-list{display:flex;flex-direction:column;gap:6px;margin-bottom:9px}
+.fb-item{background:#142238;border:1px solid #22334a;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.55;white-space:pre-line}
+.fb-item-name{font-weight:900;color:#ffb27a;font-size:12px;margin-bottom:2px}
+.fb-good{color:#bbf7d0}
+.fb-improve{color:#fde68a}
+.fb-summary{background:rgba(255,139,53,.08);border:1px solid rgba(255,139,53,.26);border-radius:12px;padding:10px 11px}
+.fb-summary-head{font-size:12px;font-weight:900;color:#f8fafc;margin-bottom:8px}
+.fb-summary-col{margin-bottom:8px}
+.fb-summary-col:last-child{margin-bottom:0}
+.fb-summary-label{font-size:11px;font-weight:900;letter-spacing:.3px;margin-bottom:4px}
+.fb-summary-label.good{color:#4ade80}
+.fb-summary-label.improve{color:#facc15}
+.fb-group{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;font-size:12px;line-height:1.5;margin-bottom:3px}
+.fb-group-head{display:inline-flex;align-items:center;gap:4px}
+.fb-topic{display:inline-flex;padding:2px 7px;border-radius:999px;background:#2c3e56;color:#dbeafe;font-size:10.5px;font-weight:900}
+.fb-group b{font-size:11px;color:#ffb27a}
+.fb-group .muted{flex:1;min-width:0}
+.fb-empty{font-size:11.5px}
+
 @media (min-width:560px){
  .stat-grid{grid-template-columns:repeat(4,1fr)}
  .season-grid{grid-template-columns:repeat(4,1fr)}
@@ -499,6 +563,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 
 <!-- ================= HOME ================= -->
 <section id="page-home" class="page">
+ <div class="notice-card hidden" id="homeNotice"></div>
  <div class="sync-banner hidden" id="syncErrorBanner" role="alert"></div>
 
  <div class="card myname-card hidden" id="myNameSetupHome"></div>
@@ -855,6 +920,8 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
   </div>
   <button class="secondary small" data-act="closeMembers">← 홈으로</button>
  </div>
+ <div class="admin-bar" id="membersAdminBar"></div>
+ <div class="lock-hint hidden" id="membersLockHint">🔒 회원 삭제·수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능</div>
  <button class="members-link" data-act="openDues">
   <span>💰 회비 관리 · 연 회비 / 구장비·게스트 정산 / 팀 공금 장부</span>
   <span>→</span>
@@ -888,6 +955,8 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
   </div>
   <button class="secondary small" data-act="closeDues">← 홈으로</button>
  </div>
+ <div class="admin-bar" id="duesAdminBar"></div>
+ <div class="lock-hint hidden" id="duesLockHint">🔒 회비 금액·납부·장부 수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능</div>
 
  <div class="seg-tabs">
   <button data-act="duesSub" data-arg="annual" class="active">연 회비</button>
@@ -993,6 +1062,39 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
  </button>
 </nav>
 
+<div class="modal-back hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+ <div class="modal-card">
+  <h3 id="pinModalTitle">🔒 총무 인증</h3>
+  <div class="muted">회비·공지·기록 승인은 총무만 수정할 수 있어요. 조회는 누구나 가능합니다.</div>
+  <label class="label">4자리 비밀번호</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="pinInput" placeholder="••••" autocomplete="off" aria-label="총무 4자리 비밀번호">
+  <div class="pin-err hidden" id="pinError"></div>
+  <div class="pin-tip">초기 비밀번호: 0000 · 잠금 해제 후 변경 가능</div>
+  <div class="row tight">
+   <button class="primary" data-act="submitPin">확인</button>
+   <button class="secondary" data-act="closePin">취소</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal-back hidden" id="pinChangeModal" role="dialog" aria-modal="true" aria-labelledby="pinChangeTitle">
+ <div class="modal-card">
+  <h3 id="pinChangeTitle">🔑 총무 비밀번호 변경</h3>
+  <div class="muted">숫자 4자리로 바꿀 수 있어요. 바꾼 비밀번호는 단톡방에 공유하지 마세요.</div>
+  <label class="label">현재 비밀번호</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="pinCurrent" placeholder="••••" autocomplete="off" aria-label="현재 비밀번호">
+  <label class="label">새 비밀번호</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="pinNew" placeholder="••••" autocomplete="off" aria-label="새 비밀번호">
+  <label class="label">새 비밀번호 확인</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="pinConfirm" placeholder="••••" autocomplete="off" aria-label="새 비밀번호 확인">
+  <div class="pin-err hidden" id="pinChangeError"></div>
+  <div class="row tight" style="margin-top:12px">
+   <button class="primary" data-act="savePinChange">변경 저장</button>
+   <button class="secondary" data-act="closePinChange">취소</button>
+  </div>
+ </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -1055,10 +1157,14 @@ const LEDGER_EXPENSE_CATEGORIES = ["구장료","음료·간식","유니폼·옷 
 const LEDGER_INCOME_CATEGORIES = ["연회비(수시)","게스트비","기타 수입"];
 const SCRIMMAGE_TEAMS = ["A","B","C"];
 const SCRIMMAGE_TEAM_LABELS = { A:"A팀", B:"B팀", C:"C팀" };
+const DEFAULT_ADMIN_PIN = "0000";             // 총무 초기 비밀번호 (잠금 해제 후 변경 가능)
+const ADMIN_SESSION_KEY = "okf_admin_unlocked"; // 이 브라우저 세션에서만 유지
+const NOTICE_MAX = 240;
 
 /* ---------- 상태 ---------- */
 let data = {
- members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{},
+ members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{}, matchFeedback:{},
+ adminPin:DEFAULT_ADMIN_PIN, notice:{ text:"", updatedAt:"" },
  dues:{ monthlyFee:DEFAULT_MONTHLY_FEE, monthlyPaid:{}, annualFee:DEFAULT_ANNUAL_FEE, annualPaid:{}, courtSettlements:{}, ledger:[] }
 };
 
@@ -1109,6 +1215,15 @@ let ledgerCategory = "";              // 선택된 장부 카테고리
 let duesCourtDate = "";               // YYYY-MM-DD
 let duesCourtDateChosen = false;      // 사용자가 직접 고른 날짜면 자동 기본값으로 덮지 않음
 let courtDraft = null;                // { date, totalFee, includeGuests }
+
+/* 총무 4자리 PIN 잠금 · 홈 공지 · 경기 소감 · 팀 주장 */
+let adminUnlocked = false;            // 이 브라우저 세션에서 총무 인증됨
+let pinModalOpen = false;             // 🔒 총무 인증 모달 열림
+let pinChangeOpen = false;            // 비밀번호 변경 모달 열림
+let pinError = "";                    // 인증/변경 실패 안내
+let pendingAdminAction = null;        // 인증 후 자동으로 이어서 실행할 동작
+let noticeEditing = false;            // 홈 팀 공지 편집 중
+let generatedCaptains = [];           // 팀별 주장 id (generatedTeams와 같은 순서 · ""이면 자동)
 
 /* ---------- 유틸 ---------- */
 function $(id){ return document.getElementById(id); }
@@ -1790,6 +1905,41 @@ function normalizeMomVotes(raw){
  return out;
 }
 
+function normalizeAdminPin(value){
+ const v = String(value === null || value === undefined ? "" : value).trim();
+ return /^\d{4}$/.test(v) ? v : DEFAULT_ADMIN_PIN;
+}
+
+/* 홈 팀 공지 (기존 문서에 없으면 빈 공지로 호환) */
+function normalizeNotice(raw){
+ const src = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+ return {
+  text: String(src.text || "").slice(0, NOTICE_MAX),
+  updatedAt: String(src.updatedAt || "")
+ };
+}
+
+/* 경기별 소감: { [matchId]: { [memberId]: { good, improve, updatedAt } } } */
+function normalizeMatchFeedback(raw){
+ const out = {};
+ if(!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+ Object.keys(raw).forEach(matchId => {
+  const bucket = raw[matchId];
+  if(!matchId || !bucket || typeof bucket !== "object" || Array.isArray(bucket)) return;
+  const clean = {};
+  Object.keys(bucket).forEach(memberId => {
+   const f = bucket[memberId];
+   if(!memberId || !f || typeof f !== "object" || Array.isArray(f)) return;
+   const good = String(f.good || "").slice(0, 400).trim();
+   const improve = String(f.improve || "").slice(0, 400).trim();
+   if(!good && !improve) return;
+   clean[String(memberId)] = { good, improve, updatedAt: String(f.updatedAt || "") };
+  });
+  if(Object.keys(clean).length) out[String(matchId)] = clean;
+ });
+ return out;
+}
+
 function normalizeData(raw){
  const src = (raw && typeof raw === "object") ? raw : {};
  return {
@@ -1804,6 +1954,9 @@ function normalizeData(raw){
   submissions: Array.isArray(src.submissions) ? src.submissions.filter(s => s && s.id) : [],
   peerRatings: normalizePeerRatings(src.peerRatings),
   momVotes: normalizeMomVotes(src.momVotes),
+  matchFeedback: normalizeMatchFeedback(src.matchFeedback),
+  adminPin: normalizeAdminPin(src.adminPin),
+  notice: normalizeNotice(src.notice),
   dues: normalizeDues(src.dues)
  };
 }
@@ -1829,6 +1982,9 @@ async function change(fn){
    if(!Array.isArray(d.peerRatings)) d.peerRatings = [];
    if(!d.momVotes || typeof d.momVotes !== "object" || Array.isArray(d.momVotes)) d.momVotes = {};
    else d.momVotes = normalizeMomVotes(d.momVotes);
+   d.matchFeedback = normalizeMatchFeedback(d.matchFeedback);
+   d.adminPin = normalizeAdminPin(d.adminPin);
+   d.notice = normalizeNotice(d.notice);
    if(!d.dues || typeof d.dues !== "object" || Array.isArray(d.dues)) d.dues = defaultDues();
    else d.dues = normalizeDues(d.dues);
    fn(d);
@@ -1888,9 +2044,300 @@ function setTab(tab){
 
 function resetGenerated(){
  generatedTeams = [];
+ generatedCaptains = [];
  generatedDate = "";
  lastAssignmentId = "";
  guestSnapshot = [];
+}
+
+/* =========================================================
+   총무 4자리 PIN 잠금 (조회는 누구나 · 수정은 총무만)
+   ========================================================= */
+function sessionGet(key){
+ try{
+  return (typeof sessionStorage !== "undefined" && sessionStorage) ? sessionStorage.getItem(key) : null;
+ }catch(e){ return null; }
+}
+
+function sessionSet(key, value){
+ try{
+  if(typeof sessionStorage !== "undefined" && sessionStorage) sessionStorage.setItem(key, value);
+ }catch(e){ /* 사생활 보호 모드 등 저장 불가 환경은 무시 */ }
+}
+
+/* 지금 유효한 총무 비밀번호 (데이터에 없거나 형식이 틀리면 초기값 0000) */
+function currentAdminPin(){
+ return normalizeAdminPin(data && data.adminPin);
+}
+
+function openPinModal(){
+ pinError = "";
+ pinModalOpen = true;
+ const modal = $("pinModal");
+ if(modal) modal.classList.remove("hidden");
+ const inp = $("pinInput");
+ if(inp){
+  inp.value = "";
+  if(typeof inp.focus === "function") setTimeout(() => { try{ inp.focus(); }catch(e){} }, 60);
+ }
+ setPinErrorBox("pinError", "");
+}
+
+function closePinModal(){
+ pinModalOpen = false;
+ pendingAdminAction = null;
+ pinError = "";
+ const modal = $("pinModal");
+ if(modal) modal.classList.add("hidden");
+}
+
+function setPinErrorBox(id, message){
+ const box = $(id);
+ if(!box) return;
+ box.textContent = message || "";
+ box.classList.toggle("hidden", !message);
+}
+
+/* 4자리 PIN 확인 → 통과하면 잠금 해제하고, 대기 중이던 동작을 자동으로 이어서 실행 */
+async function submitPin(){
+ const inp = $("pinInput");
+ const value = String(inp && inp.value !== undefined ? inp.value : "").trim();
+ let msg = "";
+ if(!/^\d{4}$/.test(value)) msg = "4자리 숫자를 입력해 주세요.";
+ else if(value !== currentAdminPin()) msg = "비밀번호가 맞지 않습니다. 다시 확인해 주세요.";
+ pinError = msg;
+ setPinErrorBox("pinError", msg);
+ if(msg) return false;
+
+ adminUnlocked = true;
+ sessionSet(ADMIN_SESSION_KEY, "1");
+ pinModalOpen = false;
+ pinError = "";
+ const modal = $("pinModal");
+ if(modal) modal.classList.add("hidden");
+ if(inp) inp.value = "";
+ toast("🔓 총무 인증 완료 · 회비·공지·기록 승인을 수정할 수 있어요");
+ render();
+
+ const pending = pendingAdminAction;
+ pendingAdminAction = null;
+ if(pending) await runPendingAdminAction(pending);
+ return true;
+}
+
+async function runPendingAdminAction(pending){
+ if(!pending || !pending.tag) return;
+ const runner = ADMIN_RETRY[pending.tag];
+ if(!runner) return;
+ try{
+  await runner(pending.id, pending.arg);
+ }catch(e){
+  alert("실행 실패: " + (e && e.message ? e.message : e));
+ }
+}
+
+/* 잠긴 상태에서 누른 수정 동작은 인증 후 이 목록을 통해 그대로 이어진다 */
+const ADMIN_RETRY = {
+ toggleAnnualPaid: id => toggleAnnualPaid(id),
+ saveAnnualFee: () => saveAnnualFee(),
+ editAnnualDetail: id => editAnnualDetail(id),
+ saveAnnualDetail: id => saveAnnualDetail(id),
+ saveCourtSettings: () => saveCourtSettings(false),
+ toggleCourtPaid: id => toggleCourtPaid(id),
+ addLedgerEntry: () => addLedgerEntry(),
+ deleteLedgerEntry: id => deleteLedgerEntry(id),
+ approveSubmission: id => approveSubmission(id),
+ rejectSubmission: id => rejectSubmission(id),
+ deleteMatchById: (id, msg) => deleteMatchById(id, msg || "이 경기를 삭제하시겠습니까?"),
+ deleteMember: id => deleteMember(id),
+ editNotice: () => openNoticeEditor()
+};
+
+/* 수정 동작의 공통 잠금 검사: 잠겨 있으면 PIN 입력창을 띄우고 false */
+function requireAdmin(tag, id, arg){
+ if(adminUnlocked) return true;
+ pendingAdminAction = { tag: tag || "", id: id === undefined ? "" : id, arg: arg === undefined ? "" : arg };
+ openPinModal();
+ return false;
+}
+
+/* 세션 잠금 (인증 배지의 '잠금' 버튼) */
+function lockAdmin(){
+ adminUnlocked = false;
+ sessionSet(ADMIN_SESSION_KEY, "0");
+ noticeEditing = false;
+ toast("🔒 총무 잠금 완료 · 다시 수정하려면 인증해 주세요");
+ render();
+}
+
+function openPinChangeModal(){
+ pinChangeOpen = true;
+ ["pinCurrent", "pinNew", "pinConfirm"].forEach(id => { const el = $(id); if(el) el.value = ""; });
+ setPinErrorBox("pinChangeError", "");
+ const modal = $("pinChangeModal");
+ if(modal) modal.classList.remove("hidden");
+ const first = $("pinCurrent");
+ if(first && typeof first.focus === "function") setTimeout(() => { try{ first.focus(); }catch(e){} }, 60);
+}
+
+function closePinChangeModal(){
+ pinChangeOpen = false;
+ setPinErrorBox("pinChangeError", "");
+ const modal = $("pinChangeModal");
+ if(modal) modal.classList.add("hidden");
+}
+
+async function savePinChange(){
+ const curEl = $("pinCurrent"), newEl = $("pinNew"), conEl = $("pinConfirm");
+ const cur = String(curEl && curEl.value !== undefined ? curEl.value : "").trim();
+ const next = String(newEl && newEl.value !== undefined ? newEl.value : "").trim();
+ const con = String(conEl && conEl.value !== undefined ? conEl.value : "").trim();
+ let msg = "";
+ if(cur !== currentAdminPin()) msg = "현재 비밀번호가 맞지 않습니다.";
+ else if(!/^\d{4}$/.test(next)) msg = "새 비밀번호는 숫자 4자리로 입력해 주세요.";
+ else if(next !== con) msg = "새 비밀번호가 서로 다릅니다.";
+ else if(next === cur) msg = "지금 쓰는 비밀번호와 다른 번호로 바꿔 주세요.";
+ setPinErrorBox("pinChangeError", msg);
+ if(msg) return false;
+
+ let ok = false;
+ await change(d => { d.adminPin = next; ok = true; });
+ if(!ok) return false;
+
+ adminUnlocked = true;
+ sessionSet(ADMIN_SESSION_KEY, "1");
+ pinChangeOpen = false;
+ const modal = $("pinChangeModal");
+ if(modal) modal.classList.add("hidden");
+ ["pinCurrent", "pinNew", "pinConfirm"].forEach(id => { const el = $(id); if(el) el.value = ""; });
+ toast("🔑 총무 비밀번호가 변경되었습니다");
+ render();
+ return true;
+}
+
+/* 회비 관리 · 팀 운영 상단 총무 인증 배지 */
+function adminBarHTML(){
+ if(adminUnlocked){
+  return `<div class="admin-bar-in">
+   <span class="admin-badge unlocked">🔓 총무 인증됨</span>
+   <span class="muted">회비 · 공지 · 기록 승인 수정 가능</span>
+   <div class="admin-bar-btns">
+    <button class="secondary small" data-act="changePassword">비밀번호 변경</button>
+    <button class="secondary small" data-act="lockAdmin">잠금</button>
+   </div>
+  </div>`;
+ }
+ return `<div class="admin-bar-in">
+  <span class="admin-badge locked">🔒 총무 전용 수정 잠금</span>
+  <span class="muted">조회는 누구나 · 수정은 총무 인증 후</span>
+  <div class="admin-bar-btns">
+   <button class="secondary small" data-act="openPin">🔑 총무 인증</button>
+  </div>
+ </div>`;
+}
+
+function renderAdminBars(){
+ ["duesAdminBar", "membersAdminBar"].forEach(id => {
+  const el = $(id);
+  if(el) el.innerHTML = adminBarHTML();
+ });
+ const duesHint = $("duesLockHint");
+ if(duesHint){
+  const locked = !adminUnlocked;
+  duesHint.innerHTML = locked ? "🔒 회비 금액·납부·장부 수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능" : "";
+  duesHint.classList.toggle("hidden", !locked);
+ }
+ const membersHint = $("membersLockHint");
+ if(membersHint){
+  const locked = !adminUnlocked;
+  membersHint.innerHTML = locked ? "🔒 회원 삭제·수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능" : "";
+  membersHint.classList.toggle("hidden", !locked);
+ }
+}
+
+/* =========================================================
+   홈 팀 공지 배너
+   ========================================================= */
+function noticeData(){
+ return normalizeNotice(data && data.notice);
+}
+
+function renderHomeNotice(){
+ const el = $("homeNotice");
+ if(!el) return;
+ const n = noticeData();
+
+ if(noticeEditing && adminUnlocked){
+  el.classList.remove("hidden");
+  el.innerHTML = `<div class="notice-head">
+    <span class="notice-kicker">📢 팀 공지 편집 <span class="admin-badge unlocked">🔓 총무</span></span>
+    <span class="muted">${n.updatedAt ? escapeHTML(formatDateKo(String(n.updatedAt).slice(0,10))) + " 수정" : "새 공지"}</span>
+   </div>
+   <textarea id="noticeText" maxlength="${NOTICE_MAX}" placeholder="예: 이번 주 토요일 06:00 모란구장 · 우천 시 단톡 공지 · 조끼 챙기기">${escapeHTML(n.text)}</textarea>
+   <div class="row tight notice-actions">
+    <button class="primary small" data-act="saveNotice">공지 저장</button>
+    <button class="secondary small" data-act="cancelNotice">취소</button>
+   </div>`;
+  return;
+ }
+
+ if(n.text){
+  el.classList.remove("hidden");
+  el.innerHTML = `<div class="notice-head">
+    <span class="notice-kicker">📢 팀 공지</span>
+    <span class="muted">${n.updatedAt ? escapeHTML(formatDateKo(String(n.updatedAt).slice(0,10))) : "총무 공지"}</span>
+   </div>
+   <div class="notice-text">${escapeHTML(n.text)}</div>
+   ${adminUnlocked ? `<div class="row tight notice-actions">
+    <button class="secondary small" data-act="editNotice">공지 수정</button>
+    <button class="secondary small" data-act="clearNotice">공지 삭제</button>
+   </div>` : ""}`;
+  return;
+ }
+
+ if(adminUnlocked){
+  el.classList.remove("hidden");
+  el.innerHTML = `<button class="notice-add" data-act="editNotice">＋ 공지 등록 (총무)</button>`;
+  return;
+ }
+
+ el.classList.add("hidden");
+ el.innerHTML = "";
+}
+
+function openNoticeEditor(){
+ if(!requireAdmin("editNotice")) return;
+ noticeEditing = true;
+ renderHomeNotice();
+ const ta = $("noticeText");
+ if(ta && typeof ta.focus === "function") setTimeout(() => { try{ ta.focus(); }catch(e){} }, 60);
+}
+
+async function saveNotice(){
+ if(!requireAdmin("editNotice")) return;
+ const ta = $("noticeText");
+ const text = String(ta && ta.value !== undefined ? ta.value : "")
+  .split("\n").map(l => l.trim()).filter(Boolean).join("\n").slice(0, NOTICE_MAX);
+ let ok = false;
+ await change(d => {
+  d.notice = { text, updatedAt: text ? new Date().toISOString() : "" };
+  ok = true;
+ });
+ if(!ok) return;
+ noticeEditing = false;
+ toast(text ? "📢 팀 공지가 등록되었습니다" : "팀 공지를 비웠습니다");
+ render();
+}
+
+async function clearNotice(){
+ if(!requireAdmin("editNotice")) return;
+ if(!confirm("홈 팀 공지를 삭제하시겠습니까?")) return;
+ let ok = false;
+ await change(d => { d.notice = { text:"", updatedAt:"" }; ok = true; });
+ if(!ok) return;
+ noticeEditing = false;
+ toast("팀 공지를 삭제했습니다");
+ render();
 }
 
 /* =========================================================
@@ -2090,6 +2537,7 @@ async function saveCalMatch(){
 }
 
 async function deleteMatchById(id, confirmMsg){
+ if(!requireAdmin("deleteMatchById", id, confirmMsg || "")) return;
  if(!confirm(confirmMsg || "이 경기를 삭제하시겠습니까?")) return;
  const ok = await change(d => {
   d.matches = (d.matches || []).filter(m => m && m.id !== id);
@@ -2184,6 +2632,7 @@ async function saveMemberEdit(id){
 }
 
 async function deleteMember(id){
+ if(!requireAdmin("deleteMember", id)) return;
  const m = memberById(id);
  if(!confirm(`'${m ? m.name : "회원"}'을(를) 삭제하시겠습니까?\n이 회원의 기록과 선호 정보도 함께 삭제됩니다.`)) return;
  const ok = await change(d => {
@@ -2572,6 +3021,7 @@ function makeTeams(){
  }
  guestSnapshot = [];
  generatedTeams = generateBalancedTeams(ids, count);
+ generatedCaptains = [];   // 주장은 자동 선정(정회원 우선)으로 초기화
  generatedDate = teamsDate;
  lastAssignmentId = "";
  render();
@@ -2585,6 +3035,67 @@ function teamMemberList(teamIds){
   const p = playerById(id);
   return p ? p : { id, name:"탈퇴 회원", position:"-", missing:true };
  });
+}
+
+/* ---------- 👑 팀 주장 (캡틴) ----------
+   팀별 captainId를 저장하되, 지정이 없으면 정회원 중 포지션 순서상 첫 선수를 자동 주장으로 쓴다.
+   저장된 팀 배정은 [{ ids:[...], captainId }] 형태이고, 예전 배열 형식도 그대로 읽는다. */
+function autoCaptainId(teamIds){
+ const players = teamMemberList(teamIds).sort((a,b) =>
+  positionRank(a.position) - positionRank(b.position) ||
+  String(a.name).localeCompare(String(b.name), "ko")
+ );
+ const regular = players.find(p => !p.isGuest && !p.missing);
+ const pick = regular || players[0];
+ return pick ? pick.id : "";
+}
+
+function teamCaptainId(index){
+ const team = generatedTeams[index] || [];
+ const saved = String(generatedCaptains[index] || "");
+ if(saved && team.indexOf(saved) >= 0 && playerById(saved)) return saved;
+ return autoCaptainId(team);
+}
+
+function playerNameById(id){
+ const p = playerById(id);
+ return p ? p.name : "미정";
+}
+
+function setTeamCaptain(index, playerId){
+ const team = generatedTeams[index];
+ if(!team || !playerId) return;
+ if(team.indexOf(playerId) < 0) return alert("그 팀에 배정된 선수만 주장으로 지정할 수 있습니다.");
+ generatedCaptains[index] = playerId;
+ renderTeams();
+ toast(`👑 ${playerNameById(playerId)} 주장으로 지정했습니다`);
+}
+
+/* 예전 배열 형식 · 새 객체 형식 둘 다 { ids, captainId } 로 읽는다 */
+function normalizeAssignmentTeam(team){
+ if(Array.isArray(team)) return { ids: team.filter(Boolean).map(String), captainId:"" };
+ if(team && typeof team === "object"){
+  const ids = Array.isArray(team.ids) ? team.ids
+   : (Array.isArray(team.members) ? team.members : []);
+  const captainId = String(team.captainId || "");
+  return { ids: ids.filter(Boolean).map(String), captainId: ids.indexOf(captainId) >= 0 ? captainId : "" };
+ }
+ return { ids:[], captainId:"" };
+}
+
+function assignmentTeams(a){
+ return (a && Array.isArray(a.teams) ? a.teams : []).map(normalizeAssignmentTeam);
+}
+
+/* 저장된 배정에서 선수 이름 찾기 (정회원 → 게스트 스냅샷 → 현재 게스트) */
+function assignmentPlayerName(id, assignment){
+ const m = memberById(id);
+ if(m) return m.name;
+ const snap = (assignment && Array.isArray(assignment.guests) ? assignment.guests : [])
+  .find(g => g && g.id === id);
+ if(snap) return snap.name || "게스트";
+ const p = playerById(id);
+ return p ? p.name : "미정";
 }
 
 function teamPositionCounts(teamIds){
@@ -2621,8 +3132,8 @@ function renderGeneratedTeams(){
    String(a.name).localeCompare(String(b.name), "ko")
   );
   const guestN = players.filter(p => p.isGuest).length;
-  const capPlayer = players.find(p => !p.isGuest) || players[0];
-  const captainId = capPlayer ? capPlayer.id : null;
+  const captainId = teamCaptainId(i);
+  const captainName = captainId ? playerNameById(captainId) : "미정";
   const others = generatedTeams.map((_, j) => j).filter(j => j !== i);
   return `<div class="team-card ${st.cls}">
    <div class="team-head">
@@ -2630,15 +3141,20 @@ function renderGeneratedTeams(){
     <div class="team-count"><b>${players.length}</b><span>명</span></div>
    </div>
    <div class="team-meta muted">${players.length}명${guestN ? ` <span class="badge guest">게스트 ${guestN}</span>` : ""} · 선호 포지션 구성 — ${escapeHTML(teamPositionText(team))}</div>
+   <div class="team-cap">
+    <span class="team-cap-main">👑 주장<b>${escapeHTML(captainName)}</b></span>
+    <span class="muted">${captainId ? "아래 👑 버튼으로 변경" : "선수 없음"}</span>
+   </div>
    <div class="team-players">
     ${players.length ? players.map(p => `<div class="team-player">
      <div class="p-main">
       <span class="p-name">${escapeHTML(p.name)}</span>
       ${p.isGuest ? `<span class="badge guest">게스트</span>` : ""}
-      ${p.id === captainId ? `<span class="cap" title="캡틴">C</span>` : ""}
+      ${p.id === captainId ? `<span class="cap-badge">👑 주장</span>` : ""}
       ${p.missing ? `<span class="badge">${escapeHTML(p.position || "-")}</span>` : positionBadgeHTML(p.position)}
      </div>
      <div class="p-move">
+      <button class="mini ${p.id === captainId ? "cap-on" : ""}" data-act="setCaptain" data-id="${escapeHTML(p.id)}" data-arg="${i}" title="${escapeHTML(p.name)} 주장으로 지정" aria-label="${escapeHTML(p.name)} 주장으로 지정">👑</button>
       ${others.map(j => {
        const letter = (TEAM_STYLES[j] && TEAM_STYLES[j].letter) || String.fromCharCode(65 + j);
        return `<button class="mini" data-act="movePlayer" data-id="${escapeHTML(p.id)}" data-arg="${j}" title="팀 ${letter}(으)로 이동">→ ${letter}</button>`;
@@ -2685,7 +3201,7 @@ function renderTeams(){
 function assignmentGuestCount(a){
  if(!a) return 0;
  const ids = new Set();
- (Array.isArray(a.teams) ? a.teams : []).forEach(t => (Array.isArray(t) ? t : []).forEach(id => ids.add(id)));
+ assignmentTeams(a).forEach(t => t.ids.forEach(id => ids.add(id)));
  const snapIds = new Set((Array.isArray(a.guests) ? a.guests : []).map(g => g && g.id).filter(Boolean));
  let n = 0;
  ids.forEach(id => { if(snapIds.has(id) || isGuestPlayer(id)) n++; });
@@ -2708,16 +3224,22 @@ function renderSavedTeams(){
  }
 
  list.innerHTML = arr.map(a => {
-  const summary = a.teams.map((t, i) => {
+  const teams = assignmentTeams(a);
+  const summary = teams.map((t, i) => {
    const letter = (TEAM_STYLES[i] && TEAM_STYLES[i].letter) || String.fromCharCode(65 + i);
-   const len = Array.isArray(t) ? t.length : 0;
-   return `${letter} ${len}명`;
+   return `${letter} ${t.ids.length}명`;
+  }).join(" · ");
+  const capLine = teams.map((t, i) => {
+   const letter = (TEAM_STYLES[i] && TEAM_STYLES[i].letter) || String.fromCharCode(65 + i);
+   const capId = t.captainId || autoCaptainId(t.ids);
+   return `${letter} ${escapeHTML(capId ? assignmentPlayerName(capId, a) : "미정")}`;
   }).join(" · ");
   const guestCount = assignmentGuestCount(a);
   return `<div class="saved-item ${a.id === lastAssignmentId ? "selected" : ""}">
    <div class="saved-main">
     <div><b>${escapeHTML(formatDateKo(a.date))}</b> ${a.confirmed ? `<span class="badge ok">확정</span>` : `<span class="badge">미확정</span>`}${guestCount ? ` <span class="badge guest">게스트 ${guestCount}</span>` : ""}</div>
     <div class="muted">${escapeHTML(summary)}</div>
+    <div class="saved-cap">👑 주장: ${capLine}</div>
    </div>
    <div class="saved-actions">
     <button class="secondary small" data-act="viewAssignment" data-id="${escapeHTML(a.id)}">보기</button>
@@ -2736,6 +3258,7 @@ function movePlayer(memberId, toIdx){
  }
  if(fromIdx < 0 || fromIdx === toIdx) return;
  generatedTeams[toIdx].push(memberId);
+ if(generatedCaptains[fromIdx] === memberId) generatedCaptains[fromIdx] = "";
  renderTeams();
  toast("선수 이동 완료 · 선호 포지션 구성을 다시 계산했습니다.");
 }
@@ -2756,7 +3279,7 @@ async function saveTeams(){
  });
  const assignment = {
   id, date,
-  teams: generatedTeams.map(t => [...t]),
+  teams: generatedTeams.map((t, i) => ({ ids: [...t], captainId: teamCaptainId(i) })),
   guests: guestSnap,
   confirmed: true,
   createdAt: new Date().toISOString()
@@ -2778,7 +3301,9 @@ function viewAssignment(id){
  const a = (data.teamAssignments || []).find(x => x && x.id === id);
  if(!a || !Array.isArray(a.teams)) return alert("저장된 팀 배정을 찾을 수 없습니다.");
  guestSnapshot = Array.isArray(a.guests) ? a.guests.filter(g => g && g.id).map(g => ({ ...g, position:normPosition(g.position) })) : [];
- generatedTeams = a.teams.map(t => Array.isArray(t) ? [...t] : []);
+ const teams = assignmentTeams(a);
+ generatedTeams = teams.map(t => t.ids.slice());
+ generatedCaptains = teams.map(t => t.captainId || "");
  generatedDate = a.date || teamsDate;
  if(a.date) teamsDate = a.date;
  lastAssignmentId = id;
@@ -2846,13 +3371,17 @@ function drawTeamsCanvas(){
  const teamsData = generatedTeams.map((t, i) => {
   const st = teamColors[i] || teamColors[0];
   const players = teamMemberList(t)
-   .map(p => ({ name:p.name, position:normPosition(p.position), isGuest:!!p.isGuest }))
+   .map(p => ({ id:p.id, name:p.name, position:normPosition(p.position), isGuest:!!p.isGuest }))
    .sort((a,b) => positionRank(a.position) - positionRank(b.position) || String(a.name).localeCompare(String(b.name), "ko"));
-  return { st, players, posText: teamPositionText(t), guests: players.filter(p => p.isGuest).length };
+  const captainId = teamCaptainId(i);
+  return {
+   st, players, posText: teamPositionText(t), guests: players.filter(p => p.isGuest).length,
+   captainId, captainName: captainId ? playerNameById(captainId) : "미정"
+  };
  });
 
  const headerH = 150;
- const teamHeadH = 64;
+ const teamHeadH = 96;
  const rowH = 46;
  const teamPad = 16;
  let bodyH = 0;
@@ -2931,6 +3460,11 @@ function drawTeamsCanvas(){
   ctx.font = `600 15px ${FONT}`;
   ctx.fillText(`선호 포지션 구성 — ${td.posText}${td.guests ? ` · 게스트 ${td.guests}` : ""}`, pad + 28, y + teamPad + 48);
 
+  /* 👑 주장 강조 (작은 (C) 대신 이름까지 크게) */
+  ctx.fillStyle = "#ff8b35";
+  ctx.font = `900 20px ${FONT}`;
+  ctx.fillText(`👑 주장: ${td.captainName}`, pad + 28, y + teamPad + 74);
+
   let py = y + teamPad + teamHeadH;
   if(!td.players.length){
    ctx.fillStyle = "#94a3b8";
@@ -2954,6 +3488,11 @@ function drawTeamsCanvas(){
    ctx.textBaseline = "middle";
    ctx.fillText(p.name, pad + 28, midY);
    let cx = pad + 28 + ctx.measureText(p.name).width + 12;
+
+   if(td.captainId && p.id === td.captainId){
+    const cw = canvasPill(ctx, cx, midY, "👑 주장", "rgba(255,139,53,.9)", "#1a1206", 16, 900);
+    cx += cw + 6;
+   }
 
    if(p.isGuest){
     const gw = canvasPill(ctx, cx, midY, "게스트", "rgba(255,139,53,.24)", "#ffb27a", 16, 800);
@@ -3219,6 +3758,8 @@ function renderMatches(){
   const valOf = k => (parsed[k] === undefined || parsed[k] === null ? "" : String(parsed[k]));
   const mom = momTally(m.id);
   const me = myIdentityMember();
+  const fb = analyzeMatchFeedback(m.id);
+  const fbMine = me ? (matchFeedbackFor(m.id)[me.id] || { good:"", improve:"" }) : null;
   const myVote = me ? String(momVotesFor(m.id)[me.id] || "") : "";
   const leaderNames = mom.leaders.map(id => memberName(id)).join(", ");
   const otherMembers = (data.members || []).filter(x => x && (!me || x.id !== me.id));
@@ -3262,6 +3803,37 @@ function renderMatches(){
          : `내 이름: <b>${escapeHTML(me.name)}</b> · 본인은 선택할 수 없고, 다른 팀원 한 명을 찍을 수 있어요.`}</div>`
      : `<div class="muted mom-need-name">👤 내 이름을 설정하면 이 경기의 MOM 투표에 참여할 수 있어요. <button class="secondary small" data-act="goTab" data-arg="attendance">내 이름 설정하러 가기</button></div>`}
    </div>
+   <div class="fb-box">
+    <div class="fb-head">
+     <span class="fb-title">💬 오늘 경기 소감</span>
+     <span class="badge ${fb.count ? "ok" : ""}">${fb.count}명 참여</span>
+    </div>
+    ${me ? `<div class="fb-form">
+      <label class="label">👍 좋았던 점</label>
+      <textarea id="fbGood_${escapeHTML(m.id)}" maxlength="400" placeholder="예: 초반 압박·패스 연결이 좋았고 분위기가 뜨거웠어요">${escapeHTML(fbMine.good || "")}</textarea>
+      <label class="label">🔧 아쉬웠던 점 · 다음엔 이렇게</label>
+      <textarea id="fbImprove_${escapeHTML(m.id)}" maxlength="400" placeholder="예: 후반 체력이 떨어질 때 교대를 조금 더 빨리 했으면 좋겠어요">${escapeHTML(fbMine.improve || "")}</textarea>
+      <button class="primary small" data-act="saveFeedback" data-id="${escapeHTML(m.id)}" style="width:100%">${(fbMine.good || fbMine.improve) ? "내 소감 수정" : "소감 남기기"}</button>
+     </div>`
+     : `<div class="muted fb-need-name">👤 내 이름을 설정하면 이 경기 소감을 남길 수 있어요.</div>`}
+    ${fb.entries.length ? `<div class="fb-list">${fb.entries.map(e => `<div class="fb-item">
+      <div class="fb-item-name">${escapeHTML(e.name)}</div>
+      ${e.good ? `<div class="fb-good">👍 ${escapeHTML(e.good)}</div>` : ""}
+      ${e.improve ? `<div class="fb-improve">🔧 ${escapeHTML(e.improve)}</div>` : ""}
+     </div>`).join("")}</div>` : ""}
+    ${fb.count ? `<div class="fb-summary">
+      <div class="fb-summary-head">🧠 소감 자동 정리 · <b class="orange">${fb.count}명 참여</b></div>
+      <div class="fb-summary-col">
+       <div class="fb-summary-label good">👍 좋았던 점 요약</div>
+       ${feedbackGroupHTML(fb.goodGroups, "아직 좋았던 점 소감이 없어요")}
+      </div>
+      <div class="fb-summary-col">
+       <div class="fb-summary-label improve">🔧 아쉬운 점 · 개선 포인트</div>
+       ${feedbackGroupHTML(fb.improveGroups, "아직 개선 포인트가 없어요")}
+      </div>
+     </div>` : ""}
+    <button class="share-btn" data-act="shareFeedback" data-id="${escapeHTML(m.id)}" style="margin-top:9px">📢 소감 분석 카톡 공유 / 복사</button>
+   </div>
    ${editing ? `<div class="score-editor">
     <div class="muted" style="margin-bottom:7px">자체전 팀별 스코어 입력 — 3팀이면 C팀도 입력</div>
     <div class="score-inputs">
@@ -3278,8 +3850,377 @@ function renderMatches(){
     <button class="secondary small" data-act="editMatchScore" data-id="${escapeHTML(m.id)}">${editing ? "결과 수정 중" : "결과 입력"}</button>
     <button class="danger small" data-act="deleteMatch" data-id="${escapeHTML(m.id)}">삭제</button>
    </div>
+   <button class="report-btn" data-act="matchReport" data-id="${escapeHTML(m.id)}">📷 결과 리포트 이미지</button>
   </div>`;
  }).join("");
+}
+
+/* =========================================================
+   📷 결과 리포트 이미지 (경기별 기록 · 고해상도 캔버스 PNG)
+   ========================================================= */
+function matchReportData(match){
+ const recs = (data.records || []).filter(r => r && match && r.matchId === match.id);
+ const goalMap = {}, assistMap = {};
+ recs.forEach(r => {
+  const name = memberName(r.memberId);
+  const g = Number(r.goals) || 0, a = Number(r.assists) || 0;
+  if(g > 0) goalMap[name] = (goalMap[name] || 0) + g;
+  if(a > 0) assistMap[name] = (assistMap[name] || 0) + a;
+ });
+ const toList = obj => Object.keys(obj)
+  .map(name => ({ name, n: obj[name] }))
+  .sort((a,b) => b.n - a.n || String(a.name).localeCompare(String(b.name), "ko"));
+ const winners = momWinnersByMatch()[match.id] || [];
+ const tally = momTally(match.id);
+ return {
+  scores: parseScrimmageScore(match.teamScores || match.score) || {},
+  goals: toList(goalMap),
+  assists: toList(assistMap),
+  momNames: winners.map(id => memberName(id)).filter(n => n && n !== "알 수 없는 회원"),
+  momVotes: tally.totalVotes,
+  momTop: tally.topVotes
+ };
+}
+
+function wrapCanvasText(ctx, text, maxWidth, maxLines){
+ const parts = String(text || "").split(", ").filter(Boolean);
+ const lines = [];
+ let cur = "";
+ parts.forEach(part => {
+  const next = cur ? cur + ", " + part : part;
+  if(!cur || ctx.measureText(next).width <= maxWidth) cur = next;
+  else { lines.push(cur); cur = part; }
+ });
+ if(cur) lines.push(cur);
+ if(lines.length > maxLines){
+  const kept = lines.slice(0, maxLines);
+  kept[maxLines - 1] = kept[maxLines - 1] + " …";
+  return kept;
+ }
+ return lines;
+}
+
+/* 다크네이비(#101827/#1b293d) + 오렌지(#ff8b35) 디자인의 경기 리포트 PNG */
+function drawMatchReportCanvas(match){
+ const scale = 2;
+ const W = 760;
+ const pad = 40;
+ const FONT = '-apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+ const info = matchReportData(match);
+ const headerH = 132, metaH = 84, scoreH = 142, recH = 128, momH = 136, footH = 54;
+ const H = headerH + metaH + scoreH + recH + momH + footH;
+
+ const canvas = document.createElement("canvas");
+ canvas.width = W * scale;
+ canvas.height = H * scale;
+ const ctx = canvas.getContext("2d");
+ ctx.scale(scale, scale);
+ ctx.textBaseline = "middle";
+
+ const bg = ctx.createLinearGradient(0, 0, W, H);
+ bg.addColorStop(0, "#0d1524");
+ bg.addColorStop(0.5, "#101827");
+ bg.addColorStop(1, "#122033");
+ ctx.fillStyle = bg;
+ ctx.fillRect(0, 0, W, H);
+ ctx.fillStyle = "#ff8b35";
+ ctx.fillRect(0, 0, W, 6);
+
+ /* 헤더 */
+ ctx.textAlign = "left";
+ ctx.fillStyle = "#ff8b35";
+ ctx.font = `900 32px ${FONT}`;
+ ctx.fillText("Our Kickers Forever", pad, 52);
+ ctx.fillStyle = "#94a3b8";
+ ctx.font = `900 15px ${FONT}`;
+ ctx.fillText("MATCH REPORT", pad, 82);
+
+ ctx.textAlign = "right";
+ ctx.fillStyle = "#f8fafc";
+ ctx.font = `900 25px ${FONT}`;
+ ctx.fillText(formatDateKo(match.date), W - pad, 50);
+ ctx.fillStyle = "#94a3b8";
+ ctx.font = `700 15px ${FONT}`;
+ ctx.fillText(match.time ? String(match.time) : "시간 미정", W - pad, 80);
+ ctx.textAlign = "left";
+
+ ctx.strokeStyle = "#24344a";
+ ctx.lineWidth = 1.5;
+ ctx.beginPath();
+ ctx.moveTo(pad, 108);
+ ctx.lineTo(W - pad, 108);
+ ctx.stroke();
+
+ /* 경기 정보 */
+ let y = headerH;
+ ctx.fillStyle = "#f8fafc";
+ ctx.font = `900 26px ${FONT}`;
+ ctx.fillText(match.title || DEFAULT_TITLE, pad, y + 18);
+ ctx.fillStyle = "#94a3b8";
+ ctx.font = `700 16px ${FONT}`;
+ ctx.fillText(`📍 ${match.place || "장소 미정"}`, pad, y + 54);
+ y += metaH;
+
+ /* 스코어 카드 */
+ canvasRoundRect(ctx, pad, y, W - pad * 2, scoreH - 18, 20);
+ ctx.fillStyle = "#1b293d";
+ ctx.fill();
+ ctx.strokeStyle = "#24344a";
+ ctx.lineWidth = 1.5;
+ ctx.stroke();
+ const scoreKeys = Object.keys(info.scores);
+ const sMid = y + (scoreH - 18) / 2;
+ ctx.textAlign = "center";
+ if(scoreKeys.length >= 2){
+  const labelOf = k => SCRIMMAGE_TEAM_LABELS[k] || (k + "팀");
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = `800 17px ${FONT}`;
+  ctx.fillText(scoreKeys.length === 2
+   ? `${labelOf(scoreKeys[0])}  vs  ${labelOf(scoreKeys[1])}`
+   : scoreKeys.map(labelOf).join("  ·  "), W / 2, sMid - 46);
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `900 54px ${FONT}`;
+  ctx.fillText(scoreKeys.length === 2
+   ? `${info.scores[scoreKeys[0]]} : ${info.scores[scoreKeys[1]]}`
+   : scoreKeys.map(k => info.scores[k]).join(" : "), W / 2, sMid + 4);
+  ctx.fillStyle = "#ffb27a";
+  ctx.font = `800 15px ${FONT}`;
+  ctx.fillText("자체전 스코어", W / 2, sMid + 46);
+ }else{
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = `900 30px ${FONT}`;
+  ctx.fillText("결과 미입력", W / 2, sMid);
+ }
+ ctx.textAlign = "left";
+ y += scoreH;
+
+ /* 득점 · 도움 */
+ canvasRoundRect(ctx, pad, y, W - pad * 2, recH - 16, 20);
+ ctx.fillStyle = "#141f31";
+ ctx.fill();
+ ctx.strokeStyle = "#24344a";
+ ctx.lineWidth = 1.5;
+ ctx.stroke();
+ const line1 = y + 34, line2 = y + 78;
+ ctx.font = `900 18px ${FONT}`;
+ ctx.fillStyle = "#ffb27a";
+ ctx.fillText("⚽ 득점", pad + 22, line1);
+ ctx.fillStyle = "#93c5fd";
+ ctx.fillText("🎯 도움", pad + 22, line2);
+ const metricW = W - pad * 2 - 150;
+ ctx.font = `700 18px ${FONT}`;
+ const goalLines = wrapCanvasText(ctx, info.goals.length ? info.goals.map(g => `${g.name} ${g.n}`).join(", ") : "기록 없음", metricW, 2);
+ const assistLines = wrapCanvasText(ctx, info.assists.length ? info.assists.map(a => `${a.name} ${a.n}`).join(", ") : "기록 없음", metricW, 2);
+ ctx.fillStyle = "#f8fafc";
+ ctx.fillText(goalLines[0] || "기록 없음", pad + 122, line1);
+ if(goalLines[1]) ctx.fillText(goalLines[1], pad + 122, line1 + 24);
+ ctx.fillText(assistLines[0] || "기록 없음", pad + 122, line2);
+ if(assistLines[1]) ctx.fillText(assistLines[1], pad + 122, line2 + 24);
+ y += recH;
+
+ /* MOM 하이라이트 */
+ canvasRoundRect(ctx, pad, y, W - pad * 2, momH - 16, 20);
+ ctx.fillStyle = "rgba(255,139,53,.14)";
+ ctx.fill();
+ ctx.strokeStyle = "#ff8b35";
+ ctx.lineWidth = 2;
+ ctx.stroke();
+ ctx.fillStyle = "#ffb27a";
+ ctx.font = `900 18px ${FONT}`;
+ ctx.fillText("🏆 MOM (Man of the Match)", pad + 24, y + 34);
+ ctx.fillStyle = "#f8fafc";
+ ctx.font = `900 34px ${FONT}`;
+ ctx.fillText(info.momNames.length ? info.momNames.join(" · ") : "아직 없음", pad + 24, y + 72);
+ ctx.fillStyle = "#94a3b8";
+ ctx.font = `700 15px ${FONT}`;
+ ctx.fillText(info.momNames.length
+  ? (info.momVotes ? `MOM 투표 ${info.momVotes}표 중 최다 ${info.momTop}표` : "공식 기록 MOM")
+  : "MOM 투표·기록을 추가해 보세요", pad + 24, y + 102);
+ y += momH;
+
+ /* 푸터 */
+ ctx.textAlign = "center";
+ ctx.fillStyle = "#64748b";
+ ctx.font = `700 14px ${FONT}`;
+ ctx.fillText(`Our Kickers Forever · ${formatDateKo(match.date)} 경기 리포트 · 자동 생성`, W / 2, y + 20);
+
+ return canvas;
+}
+
+function matchReportFileName(date){
+ return `our-kickers-report-${date || today()}.png`;
+}
+
+async function exportMatchReport(matchId){
+ const match = matchById(matchId);
+ if(!match) return alert("경기를 찾을 수 없습니다.");
+ try{
+  const canvas = drawMatchReportCanvas(match);
+  const filename = matchReportFileName(match.date);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  if(!blob) throw new Error("이미지를 생성할 수 없습니다.");
+
+  const file = new File([blob], filename, { type:"image/png" });
+  let canShareFile = false;
+  try{
+   canShareFile = !!(navigator.canShare && navigator.canShare({ files:[file] }));
+  }catch(_err){ canShareFile = false; }
+  if(canShareFile && typeof navigator.share === "function"){
+   try{
+    await navigator.share({
+     files:[file],
+     title:"Our Kickers Forever · 경기 리포트",
+     text:`${formatDateKo(match.date)} ${match.title || "경기"} 결과 리포트`
+    });
+    return;
+   }catch(err){
+    if(err && err.name === "AbortError") return;
+   }
+  }
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 15000);
+  toast("경기 리포트 이미지 저장 완료 · 카톡에 공유해 보세요");
+ }catch(e){
+  alert("이미지 저장 실패: " + (e && e.message ? e.message : e));
+ }
+}
+
+/* =========================================================
+   💬 경기 소감 (모아보기 + 자동 분석 + 카톡 공유)
+   ========================================================= */
+const FEEDBACK_TOPICS = [
+ { key:"분위기·팀워크", words:["분위기","재밌","즐거","화이팅","팀워크","사이좋","응원","격려","웃"] },
+ { key:"패스·연계", words:["패스","연계","호흡","콜","움직임","찬스","전개"] },
+ { key:"수비·압박", words:["수비","압박","마크","커버","백패스","태클"] },
+ { key:"체력·속도", words:["체력","힘들","지쳤","뛰","속도","스피드","달리"] },
+ { key:"시간·일정", words:["시간","늦","지각","일찍","시작","모임"] },
+ { key:"구장·시설", words:["구장","잔디","바닥","조명","주차","샤워","물","화장실"] },
+ { key:"용품·준비", words:["조끼","공","유니폼","비품","풋살화","준비"] },
+ { key:"부상·안전", words:["부상","다치","발목","무릎","안전","거친","파울"] },
+ { key:"슈팅·득점", words:["슛","슈팅","골","득점","결정"] }
+];
+
+function matchFeedbackFor(matchId){
+ const bucket = (data.matchFeedback || {})[matchId];
+ return (bucket && typeof bucket === "object" && !Array.isArray(bucket)) ? bucket : {};
+}
+
+/* 한 줄 소감을 주제(분위기·패스·체력·구장 등)로 묶는다 */
+function classifyFeedback(text){
+ const s = String(text || "");
+ const hit = FEEDBACK_TOPICS.find(t => t.words.some(w => s.indexOf(w) >= 0));
+ return hit ? hit.key : "기타";
+}
+
+function groupFeedbackLines(lines){
+ const order = FEEDBACK_TOPICS.map(t => t.key).concat(["기타"]);
+ const map = {};
+ lines.forEach(line => {
+  const key = classifyFeedback(line);
+  if(!map[key]) map[key] = [];
+  map[key].push(String(line));
+ });
+ return order.filter(k => map[k]).map(k => ({ key:k, lines:map[k], count:map[k].length }));
+}
+
+function splitFeedbackText(text){
+ return String(text || "")
+  .split(/\n|\/|·|\u2022|,\s/)
+  .map(s => s.replace(/^[-•\s]+/, "").trim())
+  .filter(s => s.length >= 2)
+  .slice(0, 12);
+}
+
+function analyzeMatchFeedback(matchId){
+ const bucket = matchFeedbackFor(matchId);
+ const entries = Object.keys(bucket).map(id => ({
+  id, name:memberName(id),
+  good:String(bucket[id].good || ""),
+  improve:String(bucket[id].improve || ""),
+  updatedAt:String(bucket[id].updatedAt || "")
+ }));
+ const goodLines = [], improveLines = [];
+ entries.forEach(e => {
+  splitFeedbackText(e.good).forEach(t => goodLines.push(t));
+  splitFeedbackText(e.improve).forEach(t => improveLines.push(t));
+ });
+ return {
+  count: entries.length,
+  entries,
+  goodLines, improveLines,
+  goodGroups: groupFeedbackLines(goodLines),
+  improveGroups: groupFeedbackLines(improveLines)
+ };
+}
+
+function buildMatchFeedbackMessage(matchId){
+ const m = matchById(matchId);
+ const dateStr = m ? formatDateKo(m.date) : "-";
+ const title = m ? (m.title || "경기") : "경기";
+ const score = m ? (matchScoreText(m) || "미입력") : "미입력";
+ const winners = (momWinnersByMatch()[matchId] || []).map(id => memberName(id));
+ const fb = analyzeMatchFeedback(matchId);
+ const lines = [`💬 [Our Kickers Forever] ${dateStr} ${title} 소감 정리`, ""];
+ lines.push(`결과: ${score}`);
+ lines.push(`🏆 MOM: ${winners.length ? winners.join(", ") : "미정"}`);
+ lines.push(`👍 참여: ${fb.count}명`);
+ lines.push("", "👍 좋았던 점");
+ if(fb.goodGroups.length){
+  fb.goodGroups.forEach(g => {
+   lines.push(`· ${g.key} (${g.count})`);
+   g.lines.slice(0, 3).forEach(l => lines.push(`   - ${l}`));
+  });
+ }else{
+  lines.push("· 아직 모인 소감이 없어요");
+ }
+ lines.push("", "🔧 아쉬웠던 점 · 다음엔 이렇게");
+ if(fb.improveGroups.length){
+  fb.improveGroups.forEach(g => {
+   lines.push(`· ${g.key} (${g.count})`);
+   g.lines.slice(0, 3).forEach(l => lines.push(`   - ${l}`));
+  });
+ }else{
+  lines.push("· 아직 없어요");
+ }
+ lines.push("", "다음 경기도 화이팅! ⚽", APP_URL);
+ return lines.join("\n");
+}
+
+async function shareMatchFeedback(matchId){
+ const text = buildMatchFeedbackMessage(matchId);
+ return copyAndShare(text, "소감 분석 문구가 복사됐어요!", "Our Kickers Forever · 경기 소감 정리");
+}
+
+async function saveMatchFeedback(matchId){
+ const me = myIdentityMember();
+ if(!me) return alert("먼저 내 이름을 설정하면 경기 소감을 남길 수 있어요.");
+ const goodEl = $("fbGood_" + matchId), impEl = $("fbImprove_" + matchId);
+ const good = String(goodEl && goodEl.value !== undefined ? goodEl.value : "").trim().slice(0, 400);
+ const improve = String(impEl && impEl.value !== undefined ? impEl.value : "").trim().slice(0, 400);
+ if(!good && !improve) return alert("좋았던 점이나 아쉬웠던 점 중 하나는 적어 주세요.");
+ let ok = false;
+ await change(d => {
+  d.matchFeedback = normalizeMatchFeedback(d.matchFeedback);
+  if(!d.matchFeedback[matchId]) d.matchFeedback[matchId] = {};
+  d.matchFeedback[matchId][me.id] = { good, improve, updatedAt:new Date().toISOString() };
+  ok = true;
+ });
+ if(ok) toast("💬 오늘 경기 소감을 저장했습니다");
+}
+
+function feedbackGroupHTML(groups, emptyText){
+ if(!groups.length) return `<div class="muted fb-empty">${escapeHTML(emptyText)}</div>`;
+ return groups.map(g => `<div class="fb-group">
+   <div class="fb-group-head"><span class="fb-topic">${escapeHTML(g.key)}</span><b>${g.count}</b></div>
+   <div class="muted">${g.lines.slice(0, 3).map(l => escapeHTML(l)).join(" · ")}</div>
+  </div>`).join("");
 }
 
 async function addMatch(){
@@ -3409,6 +4350,7 @@ async function submitReport(){
 }
 
 async function approveSubmission(id){
+ if(!requireAdmin("approveSubmission", id)) return;
  const s = (data.submissions || []).find(x => x && x.id === id);
  if(!s || s.status !== "pending") return alert("이미 처리된 제보입니다.");
  const msg = `${memberName(s.memberId)} · ⚽ ${Number(s.goals) || 0} · 🅰 ${Number(s.assists) || 0}${isMomRecord(s) ? " · 🏆 MOM" : ""}\n이 제보를 승인하여 공식 기록에 반영할까요?`;
@@ -3436,6 +4378,7 @@ async function approveSubmission(id){
 }
 
 async function rejectSubmission(id){
+ if(!requireAdmin("rejectSubmission", id)) return;
  const s = (data.submissions || []).find(x => x && x.id === id);
  if(!s || s.status !== "pending") return alert("이미 처리된 제보입니다.");
  if(!confirm("이 제보를 반려하시겠습니까?")) return;
@@ -4041,6 +4984,7 @@ async function copyCourtNotice(){
 
 /* ---------- 회비 관리 상태 변경 ---------- */
 async function toggleAnnualPaid(memberId){
+ if(!requireAdmin("toggleAnnualPaid", memberId)) return;
  const year = currentDuesYear();
  if(!memberById(memberId)) return;
  let ok = false, nowPaid = false;
@@ -4068,6 +5012,7 @@ async function toggleAnnualPaid(memberId){
 }
 
 async function saveAnnualFee(){
+ if(!requireAdmin("saveAnnualFee")) return;
  const el = $("duesAnnualFee");
  const raw = el ? String(el.value).trim() : "";
  if(raw === "") return alert("연 회비 금액을 입력하세요.");
@@ -4079,11 +5024,13 @@ async function saveAnnualFee(){
 }
 
 function editAnnualDetail(memberId){
+ if(!requireAdmin("editAnnualDetail", memberId)) return;
  editingAnnualId = editingAnnualId === memberId ? "" : memberId;
  renderDuesAnnual();
 }
 
 async function saveAnnualDetail(memberId){
+ if(!requireAdmin("saveAnnualDetail", memberId)) return;
  const year = currentDuesYear();
  if(!memberById(memberId)) return;
  const amtEl = $("annualAmt_" + memberId);
@@ -4122,6 +5069,8 @@ function ensureCourtDraft(){
 }
 
 async function saveCourtSettings(silent){
+ /* 자동 저장(입력 변경)도 총무 인증이 필요하다 */
+ if(!adminUnlocked && !requireAdmin("saveCourtSettings")) return;
  const date = duesCourtDate || nearestUpcomingDate() || today();
  const draft = ensureCourtDraft();
  let ok = false;
@@ -4138,6 +5087,7 @@ async function saveCourtSettings(silent){
 }
 
 async function toggleCourtPaid(playerId){
+ if(!requireAdmin("toggleCourtPaid", playerId)) return;
  const date = duesCourtDate || nearestUpcomingDate() || today();
  const draft = ensureCourtDraft();
  let ok = false, nowPaid = false;
@@ -4168,6 +5118,7 @@ function currentLedgerType(){
 }
 
 async function addLedgerEntry(){
+ if(!requireAdmin("addLedgerEntry")) return;
  const date = $("ledgerDate") ? ($("ledgerDate").value || today()) : today();
  const type = currentLedgerType();
  const category = effectiveLedgerCategory(type);
@@ -4204,6 +5155,7 @@ function setLedgerCategory(category, type){
 }
 
 async function deleteLedgerEntry(id){
+ if(!requireAdmin("deleteLedgerEntry", id)) return;
  if(!confirm("이 장부 항목을 삭제하시겠습니까?")) return;
  let ok = false;
  await change(d => {
@@ -4320,9 +5272,15 @@ function renderDuesCourt(){
  if(chip) chip.innerHTML = matchChipHTML(duesCourtDate, "goDuesCourtDate");
  const draft = ensureCourtDraft();
  const feeInput = $("duesCourtFee");
- if(feeInput) feeInput.value = draft.totalFee ? String(draft.totalFee) : "";
+ if(feeInput){
+  feeInput.value = draft.totalFee ? String(draft.totalFee) : "";
+  feeInput.disabled = !adminUnlocked;   // 구장비 정산 수정은 총무 인증 후
+ }
  const chk = $("duesCourtIncludeGuests");
- if(chk) chk.checked = !!draft.includeGuests;
+ if(chk){
+  chk.checked = !!draft.includeGuests;
+  chk.disabled = !adminUnlocked;
+ }
  updateCourtCalc();
 }
 
@@ -4399,7 +5357,10 @@ function renderDues(){
  if(!duesCourtDateChosen) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
  if(!duesCourtDate) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
  const feeInput = $("duesAnnualFee");
- if(feeInput) feeInput.value = String(Number(duesData().annualFee) || 0);
+ if(feeInput){
+  feeInput.value = String(Number(duesData().annualFee) || 0);
+  feeInput.disabled = !adminUnlocked;   // 금액 변경은 총무 인증 후
+ }
  renderDuesAnnual();
  renderDuesCourt();
  renderDuesLedger();
@@ -4464,6 +5425,7 @@ function syncTabsUI(){
 
 function render(){
  renderHome();
+ renderHomeNotice();
  renderCalendar();
  renderMembers();
  renderAttendance();
@@ -4477,6 +5439,7 @@ function render(){
  renderMyNameBars();
  renderMyNameSetup();
  renderMyAttCheck();
+ renderAdminBars();
  syncTabsUI();
 }
 
@@ -4789,6 +5752,58 @@ document.addEventListener("click", async e => {
   case "deleteLedgerEntry":
    await deleteLedgerEntry(id);
    break;
+
+  /* 총무 PIN 잠금 · 홈 공지 */
+  case "openPin":
+   openPinModal();
+   break;
+  case "closePin":
+   closePinModal();
+   break;
+  case "submitPin":
+   await submitPin();
+   break;
+  case "lockAdmin":
+   lockAdmin();
+   break;
+  case "changePassword":
+   openPinChangeModal();
+   break;
+  case "closePinChange":
+   closePinChangeModal();
+   break;
+  case "savePinChange":
+   await savePinChange();
+   break;
+  case "editNotice":
+   openNoticeEditor();
+   break;
+  case "cancelNotice":
+   noticeEditing = false;
+   renderHomeNotice();
+   break;
+  case "saveNotice":
+   await saveNotice();
+   break;
+  case "clearNotice":
+   await clearNotice();
+   break;
+
+  /* 팀 주장 지정 */
+  case "setCaptain":
+   setTeamCaptain(Number(arg), id);
+   break;
+
+  /* 경기 소감 · 결과 리포트 이미지 */
+  case "saveFeedback":
+   await saveMatchFeedback(id);
+   break;
+  case "shareFeedback":
+   await shareMatchFeedback(id);
+   break;
+  case "matchReport":
+   await exportMatchReport(id);
+   break;
  }
 });
 
@@ -4880,8 +5895,21 @@ $("duesCourtFee").addEventListener("input", e => onCourtFeeInput(e.target.value)
 $("duesCourtFee").addEventListener("change", e => onCourtFeeChange(e.target.value));
 $("duesCourtIncludeGuests").addEventListener("change", e => onCourtIncludeGuestsChange(e.target.checked));
 
+/* 총무 PIN 입력에서 Enter로 바로 확인 */
+["pinInput", "pinCurrent", "pinNew", "pinConfirm"].forEach(id => {
+ const el = $(id);
+ if(!el) return;
+ el.addEventListener("keydown", e => {
+  if(!e || e.key !== "Enter") return;
+  if(id === "pinInput") submitPin();
+  else savePinChange();
+ });
+});
+
 /* ---------- 초기화 ---------- */
 myMemberId = loadMyMemberId();
+/* 총무 잠금 해제는 이 브라우저 세션(sessionStorage) 동안만 유지된다 */
+adminUnlocked = sessionGet(ADMIN_SESSION_KEY) === "1";
 attendanceDate = nearestUpcomingDate() || today();
 teamsDate = attendanceDate;
 calSelectedDate = today();
