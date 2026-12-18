@@ -96,24 +96,10 @@ textarea{min-height:68px;resize:vertical}
 input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#ff8b35;flex:none}
 .check-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#cbd5e1;margin:2px 0 12px;font-weight:600}
 
-/* ---------- 선호 포지션 선택 칸 (우측 설명 라벨 · 모바일 칸 맞춤) ---------- */
-.position-select-row{min-width:0;width:100%;max-width:100%;overflow:hidden}
-.position-select-row>*{min-width:0;max-width:100%}
-select.position-select{display:block;min-width:0;width:100%;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.member-edit select.position-select{margin-bottom:10px}
-@media (max-width:400px){
- .position-select-row{gap:6px}
- select.position-select{padding-left:10px;padding-right:10px}
-}
 .badge{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px;border-radius:999px;background:#2c3e56;color:#dbeafe;font-size:11px;font-weight:700;white-space:nowrap}
 .badge.ok{background:rgba(34,197,94,.18);color:#4ade80}
 .badge.pending-badge{background:rgba(234,179,8,.16);color:#facc15}
 .badge.rejected{background:rgba(239,68,68,.16);color:#f87171}
-.badge.pos-pivo{background:rgba(239,68,68,.18);color:#fca5a5}
-.badge.pos-ala{background:rgba(59,130,246,.18);color:#93c5fd}
-.badge.pos-fixo{background:rgba(34,197,94,.16);color:#86efac}
-.badge.pos-goleiro{background:rgba(234,179,8,.16);color:#fde047}
-.badge.pos-all{background:rgba(168,85,247,.18);color:#d8b4fe}
 .badge.guest{background:rgba(255,139,53,.2);color:#ffb27a;border:1px solid rgba(255,139,53,.38)}
 .seg-tabs{display:flex;gap:4px;background:#0d1727;border:1px solid #26364c;border-radius:14px;padding:4px;margin-bottom:13px}
 .seg-tabs button{flex:1;background:transparent;color:#94a3b8;padding:10px 6px;border-radius:10px;font-size:13px;font-weight:800;box-shadow:none}
@@ -713,18 +699,6 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <h3>👥 게스트 추가 <span class="badge guest">해당 날짜</span></h3>
   <div class="muted" id="guestDateLabel" style="margin-bottom:9px">-</div>
   <input id="guestName" placeholder="게스트 이름" maxlength="20">
-  <div class="row position-select-row">
-   <div>
-    <label class="label">선호 포지션</label>
-    <select id="guestPosition" class="position-select" aria-label="게스트 선호 포지션">
-     <option value="피보">피보 · 최전방 공격</option>
-     <option value="아라">아라 · 측면/윙어</option>
-     <option value="픽소">픽소 · 후방 수비</option>
-     <option value="골레이로">골레이로 · 골키퍼</option>
-     <option value="올라운드" selected>올라운드 · 전 포지션</option>
-    </select>
-   </div>
-  </div>
   <button class="primary" data-act="addGuest" style="width:100%">게스트 추가</button>
   <div id="guestList" style="margin-top:10px"></div>
   <div class="muted" style="margin-top:8px">게스트는 정회원(최대 32명) 명단·통계·랭킹에 포함되지 않으며, 이 날짜의 팀 편성과 카톡 공유 이미지에만 반영됩니다.</div>
@@ -752,7 +726,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
  <div id="teamsBuildPane" class="hidden">
   <div class="card">
    <h3>최종 팀 자동 편성</h3>
-   <div class="muted" style="margin-bottom:10px">참석 확정자와 해당 날짜 게스트가 배정됩니다. 인원 균형, 선호 포지션 분포(골레이로·픽소·아라·피보), 선호 팀원(양방향)을 함께 고려해 밸런스를 맞춥니다. 조끼 색깔은 2팀이면 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>, 3팀이면 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>·<b class="score-team t2">주황</b>으로 고정됩니다.</div>
+   <div class="muted" style="margin-bottom:10px">참석 확정자와 해당 날짜 게스트가 배정됩니다. 인원 균형, 정회원·게스트 분배, 선호 팀원(양방향)을 함께 고려해 밸런스를 맞춥니다. 조끼 색깔은 2팀이면 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>, 3팀이면 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>·<b class="score-team t2">주황</b>으로 고정됩니다.</div>
    <div class="row">
     <select id="teamCount" aria-label="팀 개수">
      <option value="2">2개 팀 · 형광 / 하양</option>
@@ -963,16 +937,8 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
  <div class="card">
   <h3>회원 등록</h3>
   <input id="memberName" placeholder="이름" maxlength="20">
-  <label class="label">선호 포지션</label>
-  <select id="memberPosition" class="position-select" aria-label="선호 포지션">
-   <option value="피보">피보 · 최전방 공격</option>
-   <option value="아라">아라 · 측면/윙어</option>
-   <option value="픽소">픽소 · 후방 수비</option>
-   <option value="골레이로">골레이로 · 골키퍼</option>
-   <option value="올라운드" selected>올라운드 · 전 포지션</option>
-  </select>
   <button class="primary" data-act="addMember" style="width:100%">회원 등록</button>
-  <div class="muted" style="margin-top:8px">최대 32명까지 등록할 수 있습니다. 선호 포지션은 팀 자동 편성에 반영됩니다.</div>
+  <div class="muted" style="margin-top:8px">최대 32명까지 등록할 수 있습니다.</div>
  </div>
  <div class="card">
   <h3>회원 목록</h3>
@@ -1156,21 +1122,6 @@ const db = getFirestore(app);
 const ref = doc(db, "appData", "main");
 
 /* ---------- 상수 ---------- */
-const POSITIONS = ["피보","아라","픽소","골레이로","올라운드"];
-const POSITION_ORDER = ["골레이로","픽소","피보","아라","올라운드"];
-const POSITION_EN = { 피보:"Pivo", 아라:"Ala", 픽소:"Fixo", 골레이로:"Goleiro", 올라운드:"All" };
-/* 선택 칸에는 이름 옆에 쉬운 역할 설명을 붙인다 (저장값 value 는 한글 이름 그대로 유지) */
-const POSITION_LABEL = { 피보:"피보 · 최전방 공격", 아라:"아라 · 측면/윙어", 픽소:"픽소 · 후방 수비", 골레이로:"골레이로 · 골키퍼", 올라운드:"올라운드 · 전 포지션" };
-const positionLabel = p => POSITION_LABEL[p] || p;
-const LEGACY_POSITION_MAP = { FW:"피보", MF:"아라", DF:"픽소", GK:"골레이로", ALL:"올라운드",
- PIVO:"피보", ALA:"아라", FIXO:"픽소", GOLEIRO:"골레이로" };
-const POSITION_INFO = {
- 피보:{ cls:"pos-pivo", bg:"rgba(239,68,68,.22)", fg:"#fca5a5" },
- 아라:{ cls:"pos-ala", bg:"rgba(59,130,246,.22)", fg:"#93c5fd" },
- 픽소:{ cls:"pos-fixo", bg:"rgba(34,197,94,.2)", fg:"#86efac" },
- 골레이로:{ cls:"pos-goleiro", bg:"rgba(234,179,8,.2)", fg:"#fde047" },
- 올라운드:{ cls:"pos-all", bg:"rgba(168,85,247,.22)", fg:"#d8b4fe" }
-};
 const PEER_ATTRIBUTES = [
  { key:"shooting", label:"슈팅", sub:"슈팅·결정력" },
  { key:"passing", label:"연계", sub:"연계·패스" },
@@ -1404,29 +1355,6 @@ function matchScoreText(match){
  return String(match.score || "").trim();
 }
 
-function normPosition(pos){
- const s = String(pos === null || pos === undefined ? "" : pos).trim();
- if(POSITIONS.includes(s)) return s;
- if(LEGACY_POSITION_MAP[s]) return LEGACY_POSITION_MAP[s];
- const up = s.toUpperCase();
- if(LEGACY_POSITION_MAP[up]) return LEGACY_POSITION_MAP[up];
- return "올라운드";
-}
-
-function positionInfo(pos){
- return POSITION_INFO[normPosition(pos)] || POSITION_INFO["올라운드"];
-}
-
-function positionRank(pos){
- const i = POSITION_ORDER.indexOf(normPosition(pos));
- return i < 0 ? POSITION_ORDER.length : i;
-}
-
-function positionBadgeHTML(pos){
- const p = normPosition(pos);
- return `<span class="badge ${positionInfo(p).cls}">${escapeHTML(p)}</span>`;
-}
-
 function ratingValue(v){
  const n = Number(v);
  if(!Number.isFinite(n) || n < 1 || n > 5) return 0;
@@ -1521,17 +1449,14 @@ function myNameSetupHTML(scope){
   <button class="${mode === "new" ? "primary" : "secondary"} small" data-act="myNameSetupMode" data-arg="new">신규 등록</button>
  </div>`;
  if(mode === "new"){
-  const opts = POSITIONS.map(p => `<option value="${p}" ${p === "올라운드" ? "selected" : ""}>${positionLabel(p)}</option>`).join("");
   return `<h3>👤 내 이름 설정</h3>
-  <div class="muted">처음 오셨다면 이름과 선호 포지션을 등록해 주세요. 한 번 설정하면 이 기기에 내 이름이 고정되고, 출석을 1탭으로 체크할 수 있어요.</div>
+  <div class="muted">처음 오셨다면 이름만 입력해 주세요. 한 번 설정하면 이 기기에 내 이름이 고정되고, 출석을 1탭으로 체크할 수 있어요.</div>
   ${tabs}
   <label class="label">이름</label>
   <input id="myNameNewName_${scope}" placeholder="이름 (예: 홍길동)" maxlength="20">
-  <label class="label">선호 포지션</label>
-  <select id="myNameNewPosition_${scope}" class="position-select" aria-label="선호 포지션">${opts}</select>
   <button class="primary" data-act="registerMyName" data-arg="${scope}" style="width:100%">등록하고 내 이름으로 설정</button>`;
  }
- const opts = members.map(m => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)} · ${escapeHTML(normPosition(m.position))}</option>`).join("");
+ const opts = members.map(m => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)}</option>`).join("");
  return `<h3>👤 내 이름 설정</h3>
   <div class="muted">명단에서 내 이름을 한 번만 고르면 다음부터 기억하고, 출석을 1탭으로 체크할 수 있어요.</div>
   ${tabs}
@@ -1549,7 +1474,7 @@ function renderMyNameSetup(){
    if(scope === "home"){
     el.classList.remove("hidden");
     el.innerHTML = `<div class="my-name-home">
-     <span>👤 내 이름: <b>${escapeHTML(me.name)}</b> <span class="muted">${escapeHTML(normPosition(me.position))}</span></span>
+     <span>👤 내 이름: <b>${escapeHTML(me.name)}</b></span>
      <span><button class="link-btn" data-act="goTab" data-arg="attendance">내 출석 체크 →</button><button class="link-btn" data-act="resetMyName">변경</button></span>
     </div>`;
    }else{
@@ -1584,9 +1509,7 @@ function saveMyNamePick(scope){
 
 async function registerMyName(scope){
  const nameEl = $("myNameNewName_" + (scope || "home"));
- const posEl = $("myNameNewPosition_" + (scope || "home"));
  const name = nameEl ? String(nameEl.value || "").trim() : "";
- const position = normPosition(posEl ? posEl.value : "올라운드");
  if(!name) return alert("이름을 입력하세요.");
  if((data.members || []).length >= 32) return alert("정회원은 최대 32명까지 등록할 수 있습니다. 기존 명단에서 선택해 주세요.");
  if((data.members || []).some(m => m && String(m.name).trim() === name)) return alert("이미 등록된 이름입니다. 기존 명단에서 선택해 주세요.");
@@ -1596,7 +1519,7 @@ async function registerMyName(scope){
   if(!Array.isArray(d.members)) d.members = [];
   if(d.members.length >= 32) throw new Error("정회원은 최대 32명까지 등록할 수 있습니다.");
   if(d.members.some(m => m && String(m.name).trim() === name)) throw new Error("이미 등록된 이름입니다.");
-  d.members.push({ id:newId, name, position });
+  d.members.push({ id:newId, name });
   ok = true;
  });
  if(ok){
@@ -1797,7 +1720,7 @@ function allGuests(){
  const bag = (data.guests && typeof data.guests === "object") ? data.guests : {};
  Object.keys(bag).forEach(date => {
   (Array.isArray(bag[date]) ? bag[date] : []).forEach(g => {
-   if(g && g.id) out.push({ id:g.id, name:g.name, position:normPosition(g.position), date });
+   if(g && g.id) out.push({ id:g.id, name:g.name, date });
   });
  });
  return out;
@@ -1820,11 +1743,11 @@ function isGuestPlayer(id){
 /* 팀 배정에서 쓰는 선수 정보 (정회원 우선, 없으면 게스트) */
 function playerById(id){
  const m = memberById(id);
- if(m) return { id:m.id, name:m.name, position:normPosition(m.position), isGuest:false };
+ if(m) return { id:m.id, name:m.name, isGuest:false };
  const snap = (guestSnapshot || []).find(g => g && g.id === id);
- if(snap) return { id:snap.id, name:snap.name || "게스트", position:normPosition(snap.position), isGuest:true };
+ if(snap) return { id:snap.id, name:snap.name || "게스트", isGuest:true };
  const g = guestById(id, generatedDate || teamsDate);
- if(g) return { id:g.id, name:g.name || "게스트", position:normPosition(g.position), isGuest:true };
+ if(g) return { id:g.id, name:g.name || "게스트", isGuest:true };
  return null;
 }
 
@@ -1839,8 +1762,8 @@ function teamPlayerIds(date){
 
 function attendingPlayers(date){
  return attendingMembers(date)
-  .map(m => ({ id:m.id, name:m.name, position:normPosition(m.position), isGuest:false }))
-  .concat(guestsFor(date).map(g => ({ id:g.id, name:g.name, position:normPosition(g.position), isGuest:true })));
+  .map(m => ({ id:m.id, name:m.name, isGuest:false }))
+  .concat(guestsFor(date).map(g => ({ id:g.id, name:g.name, isGuest:true })));
 }
 
 function getAttDraft(date){
@@ -1863,8 +1786,7 @@ function normalizeGuests(raw){
    .map(g => ({
     ...g,
     id:String(g.id),
-    name:String(g.name),
-    position:normPosition(g.position)
+    name:String(g.name)
    }));
   if(clean.length) out[date] = clean;
  });
@@ -2047,7 +1969,7 @@ function normalizeData(raw){
  const src = (raw && typeof raw === "object") ? raw : {};
  return {
   ...src,
-  members: Array.isArray(src.members) ? src.members.filter(m => m && m.id).map(m => ({ ...m, position:normPosition(m.position) })) : [],
+  members: Array.isArray(src.members) ? src.members.filter(m => m && m.id).map(m => ({ ...m })) : [],
   attendance: (src.attendance && typeof src.attendance === "object") ? src.attendance : {},
   guests: normalizeGuests(src.guests),
   wishes: Array.isArray(src.wishes) ? src.wishes.filter(w => w && w.memberId) : [],
@@ -2667,25 +2589,19 @@ function renderMembers(){
  }
  list.innerHTML = data.members.map(m => {
   if(m.id === editingMemberId){
-   const pos = normPosition(m.position);
    return `<div class="member-edit" data-edit-id="${escapeHTML(m.id)}">
     <input class="edit-name" value="${escapeHTML(m.name)}" placeholder="이름" maxlength="20">
-    <label class="label">선호 포지션</label>
-    <select class="edit-position position-select">${POSITIONS.map(p => `<option value="${p}" ${p === pos ? "selected" : ""}>${positionLabel(p)}</option>`).join("")}</select>
     <div class="row tight">
      <button class="primary small" data-act="saveMemberEdit" data-id="${escapeHTML(m.id)}">저장</button>
      <button class="secondary small" data-act="cancelMemberEdit">취소</button>
     </div>
    </div>`;
   }
-  const pos = normPosition(m.position);
   return `<div class="member-row">
    <div class="member-info">
     <div class="member-name">${escapeHTML(m.name)}</div>
-    <div class="muted">${escapeHTML(pos)}</div>
    </div>
    <div class="member-actions">
-    ${positionBadgeHTML(m.position)}
     <button class="secondary small" data-act="editMember" data-id="${escapeHTML(m.id)}">수정</button>
     <button class="danger small" data-act="deleteMember" data-id="${escapeHTML(m.id)}">삭제</button>
    </div>
@@ -2695,7 +2611,6 @@ function renderMembers(){
 
 async function addMember(){
  const name = $("memberName").value.trim();
- const position = normPosition($("memberPosition").value);
  if(!name) return alert("이름을 입력하세요.");
  if(data.members.length >= 32) return alert("회원은 최대 32명까지 등록할 수 있습니다.");
  if(data.members.some(m => String(m.name).trim() === name)) return alert("이미 등록된 이름입니다.");
@@ -2705,7 +2620,7 @@ async function addMember(){
   if(!Array.isArray(d.members)) d.members = [];
   if(d.members.length >= 32) throw new Error("회원은 최대 32명입니다.");
   if(d.members.some(m => m && String(m.name).trim() === name)) throw new Error("이미 등록된 이름입니다.");
-  d.members.push({ id:uid(), name, position });
+  d.members.push({ id:uid(), name });
   ok = true;
  });
  if(ok){
@@ -2718,7 +2633,6 @@ async function saveMemberEdit(id){
  const box = [...document.querySelectorAll(".member-edit")].find(el => el.dataset.editId === id);
  if(!box) return;
  const name = box.querySelector(".edit-name").value.trim();
- const position = normPosition(box.querySelector(".edit-position").value);
  if(!name) return alert("이름을 입력하세요.");
 
  let ok = false;
@@ -2727,7 +2641,6 @@ async function saveMemberEdit(id){
   if(!target) throw new Error("회원을 찾을 수 없습니다.");
   if((d.members || []).some(m => m && m.id !== id && String(m.name).trim() === name)) throw new Error("이미 등록된 이름입니다.");
   target.name = name;
-  target.position = position;
   ok = true;
  });
  if(ok){
@@ -2847,7 +2760,6 @@ function renderAttendance(){
    return `<div class="att-row">
     <div class="att-info">
      <div class="att-name">${escapeHTML(m.name)}${isMe ? `<span class="badge ok me-badge">나</span>` : ""}</div>
-     <div class="att-meta">${escapeHTML(normPosition(m.position))}</div>
     </div>
     <div class="att-btns">
      ${["attending","pending","absent"].map(s => `<button class="st-btn ${s} ${st === s ? "on" : ""}" data-act="setAtt" data-id="${escapeHTML(m.id)}" data-arg="${s}">${s === "attending" ? "참석" : s === "absent" ? "불참" : "미정"}</button>`).join("")}
@@ -2907,18 +2819,16 @@ function renderGuests(date){
   ? guests.map(g => `<div class="guest-row">
      <div class="guest-info">
       <div class="guest-name">${escapeHTML(g.name)} <span class="badge guest">게스트</span></div>
-      <div class="att-meta">${escapeHTML(normPosition(g.position))}</div>
      </div>
      <button class="danger small" data-act="deleteGuest" data-id="${escapeHTML(g.id)}" data-arg="${escapeHTML(date)}">삭제</button>
     </div>`).join("")
-  : `<div class="empty small-empty">이 날짜에 추가된 게스트가 없습니다.<br>이름과 선호 포지션을 입력하고 ‘게스트 추가’를 누르면 이 날짜 팀 편성에 포함됩니다.</div>`;
+  : `<div class="empty small-empty">이 날짜에 추가된 게스트가 없습니다.<br>이름을 입력하고 ‘게스트 추가’를 누르면 이 날짜 팀 편성에 포함됩니다.</div>`;
 }
 
 async function addGuest(){
  const date = attendanceDate;
  const nameEl = $("guestName");
  const name = nameEl ? nameEl.value.trim() : "";
- const position = normPosition($("guestPosition") ? $("guestPosition").value : "올라운드");
  if(!date) return alert("날짜를 선택하세요.");
  if(!name) return alert("게스트 이름을 입력하세요.");
  if((data.members || []).some(m => m && String(m.name).trim() === name)){
@@ -2933,7 +2843,6 @@ async function addGuest(){
   if(d.guests[date].some(g => g && String(g.name || "").trim() === name)) throw new Error("이미 이 날짜에 추가된 게스트입니다.");
   d.guests[date].push({
    id:uid(), name,
-   position,
    createdAt:new Date().toISOString()
   });
   ok = true;
@@ -3010,39 +2919,36 @@ function shuffle(arr){
  return a;
 }
 
-/* 팀 편성 대상(참석 확정 정회원 + 해당 날짜 게스트)을 인원 균형 + 풋살 포지션 분포 + 선호 팀원(비율)으로 최적화 */
+/* 팀 편성 대상(참석 확정 정회원 + 해당 날짜 게스트)을 인원 균형 + 정회원/게스트 균형 + 선호 팀원(양방향)으로 최적화 */
 function generateBalancedTeams(ids, count){
  const playerMap = {};
  (ids || []).forEach(id => { const p = playerById(id); if(p) playerMap[id] = p; });
- const pos = id => { const p = playerMap[id]; return p ? normPosition(p.position) : "올라운드"; };
- const rank = id => positionRank(pos(id));
+ const isGuest = id => { const p = playerMap[id]; return !!(p && p.isGuest); };
  const pairs = wishPairsFor(ids);
  const n = ids.length;
- const targetSizes = Array.from({ length:count }, (_, i) => Math.floor(n / count) + (i < n % count ? 1 : 0));
+ const teamN = Math.max(1, Number(count) || 1);
+ if(teamN < 2) return [shuffle(ids || [])];
+ const targetSizes = Array.from({ length:teamN }, (_, i) => Math.floor(n / teamN) + (i < n % teamN ? 1 : 0));
+ const guestTotal = (ids || []).filter(isGuest).length;
+ const targetGuests = Array.from({ length:teamN }, (_, i) => Math.floor(guestTotal / teamN) + (i < guestTotal % teamN ? 1 : 0));
 
  function evaluate(teams){
-  const sizes = teams.map(t => t.length);
-  const sizeSpread = Math.max(...sizes) - Math.min(...sizes);
-
-  let posPen = 0;
-  ["골레이로","픽소","아라","피보"].forEach(p => {
-   const cs = teams.map(t => t.filter(id => pos(id) === p).length);
-   const pa = cs.reduce((a,b) => a + b, 0) / count;
-   cs.forEach(c => { posPen += (c - pa) * (c - pa); });
+  let sizePen = 0;
+  const guestCounts = [];
+  teams.forEach((t, i) => {
+   const diff = t.length - targetSizes[i];
+   sizePen += diff * diff;
+   guestCounts.push(t.filter(isGuest).length);
   });
 
-  let gkPenalty = 0;
-  const gkTotal = ids.filter(id => pos(id) === "골레이로").length;
-  if(gkTotal >= count){
-   teams.forEach(t => {
-    const g = t.filter(id => pos(id) === "골레이로").length;
-    gkPenalty += Math.abs(g - 1);
-   });
-  }else if(gkTotal > 0){
-   teams.forEach(t => {
-    const g = t.filter(id => pos(id) === "골레이로").length;
-    if(g > 1) gkPenalty += (g - 1) * 2;
-   });
+  /* 정회원/게스트 분배: 팀별 게스트 수 차이를 최소화 */
+  const idealGuest = targetGuests.slice().sort((a,b) => b - a);
+  const actualGuest = guestCounts.slice().sort((a,b) => b - a);
+  const guestSpread = actualGuest.length ? actualGuest[0] - actualGuest[actualGuest.length - 1] : 0;
+  let guestPen = guestSpread * guestSpread * 3;
+  for(let i = 0; i < actualGuest.length; i++){
+   const d = Math.abs(actualGuest[i] - (idealGuest[i] || 0));
+   guestPen += d * d;
   }
 
   const teamOf = {};
@@ -3053,22 +2959,23 @@ function generateBalancedTeams(ids, count){
    const a = teamOf[pr.from], b = teamOf[pr.to];
    if(a !== undefined && a === b) sat++;
   });
-  const wishRatio = total ? sat / total : 1;
+  const wishMiss = total - sat;
 
-  return sizeSpread * sizeSpread * 8 + posPen * 1.2 + gkPenalty * 4 - wishRatio * 10;
+  /* 인원 균형 최우선 → 선호 팀원 만족 → 정회원/게스트 균형 */
+  return sizePen * 10000 + wishMiss * 100 + guestPen;
  }
 
  function initialTeams(){
-  const sorted = shuffle(ids).sort((a,b) => rank(a) - rank(b));
-  const teams = Array.from({ length:count }, () => []);
+  const sorted = shuffle(ids || []);
+  const teams = Array.from({ length:teamN }, () => []);
   const remaining = targetSizes.slice();
   const slots = [];
   let dir = 1, p = 0, guard = 0;
-  while(slots.length < n && guard++ < n * count * 4){
+  while(slots.length < n && guard++ < n * teamN * 4){
    if(remaining.every(r => r <= 0)) break;
    if(remaining[p] > 0){ slots.push(p); remaining[p]--; }
    p += dir;
-   if(p >= count){ p = count - 2; dir = -1; }
+   if(p >= teamN){ p = teamN - 2; dir = -1; }
    if(p < 0){ p = 1; dir = 1; }
   }
   slots.forEach((teamIdx, i) => { if(sorted[i] !== undefined) teams[teamIdx].push(sorted[i]); });
@@ -3085,10 +2992,10 @@ function generateBalancedTeams(ids, count){
  function hillClimb(teams){
   const cur = teams.map(t => [...t]);
   let curCost = evaluate(cur);
-  const maxIter = 260;
+  const maxIter = 300;
   for(let it = 0; it < maxIter; it++){
-   const a = Math.floor(Math.random() * count);
-   let b = Math.floor(Math.random() * (count - 1));
+   const a = Math.floor(Math.random() * teamN);
+   let b = Math.floor(Math.random() * (teamN - 1));
    if(b >= a) b++;
    if(!cur[a].length || !cur[b].length) continue;
    const ia = Math.floor(Math.random() * cur[a].length);
@@ -3135,32 +3042,30 @@ function makeTeams(){
  if(guestCount) toast(`게스트 ${guestCount}명 포함 · ${ids.length}명 팀 편성 완료`);
 }
 
-/* 팀 선수 정렬: 주장(captainId)은 항상 맨 위, 나머지는 포지션 순(골레이로→…→올라운드) → 이름 가나다순 */
+/* 팀 선수 정렬: 주장(captainId)은 항상 맨 위, 나머지는 이름 가나다순 */
 function sortTeamPlayers(players, captainId){
  const cap = captainId ? String(captainId) : "";
  return (players || []).slice().sort((a,b) => {
   const ac = cap && a && a.id === cap ? 0 : 1;
   const bc = cap && b && b.id === cap ? 0 : 1;
   if(ac !== bc) return ac - bc;
-  return positionRank(a.position) - positionRank(b.position) ||
-   String(a.name).localeCompare(String(b.name), "ko");
+  return String(a.name).localeCompare(String(b.name), "ko");
  });
 }
 
 function teamMemberList(teamIds, captainId){
  const list = (teamIds || []).map(id => {
   const p = playerById(id);
-  return p ? p : { id, name:"탈퇴 회원", position:"-", missing:true };
+  return p ? p : { id, name:"탈퇴 회원", missing:true };
  });
  return captainId ? sortTeamPlayers(list, captainId) : list;
 }
 
 /* ---------- 👑 팀 주장 (캡틴) ----------
-   팀별 captainId를 저장하되, 지정이 없으면 정회원 중 포지션 순서상 첫 선수를 자동 주장으로 쓴다.
+   팀별 captainId를 저장하되, 지정이 없으면 정회원 중 이름 가나다순 첫 선수를 자동 주장으로 쓴다.
    저장된 팀 배정은 [{ ids:[...], captainId }] 형태이고, 예전 배열 형식도 그대로 읽는다. */
 function autoCaptainId(teamIds){
  const players = teamMemberList(teamIds).sort((a,b) =>
-  positionRank(a.position) - positionRank(b.position) ||
   String(a.name).localeCompare(String(b.name), "ko")
  );
  const regular = players.find(p => !p.isGuest && !p.missing);
@@ -3221,22 +3126,6 @@ function assignmentPlayerName(id, assignment){
  return p ? p.name : "미정";
 }
 
-function teamPositionCounts(teamIds){
- const counts = {};
- (teamIds || []).forEach(id => {
-  const p = playerById(id);
-  const pos = p ? normPosition(p.position) : "올라운드";
-  counts[pos] = (counts[pos] || 0) + 1;
- });
- return counts;
-}
-
-function teamPositionText(teamIds){
- const counts = teamPositionCounts(teamIds);
- const parts = POSITION_ORDER.filter(k => counts[k]).map(k => `${k} ${counts[k]}`);
- return parts.length ? parts.join(" · ") : "구성 없음";
-}
-
 function wishStatsForTeams(teams){
  const ids = teams.flat();
  const pairs = wishPairsFor(ids);
@@ -3261,7 +3150,7 @@ function renderGeneratedTeams(){
     <div><span class="team-name">${escapeHTML(st.name)}</span> ${vestBadgeHTML(i, " 조끼")}</div>
     <div class="team-count"><b>${players.length}</b><span>명</span></div>
    </div>
-   <div class="team-meta muted">${players.length}명${guestN ? ` <span class="badge guest">게스트 ${guestN}</span>` : ""} · 선호 포지션 구성 — ${escapeHTML(teamPositionText(team))}</div>
+   <div class="team-meta muted">${players.length}명${guestN ? ` <span class="badge guest">게스트 ${guestN}</span>` : ""}</div>
    <div class="team-cap">
     <span class="team-cap-main">👑 주장<b>${escapeHTML(captainName)}</b></span>
     <span class="muted">${captainId ? "아래 👑 버튼으로 변경" : "선수 없음"}</span>
@@ -3271,7 +3160,6 @@ function renderGeneratedTeams(){
      <div class="p-main">
       <span class="p-name">${escapeHTML(p.name)}</span>${p.id === captainId ? `<span class="cap-badge cap-crown" title="주장" aria-label="${escapeHTML(p.name)} 주장">👑</span>` : ""}
       ${p.isGuest ? `<span class="badge guest">게스트</span>` : ""}
-      ${p.missing ? `<span class="badge">${escapeHTML(p.position || "-")}</span>` : positionBadgeHTML(p.position)}
      </div>
      <div class="p-move">
       <button class="mini ${p.id === captainId ? "cap-on" : ""}" data-act="setCaptain" data-id="${escapeHTML(p.id)}" data-arg="${i}" title="${escapeHTML(p.name)} 주장으로 지정" aria-label="${escapeHTML(p.name)} 주장으로 지정">👑</button>
@@ -3315,8 +3203,7 @@ function renderTeams(){
   const wish = wishStatsForTeams(generatedTeams);
   const totalPlayers = generatedTeams.reduce((s,t) => s + t.length, 0);
   const guestPlayers = generatedTeams.reduce((s,t) => s + t.filter(id => isGuestPlayer(id)).length, 0);
-  const posText = generatedTeams.map((t, i) => `${teamStyle(i).short}: ${teamPositionText(t)}`).join(" / ");
-  resultEl.innerHTML = `<div class="team-summary">참석 ${totalPlayers}명${guestPlayers ? ` (게스트 ${guestPlayers})` : ""} · ${generatedTeams.length}개 팀 · 선호팀 반영 ${wish.sat}/${wish.total}쌍 · 선호 포지션 구성 <span class="muted">(${escapeHTML(posText)})</span> <span class="muted">· ${escapeHTML(formatDateKo(generatedDate || teamsDate))}</span></div>` + renderGeneratedTeams();
+  resultEl.innerHTML = `<div class="team-summary">참석 ${totalPlayers}명${guestPlayers ? ` (게스트 ${guestPlayers})` : ""} · ${generatedTeams.length}개 팀 · 선호팀 반영 ${wish.sat}/${wish.total}쌍 <span class="muted">· ${escapeHTML(formatDateKo(generatedDate || teamsDate))}</span></div>` + renderGeneratedTeams();
  }
 
  renderSavedTeams();
@@ -3386,7 +3273,7 @@ function movePlayer(memberId, toIdx){
  generatedTeams[toIdx].push(memberId);
  if(generatedCaptains[fromIdx] === memberId) generatedCaptains[fromIdx] = "";
  renderTeams();
- toast("선수 이동 완료 · 선호 포지션 구성을 다시 계산했습니다.");
+ toast("선수 이동 완료 · 팀 구성을 다시 계산했습니다.");
 }
 
 /* 입력칸에 적힌 경기 운영 멘트 (칸이 없으면 상태값) */
@@ -3407,7 +3294,7 @@ async function saveTeams(){
   const p = playerById(pid);
   if(p && p.isGuest && !seen.has(pid)){
    seen.add(pid);
-   guestSnap.push({ id:p.id, name:p.name, position:normPosition(p.position) });
+   guestSnap.push({ id:p.id, name:p.name });
   }
  });
  const assignment = {
@@ -3463,7 +3350,7 @@ function viewAssignment(id){
  const a = (data.teamAssignments || []).find(x => x && x.id === id);
  if(!a || !Array.isArray(a.teams)) return alert("저장된 팀 배정을 찾을 수 없습니다.");
  teamsRuleNote = normalizeAssignment(a).ruleNote;
- guestSnapshot = Array.isArray(a.guests) ? a.guests.filter(g => g && g.id).map(g => ({ ...g, position:normPosition(g.position) })) : [];
+ guestSnapshot = Array.isArray(a.guests) ? a.guests.filter(g => g && g.id).map(g => ({ ...g })) : [];
  const teams = assignmentTeams(a);
  generatedTeams = teams.map(t => t.ids.slice());
  generatedCaptains = teams.map(t => t.captainId || "");
@@ -3573,19 +3460,16 @@ function drawTeamsCanvas(){
  const FONT = '-apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
  const dateStr = formatDateKo(generatedDate || teamsDate);
 
- /* 팀별 데이터: 주장(captainId)은 항상 맨 위, 나머지는 포지션 순 → 이름 가나다순 */
+ /* 팀별 데이터: 주장(captainId)은 항상 맨 위, 나머지는 이름 가나다순 */
  const teamsData = generatedTeams.map((t, i) => {
   const st = teamStyle(i);
   const captainId = teamCaptainId(i);
   const players = sortTeamPlayers(teamMemberList(t).map(p => ({
-   id:p.id, name:p.name, position:normPosition(p.position), isGuest:!!p.isGuest
+   id:p.id, name:p.name, isGuest:!!p.isGuest
   })), captainId);
   const guests = players.filter(p => p.isGuest).length;
-  const counts = teamPositionCounts(t);
-  const posTokens = POSITION_ORDER.filter(k => counts[k]).map(k => `${k} ${counts[k]}`);
-  if(guests) posTokens.push(`게스트 ${guests}`);
   return {
-   st, players, guests, posTokens, captainId,
+   st, players, guests, captainId,
    captainName: captainId ? playerNameById(captainId) : "미정"
   };
  });
@@ -3616,10 +3500,7 @@ function drawTeamsCanvas(){
  const pillFont = 14;
  const pillH = 26;
  const pillPad = 9;
- const summaryLabelFont = 13;
- const summaryLineFont = 14;
- const summaryLineH = 22;
- const summaryGap = 10;
+ const cardBottomPad = 20;
 
  const canvas = document.createElement("canvas");
  canvas.width = W * scale;
@@ -3631,18 +3512,6 @@ function drawTeamsCanvas(){
  const tagWidth = (text, size, weight) => {
   ctx.font = `${weight} ${size}px ${FONT}`;
   return Math.ceil(ctx.measureText(text).width) + pillPad * 2;
- };
- const wrapTokens = (tokens, maxW) => {
-  ctx.font = `700 ${summaryLineFont}px ${FONT}`;
-  const lines = [];
-  let line = "";
-  tokens.forEach(tok => {
-   const cand = line ? line + " · " + tok : tok;
-   if(line && ctx.measureText(cand).width > maxW){ lines.push(line); line = tok; }
-   else line = cand;
-  });
-  if(line) lines.push(line);
-  return lines.length ? lines : ["구성 없음"];
  };
 
  /* ── 1) 선수 줄 레이아웃 미리 계산 (겹침·잘림 방지) ── */
@@ -3658,29 +3527,20 @@ function drawTeamsCanvas(){
    const nameW = Math.ceil(ctx.measureText(name).width);
    const segs = [{ kind:"name", text:name, w:nameW, gap:0 }];
    if(isCap) segs.push({ kind:"pill", text:"👑", bg:"rgba(255,139,53,.94)", fg:"#1a1206", font:crownFont, weight:900, w:cw, gap:4 });
-   let firstBadge = true;
    if(p.isGuest){
     segs.push({ kind:"pill", text:"게스트", bg:"rgba(255,190,90,.96)", fg:"#1a1206", font:pillFont, weight:800, w:tagWidth("게스트", pillFont, 800), gap: isCap ? 6 : 8 });
-    firstBadge = false;
    }
-   const pinfo = positionInfo(p.position);
-   segs.push({ kind:"pill", text:p.position, bg:pinfo.bg, fg:pinfo.fg, font:pillFont, weight:800, w:tagWidth(p.position, pillFont, 800), gap: firstBadge ? (isCap ? 6 : 8) : 4 });
    const total = segs.reduce((s, g) => s + g.gap + g.w, 0);
    const wrapped = total > innerW;
    if(wrapped) anyWrap = true;
    return { p, isCap, segs, wrapped };
   });
-  td.lines = wrapTokens(td.posTokens, innerW);
  });
 
  const maxRows = Math.max(1, ...teamsData.map(td => td.players.length));
  const rowStep = anyWrap ? rowHWrap : rowH;
- const maxSummaryLines = Math.max(1, ...teamsData.map(td => td.lines.length));
  const rowsEnd = rowsTop + maxRows * rowStep;
- const summaryDividerY = rowsEnd + summaryGap;
- const summaryLabelY = summaryDividerY + 20;
- const summaryLinesTop = summaryLabelY + 22;
- const cardH = summaryLinesTop + (maxSummaryLines - 1) * summaryLineH + 22;
+ const cardH = rowsEnd + cardBottomPad;
 
  /* 경기 운영 멘트 박스 (컬럼 아래 · 클럽 푸터 위) — 멘트가 있을 때만 들어간다 */
  const noteTop = 16, noteLabelH = 18, noteLabelGap = 8, noteLineH = 22, noteBottom = 14;
@@ -3828,25 +3688,6 @@ function drawTeamsCanvas(){
     drawSegs(badgeSegs, colX + colPad, rowTop + rowStep - 22);
    }
   });
-
-  /* 선호 포지션 요약 (컬럼 하단) */
-  ctx.strokeStyle = "#2a3a50";
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(colX + colPad, y + summaryDividerY);
-  ctx.lineTo(colX + colW - colPad, y + summaryDividerY);
-  ctx.stroke();
-
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = `800 ${summaryLabelFont}px ${FONT}`;
-  ctx.textAlign = "left";
-  ctx.fillText("선호 포지션 구성", colX + colPad, y + summaryLabelY);
-
-  ctx.fillStyle = "#cbd5e1";
-  ctx.font = `700 ${summaryLineFont}px ${FONT}`;
-  td.lines.forEach((line, k) => {
-   ctx.fillText(line, colX + colPad, y + summaryLinesTop + k * summaryLineH);
-  });
  });
 
  /* ── 3.5) 경기 운영 멘트 박스 ── */
@@ -3943,7 +3784,7 @@ function renderWishes(){
  if(!attending.some(m => m.id === wishOwnerId)) wishOwnerId = pickPreferredId(attending, "") || attending[0].id;
 
  ownerSel.innerHTML = attending.map(m =>
-  `<option value="${escapeHTML(m.id)}" ${m.id === wishOwnerId ? "selected" : ""}>${escapeHTML(m.name)} (${escapeHTML(normPosition(m.position))})${m.isGuest ? " · 게스트" : ""}</option>`
+  `<option value="${escapeHTML(m.id)}" ${m.id === wishOwnerId ? "selected" : ""}>${escapeHTML(m.name)}${m.isGuest ? " · 게스트" : ""}</option>`
  ).join("");
 
  const saved = (data.wishes || []).find(w => w && w.memberId === wishOwnerId);
@@ -3952,7 +3793,7 @@ function renderWishes(){
 
  $("wishChoices").innerHTML = choices.length
   ? choices.map(m => `<label class="wish-row">
-     <span class="wish-name">${escapeHTML(m.name)} ${m.isGuest ? `<span class="badge guest">게스트</span>` : ""} <span class="muted">${escapeHTML(normPosition(m.position))}</span></span>
+     <span class="wish-name">${escapeHTML(m.name)} ${m.isGuest ? `<span class="badge guest">게스트</span>` : ""}</span>
      <input type="checkbox" class="wishCheck" value="${escapeHTML(m.id)}" ${savedPref.includes(m.id) ? "checked" : ""}>
     </label>`).join("")
   : `<div class="empty">함께 선택할 수 있는 다른 참석자가 없습니다.</div>`;
@@ -4006,7 +3847,7 @@ function setOptions(sel, items, placeholder, preferred){
 }
 
 function renderRecordOptions(){
- const memberItems = (data.members || []).map(m => ({ value:m.id, label:`${m.name} (${m.position || "-"})` }));
+ const memberItems = (data.members || []).map(m => ({ value:m.id, label:`${m.name}` }));
  const matchItems = [...(data.matches || [])]
   .filter(Boolean)
   .sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")))
@@ -4159,7 +4000,7 @@ function renderMatches(){
      ? `<div class="mom-vote-row">
          <select id="momVote_${escapeHTML(m.id)}" class="mom-select" aria-label="MOM 후보 선택">
           <option value="">MOM으로 뽑을 팀원 (본인 제외)</option>
-          ${otherMembers.map(x => `<option value="${escapeHTML(x.id)}" ${x.id === myVote ? "selected" : ""}>${escapeHTML(x.name)} (${escapeHTML(normPosition(x.position))})</option>`).join("")}
+          ${otherMembers.map(x => `<option value="${escapeHTML(x.id)}" ${x.id === myVote ? "selected" : ""}>${escapeHTML(x.name)}</option>`).join("")}
          </select>
          <button class="primary small mom-vote-btn" data-act="voteMom" data-id="${escapeHTML(m.id)}">${myVote ? "투표 변경" : "MOM 투표"}</button>
         </div>
@@ -4788,7 +4629,7 @@ function renderReports(){
  $("pendingList").innerHTML = pending.length
   ? pending.map(s => `<div class="report-card">
      <div class="report-head">
-      <div><b>${escapeHTML(memberName(s.memberId))}</b> <span class="muted">${escapeHTML(memberById(s.memberId) ? (memberById(s.memberId).position || "") : "")}</span></div>
+      <div><b>${escapeHTML(memberName(s.memberId))}</b></div>
       <span class="badge pending-badge">대기</span>
      </div>
      <div class="muted">${escapeHTML(matchLabel(s.matchId))}</div>
@@ -4846,7 +4687,7 @@ function renderStats(){
  }else{
   if(!data.members.some(m => m.id === statsMemberId)) statsMemberId = data.members[0].id;
   sel.innerHTML = data.members.map(m =>
-   `<option value="${escapeHTML(m.id)}" ${m.id === statsMemberId ? "selected" : ""}>${escapeHTML(m.name)} (${escapeHTML(normPosition(m.position))})</option>`
+   `<option value="${escapeHTML(m.id)}" ${m.id === statsMemberId ? "selected" : ""}>${escapeHTML(m.name)}</option>`
   ).join("");
   renderPersonalStats();
  }
@@ -4874,7 +4715,6 @@ function renderPersonalStats(){
    <div class="player-avatar">${escapeHTML(first)}</div>
    <div>
     <b style="font-size:17px">${escapeHTML(m.name)}</b>
-    <div class="muted">${escapeHTML(normPosition(m.position))}</div>
    </div>
   </div>
   <div class="stat-grid">
@@ -5036,7 +4876,7 @@ function renderPeerPane(){
 
  if(!members.some(m => m.id === peerEvaluatorId)) peerEvaluatorId = pickPreferredId(members, "") || members[0].id;
  evSel.innerHTML = members.map(m =>
-  `<option value="${escapeHTML(m.id)}" ${m.id === peerEvaluatorId ? "selected" : ""}>${escapeHTML(m.name)} (${escapeHTML(normPosition(m.position))})</option>`
+  `<option value="${escapeHTML(m.id)}" ${m.id === peerEvaluatorId ? "selected" : ""}>${escapeHTML(m.name)}</option>`
  ).join("");
 
  const candidates = members.filter(m => m.id !== peerEvaluatorId);
@@ -5050,7 +4890,7 @@ function renderPeerPane(){
  }
 
  tgSel.innerHTML = candidates.map(m =>
-  `<option value="${escapeHTML(m.id)}" ${m.id === peerTargetId ? "selected" : ""}>${escapeHTML(m.name)} (${escapeHTML(normPosition(m.position))})</option>`
+  `<option value="${escapeHTML(m.id)}" ${m.id === peerTargetId ? "selected" : ""}>${escapeHTML(m.name)}</option>`
  ).join("");
 
  const draft = ensurePeerDraft();
@@ -5124,7 +4964,7 @@ function renderRanking(){
   else if(metricKey === "assists"){ value = st.assists; sec = st.goals; }
   else if(metricKey === "mom"){ value = st.mom; sec = st.goals; }
   else { value = attendanceStatsFor(mem.id).attending; sec = st.goals; }
-  return { id:mem.id, name:mem.name, position:mem.position, value, sec };
+  return { id:mem.id, name:mem.name, value, sec };
  })
   .filter(r => r.value > 0)
   .sort((a,b) => b.value - a.value || b.sec - a.sec || String(a.name).localeCompare(String(b.name), "ko"));
@@ -5134,7 +4974,6 @@ function renderRanking(){
      <div class="rank-no ${i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : ""}">${i + 1}</div>
      <div class="rank-info">
       <div class="rank-name">${escapeHTML(r.name)}</div>
-      <div class="muted">${escapeHTML(r.position || "-")}</div>
      </div>
      <div class="rank-value">${r.value}${escapeHTML(metric.unit)}</div>
     </div>`).join("")
@@ -5595,7 +5434,7 @@ function renderDuesAnnual(){
   return `<div class="due-row ${paid ? "paid" : ""}">
     <div class="due-info">
      <div class="due-name">${escapeHTML(m.name)}${custom ? ` <span class="badge">맞춤 금액</span>` : ""}</div>
-     <div class="muted">${escapeHTML(normPosition(m.position))} · ${statusLine}</div>
+     <div class="muted">${statusLine}</div>
     </div>
     <div class="due-row-actions">
      <button class="due-toggle ${paid ? "paid" : "unpaid"}" data-act="toggleAnnualPaid" data-id="${escapeHTML(m.id)}">${paid ? "✅ 납부 완료" : "미납"}</button>
