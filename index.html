@@ -747,6 +747,8 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <div class="muted" style="margin-top:8px">‘참석’으로 저장된 회원과 해당 날짜 게스트가 팀배정 자동 편성에 포함됩니다.</div>
  </div>
 
+ <div class="card hidden" id="rosterConfirmCard"></div>
+
  <div class="card" id="guestCard">
   <h3>👥 게스트 추가 <span class="badge guest">해당 날짜</span></h3>
   <div class="muted" id="guestDateLabel" style="margin-bottom:9px">-</div>
@@ -819,6 +821,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    <div class="wish-secret-note">🔒 선호팀은 회장·총무를 포함해 그 누구에게도 공개되지 않는 완전 비밀입니다. 자동 팀 편성에만 반영됩니다.</div>
    <div class="lock-note">원하는 팀원(최대 3명)을 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 참석 확정자는 로그인 후 본인의 선호팀만 제출·수정할 수 있습니다. 선호 팀원은 해당 날짜 참석 확정자 중에서만 선택할 수 있습니다.</div>
    <div class="wish-att-badge" id="wishAttBadge"></div>
+   <div class="wish-att-badge" id="wishRosterBadge"></div>
    <div class="my-name-bar" id="wishMyName"></div>
    <div class="label" id="wishCountLabel">선호 팀원 선택 (최대 3명) · 0/3</div>
    <div id="wishChoices"></div>
@@ -1276,7 +1279,7 @@ const LEDGER_HISTORY_MAX = 200;                // 장부 수정·삭제 이력 �
 
 /* ---------- 상태 ---------- */
 let data = {
- members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{}, matchFeedback:{},
+ members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{}, matchFeedback:{}, confirmedRosters:{},
  adminPin:DEFAULT_ADMIN_PIN, notice:{ text:"", updatedAt:"" }, auditLogs:[], adminBootstrap:null,
  dues:{ monthlyFee:DEFAULT_MONTHLY_FEE, monthlyPaid:{}, annualFee:DEFAULT_ANNUAL_FEE, annualPaid:{}, courtSettlements:{}, ledger:[], ledgerHistory:[] }
 };
@@ -1487,6 +1490,49 @@ function isDeadlinePassed(deadline, nowMs){
 function isAttendanceLocked(date){
  const dl = matchDeadlineFor(date);
  return !!dl && isDeadlinePassed(dl);
+}
+
+/* ---------- 출석 인원 확정 (인원 확정 후에만 선호팀 제출 가능) ---------- */
+function normalizeConfirmedRosters(raw){
+ const src = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+ const out = {};
+ Object.keys(src).forEach(date => {
+  const v = src[date];
+  if(!v) return;
+  if(v === true){
+   out[date] = { confirmed:true, at:"", by:"", byName:"" };
+   return;
+  }
+  if(typeof v === "object" && v.confirmed){
+   out[date] = {
+    confirmed:true,
+    at:String(v.at || ""),
+    by:String(v.by || ""),
+    byName:String(v.byName || "")
+   };
+  }
+ });
+ return out;
+}
+function isRosterAdminConfirmedIn(doc, date){
+ const map = (doc && doc.confirmedRosters && typeof doc.confirmedRosters === "object" && !Array.isArray(doc.confirmedRosters)) ? doc.confirmedRosters : {};
+ const rec = map[date];
+ return !!(rec === true || (rec && typeof rec === "object" && rec.confirmed));
+}
+function isRosterConfirmedIn(doc, date, nowMs){
+ if(isRosterAdminConfirmedIn(doc, date)) return true;
+ const matches = Array.isArray(doc && doc.matches) ? doc.matches.filter(m => m && m.date === date) : [];
+ const deadlines = matches.map(m => normalizeDeadline(m && m.deadline)).filter(Boolean).sort();
+ return deadlines.length ? isDeadlinePassed(deadlines[0], nowMs) : false;
+}
+/* 인원 확정 여부: 회장·총무가 확정했거나, 그 날짜 경기의 투표 마감 시각이 지났으면 true */
+function isRosterConfirmed(date, nowMs){ return isRosterConfirmedIn(data, date, nowMs); }
+function isRosterAdminConfirmed(date){ return isRosterAdminConfirmedIn(data, date); }
+function rosterConfirmedSource(date){
+ if(isRosterAdminConfirmed(date)) return "admin";
+ const dl = matchDeadlineFor(date);
+ if(dl && isDeadlinePassed(dl)) return "deadline";
+ return "";
 }
 
 /* ---------- 관리자 작업 이력 (auditLogs) ---------- */
@@ -2484,6 +2530,7 @@ function normalizeData(raw){
   adminPin: normalizeAdminPin(src.adminPin),
   notice: normalizeNotice(src.notice),
   auditLogs: normalizeAuditLogs(src.auditLogs),
+  confirmedRosters: normalizeConfirmedRosters(src.confirmedRosters),
   adminBootstrap: (src.adminBootstrap && typeof src.adminBootstrap === "object" && !Array.isArray(src.adminBootstrap)) ? { ...src.adminBootstrap } : null,
   dues: normalizeDues(src.dues)
  };
@@ -2496,7 +2543,7 @@ async function change(fn){
    const snap = await tx.get(ref);
    const latest = (snap.exists() && typeof snap.data() === "object") ? snap.data() : {};
    const d = {
-    members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{}, auditLogs:[],
+    members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{}, auditLogs:[], confirmedRosters:{},
     ...latest
    };
    if(!Array.isArray(d.members)) d.members = [];
@@ -2513,6 +2560,7 @@ async function change(fn){
    if(!d.momVotes || typeof d.momVotes !== "object" || Array.isArray(d.momVotes)) d.momVotes = {};
    else d.momVotes = normalizeMomVotes(d.momVotes);
    d.matchFeedback = normalizeMatchFeedback(d.matchFeedback);
+   d.confirmedRosters = normalizeConfirmedRosters(d.confirmedRosters);
    d.adminPin = normalizeAdminPin(d.adminPin);
    d.notice = normalizeNotice(d.notice);
    if(!d.dues || typeof d.dues !== "object" || Array.isArray(d.dues)) d.dues = defaultDues();
@@ -3441,6 +3489,56 @@ function buildNonVoterMessage(date, draft){
  return lines.join("\n");
 }
 
+function renderRosterConfirmCard(date){
+ const card = $("rosterConfirmCard");
+ if(!card) return;
+ if(!isAdmin()){
+  card.classList.add("hidden");
+  card.innerHTML = "";
+  return;
+ }
+ card.classList.remove("hidden");
+ const confirmed = isRosterConfirmed(date);
+ const manual = isRosterAdminConfirmed(date);
+ const attended = attendingPlayers(date).length;
+ const statusBadge = manual
+  ? `<span class="badge ok">✅ 인원 확정됨 · 선호팀 오픈</span>`
+  : (confirmed ? `<span class="badge ok">✅ 투표 마감으로 자동 확정</span>` : `<span class="badge pending-badge">🔒 인원 확정 전 · 선호팀 잠금</span>`);
+ const btnLabel = manual ? "🔓 인원 확정 해제" : "✅ 인원 확정 (선호팀 오픈)";
+ const note = confirmed
+  ? (manual ? "이 날짜는 인원 확정 상태입니다. 확정을 해제하면 선호팀을 다시 미리 제출할 수 없게 잠깁니다." : "투표 마감 시각이 지나 자동으로 확정된 상태입니다. 회장·총무 확정을 누르면 직접 확정으로 전환됩니다.")
+  : `확정하면 참석 확정자(${attended}명)가 선호팀을 제출할 수 있습니다. 확정 전에는 선호팀을 미리 제출할 수 없습니다.`;
+ card.innerHTML = `<h3>✅ 출석 인원 확정 <span class="badge">회장·총무 전용</span></h3>
+  <div class="wish-att-badge" id="rosterConfirmStatus">${statusBadge} <span class="muted">${escapeHTML(formatDateKo(date))} · 참석 확정 ${attended}명</span></div>
+  <div class="muted" style="margin-bottom:8px">${escapeHTML(note)}</div>
+  <button class="primary" id="rosterConfirmBtn" data-act="toggleRosterConfirm" style="width:100%">${btnLabel}</button>`;
+}
+
+async function toggleRosterConfirm(){
+ if(!isAdmin()){
+  toast("회장·총무만 인원 확정을 변경할 수 있습니다.");
+  return;
+ }
+ const date = attendanceDate;
+ const was = isRosterAdminConfirmed(date);
+ let ok = false;
+ await change(d => {
+  d.confirmedRosters = normalizeConfirmedRosters(d.confirmedRosters);
+  const actor = currentActor();
+  if(was){
+   delete d.confirmedRosters[date];
+   pushAudit(d, "roster_unconfirm", `${date} · ${formatDateKo(date)} 인원 확정 해제 (선호팀 제출 잠금)`, actor);
+  }else{
+   d.confirmedRosters[date] = { confirmed:true, at:new Date().toISOString(), by:String(actor.actorId || ""), byName:String(actor.actorName || "") };
+   pushAudit(d, "roster_confirm", `${date} · ${formatDateKo(date)} 인원 확정 (선호팀 제출 오픈)`, actor);
+  }
+  ok = true;
+ });
+ if(ok){
+  toast(was ? "인원 확정을 해제했습니다 · 선호팀 제출이 다시 잠깁니다" : "인원 확정 완료 · 이제 참석 확정자가 선호팀을 제출할 수 있습니다");
+ }
+}
+
 function renderAttendance(){
  const date = attendanceDate;
  const input = $("attendanceDate");
@@ -3517,6 +3615,8 @@ function renderAttendance(){
  info.innerHTML = ms.length
   ? ms.map(m => `<div class="att-match-chip">📅 ${escapeHTML(m.time || "시간 미정")} · ${escapeHTML(m.title || "경기")} · ${escapeHTML(m.place || "장소 미정")}</div>`).join("") + deadlineHTML
   : `<div class="muted" style="margin-top:6px">이 날짜에 등록된 경기 일정이 없습니다. <button class="secondary small" data-act="goCalendar">캘린더에서 일정 등록</button></div>`;
+
+ renderRosterConfirmCard(date);
 }
 
 /* ---------- 해당 날짜 게스트 목록 UI ---------- */
@@ -4545,8 +4645,28 @@ function renderWishes(){
  }
 
  const isAttending = !!(me && attending.some(m => m.id === me.id));
+ const rosterConfirmed = isRosterConfirmed(teamsDate);
+ const rosterSource = rosterConfirmedSource(teamsDate);
+
+ /* 인원 확정 상태 배지 */
+ const rosterEl = $("wishRosterBadge");
+ if(rosterEl){
+  rosterEl.innerHTML = rosterConfirmed
+   ? `<span class="badge ok">✅ 출석 인원 확정됨 · 선호팀 제출 가능</span> <span class="muted">${rosterSource === "admin" ? "회장·총무 확정" : "투표 마감으로 자동 확정"}</span>`
+   : `<span class="badge pending-badge">🔒 출석 인원 확정 전</span> <span class="muted">인원 확정 후에만 선호팀 제출 가능</span>`;
+ }
+
  const submitBtn = $("wishSubmitBtn");
- if(submitBtn) submitBtn.disabled = !isAttending;   // 참석 확정자만 제출 가능
+ if(submitBtn) submitBtn.disabled = !(rosterConfirmed && isAttending);   // 인원 확정 + 참석 확정자만 제출 가능
+
+ /* 인원 확정 전에는 누구도 미리 선호팀을 고를 수 없다 */
+ if(!rosterConfirmed){
+  $("wishChoices").innerHTML = `<div class="wish-gate-note wish-lock-note">🔒 출석 인원 확정 후에만 선호팀을 고를 수 있습니다. (인원 확정 전에는 미리 제출할 수 없어요)<br><span class="muted">${escapeHTML(formatDateKo(teamsDate))} 출석 인원 확정은 회장·총무가 ‘✅ 인원 확정 (선호팀 오픈)’을 누르거나 투표 마감 시각이 지나면 열립니다.</span></div>`;
+  $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명) · 인원 확정 후 가능";
+  const mineSavedLocked = me ? ((data.wishes || []).find(w => w && w.memberId === me.id) || null) : null;
+  renderMyWishStatus(me, mineSavedLocked, attending);
+  return;
+ }
 
  if(!me){
   $("wishChoices").innerHTML = `<div class="empty">🔐 로그인 후 본인의 선호팀을 제출할 수 있습니다.<br>홈 화면의 로그인 카드에서 이름과 4자리 비밀번호로 로그인하세요.</div>`;
@@ -4585,6 +4705,7 @@ function renderWishes(){
 }
 
 async function saveWish(){
+ if(!isRosterConfirmed(teamsDate)) return alert("🔒 출석 인원 확정 후에만 선호팀을 고를 수 있습니다. (인원 확정 전에는 미리 제출할 수 없어요)");
  const me = myIdentityMember();
  if(!me) return alert("로그인 후 내 선호팀을 제출할 수 있어요.");
  if(attendanceStatus(teamsDate, me.id) !== "attending") return alert("참석 확정자만 선호팀을 제출할 수 있습니다.");
@@ -4596,6 +4717,7 @@ async function saveWish(){
 
  let ok = false;
  await change(d => {
+  if(!isRosterConfirmedIn(d, teamsDate)) throw new Error("출석 인원 확정 후에만 선호팀을 제출할 수 있습니다.");
   if(!Array.isArray(d.wishes)) d.wishes = [];
   if(!d.members.some(x => x && x.id === me.id)) throw new Error("내 회원 정보를 찾을 수 없습니다. 다시 로그인해 주세요.");
   d.wishes = d.wishes.filter(w => w && w.memberId !== me.id);
@@ -7005,6 +7127,9 @@ document.addEventListener("click", async e => {
    break;
   case "saveAttendance":
    await saveAttendance();
+   break;
+  case "toggleRosterConfirm":
+   await toggleRosterConfirm();
    break;
 
   /* 내 이름 설정 */
