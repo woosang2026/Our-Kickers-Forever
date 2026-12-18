@@ -492,6 +492,7 @@ select.position-select{display:block;min-width:0;width:100%;max-width:100%;overf
 .cap-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;background:#ff8b35;color:#1a1206;font-size:11px;font-weight:900;white-space:nowrap}
 button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
 .saved-cap{font-size:12px;color:#ffb27a;font-weight:800}
+.saved-rule{font-size:12px;color:#cbd5e1;font-weight:700;line-height:1.45;margin-top:3px;word-break:keep-all}
 
 /* ---------- 결과 리포트 이미지 버튼 ---------- */
 .report-btn{width:100%;margin-top:8px;background:#22344b;border:1px solid #3d5170;color:#f8fafc;padding:11px;font-size:13px;border-radius:12px;font-weight:900}
@@ -769,6 +770,15 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
     <button class="primary" data-act="saveTeams">확정하기 (저장)</button>
    </div>
    <button class="share-btn" data-act="exportTeams">📷 이미지로 저장 (카톡 공유용)</button>
+  </div>
+
+  <div class="card team-rule-card" style="margin-top:13px">
+   <h3>📋 경기 운영 멘트 <span class="badge">선택</span></h3>
+   <div class="muted" style="margin-bottom:8px">경기 시간 · 쉬는 시간 · 교체 방식을 적어 두면 저장된 팀 배정과 카톡 팀 이미지 하단에 함께 표시됩니다.</div>
+   <input id="teamRuleNote" maxlength="120" placeholder="예: 15분 경기 · 3분 휴식 / 6명 이상 시 5분마다 로테이션 교체">
+   <div class="row" style="margin-top:8px">
+    <button class="secondary small" data-act="saveRuleNote">저장된 배정에 운영 멘트 저장</button>
+   </div>
   </div>
 
   <div class="card" style="margin-top:13px">
@@ -1259,6 +1269,7 @@ let pinError = "";                    // 인증/변경 실패 안내
 let pendingAdminAction = null;        // 인증 후 자동으로 이어서 실행할 동작
 let noticeEditing = false;            // 홈 팀 공지 편집 중
 let generatedCaptains = [];           // 팀별 주장 id (generatedTeams와 같은 순서 · ""이면 자동)
+let teamsRuleNote = "";               // 경기 운영 멘트 (경기 시간 · 쉬는 시간 · 교체 방식) — 팀 배정 저장/이미지에 포함
 
 /* ---------- 유틸 ---------- */
 function $(id){ return document.getElementById(id); }
@@ -2012,6 +2023,26 @@ function normalizeMatchFeedback(raw){
  return out;
 }
 
+/* 경기 운영 멘트 (경기 시간 · 쉬는 시간 · 교체 방식) — 최대 120자, 한 줄로 정리 */
+const TEAM_RULE_NOTE_MAX = 120;
+function normalizeRuleNote(value){
+ return String(value === null || value === undefined ? "" : value).replace(/\s+/g, " ").trim().slice(0, TEAM_RULE_NOTE_MAX);
+}
+
+/* 저장된 팀 배정 정규화: 예전 데이터(ruleNote 없음)도 빈 멘트로 그대로 호환 */
+function normalizeAssignment(a){
+ if(!a || typeof a !== "object") return null;
+ return {
+  ...a,
+  id: String(a.id || ""),
+  date: String(a.date || ""),
+  teams: Array.isArray(a.teams) ? a.teams : [],
+  guests: Array.isArray(a.guests) ? a.guests.filter(g => g && g.id) : [],
+  confirmed: !!a.confirmed,
+  ruleNote: normalizeRuleNote(a.ruleNote)
+ };
+}
+
 function normalizeData(raw){
  const src = (raw && typeof raw === "object") ? raw : {};
  return {
@@ -2022,7 +2053,7 @@ function normalizeData(raw){
   wishes: Array.isArray(src.wishes) ? src.wishes.filter(w => w && w.memberId) : [],
   matches: Array.isArray(src.matches) ? src.matches.filter(m => m && m.id) : [],
   records: Array.isArray(src.records) ? src.records.filter(r => r && r.memberId) : [],
-  teamAssignments: Array.isArray(src.teamAssignments) ? src.teamAssignments.filter(a => a) : [],
+  teamAssignments: Array.isArray(src.teamAssignments) ? src.teamAssignments.filter(a => a && typeof a === "object").map(normalizeAssignment) : [],
   submissions: Array.isArray(src.submissions) ? src.submissions.filter(s => s && s.id) : [],
   peerRatings: normalizePeerRatings(src.peerRatings),
   momVotes: normalizeMomVotes(src.momVotes),
@@ -3259,6 +3290,10 @@ function renderTeams(){
  const dateInput = $("teamsDate");
  if(dateInput && dateInput.value !== teamsDate) dateInput.value = teamsDate;
 
+ /* 경기 운영 멘트 입력칸은 상태값과 동기화 (입력 중에는 건드리지 않음) */
+ const ruleInput = $("teamRuleNote");
+ if(ruleInput && document.activeElement !== ruleInput && ruleInput.value !== teamsRuleNote) ruleInput.value = teamsRuleNote;
+
  const chipEl = $("teamsChip");
  if(chipEl) chipEl.innerHTML = matchChipHTML(teamsDate, "goTeamsDate");
 
@@ -3323,12 +3358,14 @@ function renderSavedTeams(){
   }).join(" · ");
   const guestCount = assignmentGuestCount(a);
   const vestLine = teams.map((_, i) => vestBadgeHTML(i)).join(" ");
+  const savedRule = normalizeRuleNote(a.ruleNote);
   return `<div class="saved-item ${a.id === lastAssignmentId ? "selected" : ""}">
    <div class="saved-main">
     <div><b>${escapeHTML(formatDateKo(a.date))}</b> ${a.confirmed ? `<span class="badge ok">확정</span>` : `<span class="badge">미확정</span>`}${guestCount ? ` <span class="badge guest">게스트 ${guestCount}</span>` : ""}</div>
     <div class="saved-vests">${vestLine}</div>
     <div class="muted">${summary}</div>
     <div class="saved-cap">👑 주장: ${capLine}</div>
+    ${savedRule ? `<div class="saved-rule">📋 경기 운영: ${escapeHTML(savedRule)}</div>` : ""}
    </div>
    <div class="saved-actions">
     <button class="secondary small" data-act="viewAssignment" data-id="${escapeHTML(a.id)}">보기</button>
@@ -3352,10 +3389,17 @@ function movePlayer(memberId, toIdx){
  toast("선수 이동 완료 · 선호 포지션 구성을 다시 계산했습니다.");
 }
 
+/* 입력칸에 적힌 경기 운영 멘트 (칸이 없으면 상태값) */
+function teamRuleNoteValue(){
+ const el = (typeof $ === "function") ? $("teamRuleNote") : null;
+ return normalizeRuleNote(el ? el.value : teamsRuleNote);
+}
+
 async function saveTeams(){
  if(!generatedTeams.length || !generatedTeams.some(t => t.length)) return alert("먼저 팀을 편성하세요.");
  const date = generatedDate || teamsDate || today();
  const id = uid();
+ const ruleNote = teamRuleNoteValue();
  const flatIds = generatedTeams.reduce((acc,t) => acc.concat(Array.isArray(t) ? t : []), []);
  const guestSnap = [];
  const seen = new Set();
@@ -3370,6 +3414,7 @@ async function saveTeams(){
   id, date,
   teams: generatedTeams.map((t, i) => ({ ids: [...t], captainId: teamCaptainId(i), name: teamStyle(i).name, vest: teamStyle(i).main })),
   guests: guestSnap,
+  ruleNote,
   confirmed: true,
   createdAt: new Date().toISOString()
  };
@@ -3382,13 +3427,42 @@ async function saveTeams(){
  });
  if(ok){
   lastAssignmentId = id;
+  teamsRuleNote = ruleNote;
   toast("팀 배정 확정 · 저장 완료");
+ }
+}
+
+/* 이미 저장된 팀 배정의 경기 운영 멘트만 수정 (없으면 같은 날짜의 최근 저장 배정 대상) */
+async function saveRuleNote(){
+ const note = teamRuleNoteValue();
+ const arr = (data.teamAssignments || []).filter(a => a && a.id);
+ let target = arr.find(a => a.id === lastAssignmentId);
+ if(!target){
+  const date = generatedDate || teamsDate || today();
+  const sameDate = arr.filter(a => a.date === date);
+  target = sameDate.length ? sameDate[sameDate.length - 1] : null;
+ }
+ if(!target) return alert("먼저 ‘확정하기 (저장)’으로 팀 배정을 저장하세요. 저장할 때 운영 멘트도 함께 저장됩니다.");
+ const targetId = target.id;
+ let ok = false;
+ await change(d => {
+  const a = (d.teamAssignments || []).find(x => x && x.id === targetId);
+  if(!a) throw new Error("저장된 팀 배정을 찾을 수 없습니다.");
+  a.ruleNote = note;
+  ok = true;
+ });
+ if(ok){
+  lastAssignmentId = targetId;
+  teamsRuleNote = note;
+  renderTeams();
+  toast("경기 운영 멘트 저장 완료");
  }
 }
 
 function viewAssignment(id){
  const a = (data.teamAssignments || []).find(x => x && x.id === id);
  if(!a || !Array.isArray(a.teams)) return alert("저장된 팀 배정을 찾을 수 없습니다.");
+ teamsRuleNote = normalizeAssignment(a).ruleNote;
  guestSnapshot = Array.isArray(a.guests) ? a.guests.filter(g => g && g.id).map(g => ({ ...g, position:normPosition(g.position) })) : [];
  const teams = assignmentTeams(a);
  generatedTeams = teams.map(t => t.ids.slice());
@@ -3467,6 +3541,29 @@ function canvasFitText(ctx, text, maxWidth){
  let out = s;
  while(out.length > 1 && ctx.measureText(out + "…").width > maxWidth) out = out.slice(0, -1);
  return out + "…";
+}
+
+/* maxWidth 에 맞춰 단어 단위로 줄바꿈 (한 단어가 너무 길면 글자 단위로 자름) */
+function canvasWrapText(ctx, text, maxWidth){
+ const words = String(text == null ? "" : text).replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+ const lines = [];
+ let line = "";
+ const pushLine = () => { if(line){ lines.push(line); line = ""; } };
+ words.forEach(word => {
+  const cand = line ? line + " " + word : word;
+  if(ctx.measureText(cand).width <= maxWidth){ line = cand; return; }
+  pushLine();
+  let rest = word;
+  while(rest.length > 1 && ctx.measureText(rest).width > maxWidth){
+   let cut = rest.length - 1;
+   while(cut > 1 && ctx.measureText(rest.slice(0, cut)).width > maxWidth) cut--;
+   lines.push(rest.slice(0, cut));
+   rest = rest.slice(cut);
+  }
+  line = rest;
+ });
+ pushLine();
+ return lines;
 }
 
 function drawTeamsCanvas(){
@@ -3584,7 +3681,25 @@ function drawTeamsCanvas(){
  const summaryLabelY = summaryDividerY + 20;
  const summaryLinesTop = summaryLabelY + 22;
  const cardH = summaryLinesTop + (maxSummaryLines - 1) * summaryLineH + 22;
- const H = cardY + cardH + footerH;
+
+ /* 경기 운영 멘트 박스 (컬럼 아래 · 클럽 푸터 위) — 멘트가 있을 때만 들어간다 */
+ const noteTop = 16, noteLabelH = 18, noteLabelGap = 8, noteLineH = 22, noteBottom = 14;
+ const noteLabelFont = 14, noteFont = 15;
+ const ruleNote = teamRuleNoteValue();
+ let noteLines = [];
+ let noteBoxH = 0;
+ if(ruleNote){
+  const noteTextW = W - pad * 2 - 36;
+  ctx.font = `700 ${noteFont}px ${FONT}`;
+  noteLines = canvasWrapText(ctx, ruleNote, noteTextW);
+  if(noteLines.length > 4){
+   noteLines = noteLines.slice(0, 4);
+   noteLines[3] = canvasFitText(ctx, noteLines[3], noteTextW - ctx.measureText("…").width) + "…";
+  }
+  noteBoxH = noteTop + noteLabelH + noteLabelGap + noteLines.length * noteLineH + noteBottom;
+ }
+ const noteGap = noteLines.length ? 16 : 0;
+ const H = cardY + cardH + noteGap + noteBoxH + footerH;
 
  canvas.height = H * scale;
  ctx.scale(scale, scale);
@@ -3733,6 +3848,27 @@ function drawTeamsCanvas(){
    ctx.fillText(line, colX + colPad, y + summaryLinesTop + k * summaryLineH);
   });
  });
+
+ /* ── 3.5) 경기 운영 멘트 박스 ── */
+ if(noteLines.length){
+  const boxX = pad, boxY = cardY + cardH + noteGap, boxW = W - pad * 2;
+  canvasRoundRect(ctx, boxX, boxY, boxW, noteBoxH, 16);
+  ctx.fillStyle = "#182a44";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,139,53,.45)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffb27a";
+  ctx.font = `800 ${noteLabelFont}px ${FONT}`;
+  ctx.fillText("📋 경기 운영 멘트", boxX + 18, boxY + noteTop + noteLabelH / 2);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `700 ${noteFont}px ${FONT}`;
+  noteLines.forEach((line, k) => {
+   ctx.fillText(line, boxX + 18, boxY + noteTop + noteLabelH + noteLabelGap + noteLineH / 2 + k * noteLineH);
+  });
+ }
 
  /* ── 4) 푸터 (전체 폭) ── */
  ctx.fillStyle = "#64748b";
@@ -5866,6 +6002,9 @@ document.addEventListener("click", async e => {
   case "saveTeams":
    await saveTeams();
    break;
+  case "saveRuleNote":
+   await saveRuleNote();
+   break;
   case "exportTeams":
    await exportTeamsImage();
    break;
@@ -6100,6 +6239,9 @@ function onReportMemberChange(){
 $("attendanceDate").addEventListener("change", e => onAttendanceDateChange(e.target.value));
 
 $("teamsDate").addEventListener("change", e => onTeamsDateChange(e.target.value));
+
+/* 경기 운영 멘트 입력 */
+$("teamRuleNote").addEventListener("input", e => { teamsRuleNote = normalizeRuleNote(e && e.target ? e.target.value : ""); });
 
 $("wishOwner").addEventListener("change", e => onWishOwnerChange(e.target.value));
 
