@@ -651,7 +651,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
    <select id="reportMatch"></select>
    <label class="label">선수 선택</label>
    <select id="reportMember"></select>
-   <div class="my-name-bar" id="reportMyName"></div>
+   <div class="muted" id="reportMyName" style="margin:-2px 0 10px"></div>
    <div class="row">
     <input type="number" min="0" inputmode="numeric" id="reportGoals" placeholder="득점">
     <input type="number" min="0" inputmode="numeric" id="reportAssists" placeholder="도움">
@@ -1020,11 +1020,9 @@ function pickPreferredId(list, currentId){
 
 /* 세 화면(선호팀·동료 평가·기록 제보)의 '내 이름' 표시 */
 function renderMyNameBars(){
- const reportSel = $("reportMember");
  const pairs = [
   { el:"wishMyName", sel:"wishOwner", id:wishOwnerId },
-  { el:"peerMyName", sel:"peerEvaluator", id:peerEvaluatorId },
-  { el:"reportMyName", sel:"reportMember", id:reportSel ? reportSel.value : "" }
+  { el:"peerMyName", sel:"peerEvaluator", id:peerEvaluatorId }
  ];
  pairs.forEach(p => {
   const el = $(p.el);
@@ -1034,6 +1032,15 @@ function renderMyNameBars(){
    ? `👤 내 이름: <b>${escapeHTML(m.name)}</b><button class="link-btn" data-act="changeMyName" data-arg="${escapeHTML(p.sel)}">변경</button>`
    : `👤 내 이름: <span class="chip-muted">아직 선택 안 됨 · 아래에서 고르면 기억됩니다</span>`;
  });
+
+ /* 기록 제보는 '내가 기록한 선수'를 고르는 화면이므로 내 이름을 덮어쓰지 않고 기본값으로만 쓴다 */
+ const reportEl = $("reportMyName");
+ if(reportEl){
+  const me = memberById(myMemberId);
+  reportEl.innerHTML = me
+   ? `👤 내 이름: <b>${escapeHTML(me.name)}</b> · 선수 선택은 기본으로 내 이름이 선택됩니다.`
+   : "👤 선호팀·동료 평가에서 내 이름을 한 번 고르면 여기 선수 선택의 기본값이 됩니다.";
+ }
 }
 
 /* ---------- 가장 가까운 예정 경기 날짜 ---------- */
@@ -3285,8 +3292,8 @@ function onPeerEvaluatorChange(value){
  renderMyNameBars();
 }
 
-function onReportMemberChange(value){
- saveMyMemberId(String(value || ""));
+function onReportMemberChange(){
+ /* 기록 제보의 선수 선택은 '누가 골을 넣었나'이므로 내 이름을 바꾸지 않는다 */
  renderMyNameBars();
 }
 
