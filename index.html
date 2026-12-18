@@ -342,10 +342,23 @@ select.position-select{display:block;min-width:0;width:100%;max-width:100%;overf
 
 /* ---------- Teams ---------- */
 .team-summary{font-size:12px;color:#cbd5e1;margin-bottom:10px;padding:0 2px}
-.team-card{position:relative;background:#142238;border:1px solid #2e4058;border-left:5px solid #ef4444;border-radius:16px;padding:14px;margin-bottom:12px}
-.team-card.t0{border-left-color:#ef4444}
-.team-card.t1{border-left-color:#3b82f6}
-.team-card.t2{border-left-color:#22c55e}
+.team-card{position:relative;background:#142238;border:1px solid #2e4058;border-left:5px solid #c8f900;border-radius:16px;padding:14px;margin-bottom:12px}
+.team-card.t0{border-left-color:#c8f900}
+.team-card.t1{border-left-color:#f8fafc}
+.team-card.t2{border-left-color:#ff8b35}
+/* ---------- 조끼 색깔 고정(형광·하양·주황) ---------- */
+.vest-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap;line-height:1.25}
+.vest-badge .vest-dot{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid rgba(15,23,42,.28)}
+.vest-badge.vest-neon{background:#c8f900;color:#1a1206;border:1px solid #a3e635}
+.vest-badge.vest-white{background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1}
+.vest-badge.vest-orange{background:#ff8b35;color:#1a1206;border:1px solid #ff9d47}
+.score-team{font-weight:900}
+.score-team.t0{color:#c8f900}
+.score-team.t1{color:#f8fafc}
+.score-team.t2{color:#ff9d47}
+.mini.move-btn.t0{border-color:#c8f900;color:#d9ff3d}
+.mini.move-btn.t1{border-color:#f8fafc;color:#f8fafc}
+.mini.move-btn.t2{border-color:#ff8b35;color:#ffb27a}
 .team-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .team-name{font-size:18px;font-weight:900}
 .team-color{font-size:12px;color:#94a3b8;font-weight:700}
@@ -370,6 +383,7 @@ select.position-select{display:block;min-width:0;width:100%;max-width:100%;overf
 .saved-item.selected b{color:#ffb27a}
 .saved-actions{display:flex;gap:5px;flex-shrink:0}
 .saved-main{min-width:0}
+.saved-vests{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 3px}
 .lock-note{display:flex;gap:8px;background:rgba(255,139,53,.1);border:1px solid rgba(255,139,53,.25);color:#fdba74;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;margin-bottom:12px}
 .wish-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #2a3a50}
 .wish-row:last-child{border-bottom:0}
@@ -737,11 +751,11 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
  <div id="teamsBuildPane" class="hidden">
   <div class="card">
    <h3>최종 팀 자동 편성</h3>
-   <div class="muted" style="margin-bottom:10px">참석 확정자와 해당 날짜 게스트가 배정됩니다. 인원 균형, 선호 포지션 분포(골레이로·픽소·아라·피보), 선호 팀원(양방향)을 함께 고려해 밸런스를 맞춥니다.</div>
+   <div class="muted" style="margin-bottom:10px">참석 확정자와 해당 날짜 게스트가 배정됩니다. 인원 균형, 선호 포지션 분포(골레이로·픽소·아라·피보), 선호 팀원(양방향)을 함께 고려해 밸런스를 맞춥니다. 조끼 색깔은 2팀이면 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>, 3팀이면 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>·<b class="score-team t2">주황</b>으로 고정됩니다.</div>
    <div class="row">
     <select id="teamCount" aria-label="팀 개수">
-     <option value="2">2개 팀</option>
-     <option value="3">3개 팀</option>
+     <option value="2">2개 팀 · 형광 / 하양</option>
+     <option value="3">3개 팀 · 형광 / 하양 / 주황</option>
     </select>
     <button class="primary" data-act="makeTeams">팀 자동 편성</button>
    </div>
@@ -804,11 +818,11 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
     <input id="matchTime" value="06:00 - 08:00" placeholder="시간">
     <input id="matchPlace" value="" placeholder="예: 모란구장, 탄천구장 (매주 변경)">
    </div>
-   <label class="label">자체전 팀별 스코어 (선택 · 3팀이면 C팀도 입력)</label>
+   <label class="label">자체전 팀별 스코어 (선택 · 2팀: 형광·하양 / 3팀이면 주황도 입력)</label>
    <div class="score-inputs">
-    <label>A팀<input type="number" min="0" inputmode="numeric" id="matchScoreA" placeholder="0"></label>
-    <label>B팀<input type="number" min="0" inputmode="numeric" id="matchScoreB" placeholder="0"></label>
-    <label>C팀<input type="number" min="0" inputmode="numeric" id="matchScoreC" placeholder="3팀만"></label>
+    <label><span class="score-team t0">형광팀</span><input type="number" min="0" inputmode="numeric" id="matchScoreA" placeholder="0"></label>
+    <label><span class="score-team t1">하양팀</span><input type="number" min="0" inputmode="numeric" id="matchScoreB" placeholder="0"></label>
+    <label><span class="score-team t2">주황팀</span><input type="number" min="0" inputmode="numeric" id="matchScoreC" placeholder="3팀만"></label>
    </div>
    <button class="primary" data-act="addMatch" style="width:100%">경기 등록</button>
   </div>
@@ -1154,11 +1168,17 @@ const PEER_ATTRIBUTES = [
  { key:"defense", label:"수비", sub:"수비·압박" },
  { key:"stamina", label:"활동량", sub:"활동량·투지" }
 ];
+/* 클럽 조끼 색깔 고정: 2팀 = 형광·하양 / 3팀 = 형광·하양·주황 */
 const TEAM_STYLES = [
- { name:"팀 A", color:"레드", cls:"t0", letter:"A" },
- { name:"팀 B", color:"블루", cls:"t1", letter:"B" },
- { name:"팀 C", color:"그린", cls:"t2", letter:"C" }
+ { name:"형광팀", short:"형광", color:"형광", main:"#c8f900", accent:"#a3e635", fg:"#1a1206", cls:"t0", letter:"형광", badge:"vest-neon" },
+ { name:"하양팀", short:"하양", color:"하양", main:"#f8fafc", accent:"#cbd5e1", fg:"#0f172a", cls:"t1", letter:"하양", badge:"vest-white" },
+ { name:"주황팀", short:"주황", color:"주황", main:"#ff8b35", accent:"#ff9d47", fg:"#1a1206", cls:"t2", letter:"주황", badge:"vest-orange" }
 ];
+function teamStyle(index){
+ const n = Number(index);
+ const i = Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+ return TEAM_STYLES[i] || { name:`팀 ${i + 1}`, short:`팀${i + 1}`, color:"", main:"#94a3b8", accent:"#cbd5e1", fg:"#0f172a", cls:"t0", letter:`${i + 1}`, badge:"vest-orange" };
+}
 const DOW_KO = ["일","월","화","수","목","금","토"];
 const DEFAULT_TIME = "06:00 - 08:00";
 const DEFAULT_TITLE = "정기 풋살";
@@ -1168,8 +1188,10 @@ const DEFAULT_MONTHLY_FEE = 30000;      // 기존 데이터 호환용(월별 회
 const DEFAULT_ANNUAL_FEE = 120000;
 const LEDGER_EXPENSE_CATEGORIES = ["구장료","음료·간식","유니폼·옷 제작","용품·비품","기타 지출"];
 const LEDGER_INCOME_CATEGORIES = ["연회비(수시)","게스트비","기타 수입"];
-const SCRIMMAGE_TEAMS = ["A","B","C"];
-const SCRIMMAGE_TEAM_LABELS = { A:"A팀", B:"B팀", C:"C팀" };
+const SCRIMMAGE_TEAMS = ["A","B","C"];   // 내부 키는 기존 데이터 호환을 위해 A/B/C 유지
+const SCRIMMAGE_TEAM_LABELS = { A:"형광팀", B:"하양팀", C:"주황팀" };
+const SCRIMMAGE_TEAM_SHORTS = { A:"형광", B:"하양", C:"주황" };
+const SCRIMMAGE_TEAM_VESTS = { A:"#c8f900", B:"#f8fafc", C:"#ff8b35" };
 const DEFAULT_ADMIN_PIN = "0000";             // 총무 초기 비밀번호 (잠금 해제 후 변경 가능)
 const ADMIN_SESSION_KEY = "okf_admin_unlocked"; // 이 브라우저 세션에서만 유지
 const NOTICE_MAX = 240;
@@ -1274,33 +1296,52 @@ function parseScore(score){
 }
 
 /* ---------- 자체전 팀별 스코어 ----------
-   내부 자체전 전용: A팀 vs B팀 (+ 3팀이면 C팀).
-   기존 match.score 문자열("6 - 4" 등)도 그대로 읽어 100% 호환한다. */
+   내부 자체전 전용: 형광팀 vs 하양팀 (+ 3팀이면 주황팀).
+   저장 키는 기존 teamScores: { A, B, C } 를 그대로 쓰고,
+   기존 "A팀 6 : 4 B팀" · "6 - 4" 같은 문자열도 그대로 읽어 100% 호환한다. */
+function scrimmageTeamKey(token){
+ const t = String(token === null || token === undefined ? "" : token).trim();
+ const up = t.toUpperCase();
+ if(up === "A" || up === "A팀" || t === "형광" || t === "형광팀") return "A";
+ if(up === "B" || up === "B팀" || t === "하양" || t === "하양팀") return "B";
+ if(up === "C" || up === "C팀" || t === "주황" || t === "주황팀") return "C";
+ return "";
+}
+
 function parseScrimmageScore(score){
  if(score && typeof score === "object" && !Array.isArray(score)){
   const out = {};
-  SCRIMMAGE_TEAMS.forEach(k => {
-   const n = score[k];
+  const put = (k, n) => {
    if(n === null || n === undefined || n === "") return;
    const v = Number(n);
-   if(Number.isFinite(v) && v >= 0) out[k] = Math.floor(v);
+   if(Number.isFinite(v) && v >= 0 && out[k] === undefined) out[k] = Math.floor(v);
+  };
+  SCRIMMAGE_TEAMS.forEach(k => put(k, score[k]));
+  /* 한글 키(형광/하양/주황)로 저장된 경우도 호환 */
+  Object.keys(score).forEach(k => {
+   if(SCRIMMAGE_TEAMS.includes(k)) return;
+   const mapped = scrimmageTeamKey(k);
+   if(mapped) put(mapped, score[k]);
   });
   return Object.keys(out).length >= 2 ? out : null;
  }
  const s = String(score === null || score === undefined ? "" : score).trim();
  if(!s) return null;
- const three = s.match(/([ABC])\s*팀?\s*(\d+)\s*[:\-]\s*(\d+)\s*([ABC])\s*팀?(?:\s*[·,/]\s*([ABC])\s*팀?\s*[:：]?\s*(\d+))?/i);
+ const TOKEN = "(A\\s*팀|B\\s*팀|C\\s*팀|형광\\s*팀|하양\\s*팀|주황\\s*팀|형광|하양|주황|[ABC])";
+ const three = s.match(new RegExp(`${TOKEN}\\s*(\\d+)\\s*[:：\\-]\\s*(\\d+)\\s*${TOKEN}(?:\\s*[·,/]\\s*${TOKEN}\\s*[:：]?\\s*(\\d+))?`, "i"));
  if(three){
-  const a = three[1].toUpperCase();
-  const b = three[4].toUpperCase();
-  const out = {};
-  out[a] = Number(three[2]);
-  out[b] = Number(three[3]);
-  if(three[5] && three[6] !== undefined){
-   const c = three[5].toUpperCase();
-   if(c !== a && c !== b) out[c] = Number(three[6]);
+  const a = scrimmageTeamKey(three[1]);
+  const b = scrimmageTeamKey(three[4]);
+  if(a && b && a !== b){
+   const out = {};
+   out[a] = Number(three[2]);
+   out[b] = Number(three[3]);
+   if(three[5] && three[6] !== undefined){
+    const c = scrimmageTeamKey(three[5]);
+    if(c && out[c] === undefined) out[c] = Number(three[6]);
+   }
+   return out;
   }
-  return out;
  }
  const nums = s.match(/\d+/g);
  if(nums && nums.length >= 2){
@@ -1321,6 +1362,24 @@ function formatScrimmageScore(scores){
   out += " · " + rest.map(k => `${SCRIMMAGE_TEAM_LABELS[k]} ${Math.floor(Number(scores[k]))}`).join(" · ");
  }
  return out;
+}
+
+/* 화면용 조끼 색상 스코어 HTML: 형광팀 6 : 4 하양팀 (3팀이면 주황팀까지) */
+function scrimmageScoreHTML(scores){
+ if(!scores || typeof scores !== "object") return "";
+ const keys = SCRIMMAGE_TEAMS.filter(k => scores[k] !== null && scores[k] !== undefined && scores[k] !== "" && Number.isFinite(Number(scores[k])));
+ if(keys.length < 2) return "";
+ const tag = k => `<span class="score-team ${teamStyle(SCRIMMAGE_TEAMS.indexOf(k)).cls}">${escapeHTML(SCRIMMAGE_TEAM_LABELS[k])}</span>`;
+ const num = k => `<b>${Math.floor(Number(scores[k]))}</b>`;
+ if(keys.length === 2) return `${tag(keys[0])} ${num(keys[0])} : ${num(keys[1])} ${tag(keys[1])}`;
+ return keys.map(k => `${tag(k)} ${num(k)}`).join(" · ");
+}
+
+/* 팀 이름 조끼 배지 HTML (형광팀 / 하양팀 / 주황팀 · suffix가 있으면 '형광 조끼') */
+function vestBadgeHTML(index, suffix){
+ const st = teamStyle(index);
+ const label = suffix ? `${st.short}${suffix}` : st.name;
+ return `<span class="vest-badge ${st.badge}"><i class="vest-dot" style="background:${st.main}"></i>${escapeHTML(label)}</span>`;
 }
 
 /* 화면 표시용 스코어: 구조화된 teamScores 우선, 없으면 기존 score 문자열을 자체전 형식으로 해석 */
@@ -2383,10 +2442,12 @@ function renderHome(){
   const latest = withResult || sorted[0];
   if(latest){
    const scoreTxt = matchScoreText(latest);
+   const scoreDetail = parseScrimmageScore(latest.teamScores || latest.score);
+   const scoreHTML = scoreDetail ? scrimmageScoreHTML(scoreDetail) : "";
    const meta = [latest.title || "경기", latest.place || "장소 미정"].filter(Boolean).join(" · ");
    recentEl.innerHTML = `<div class="recent-kicker">최근 자체전 결과</div>
     <div class="recent-main"><b>${escapeHTML(formatDateKo(latest.date))}</b> <span class="muted">${escapeHTML(meta)}</span></div>
-    <div class="recent-score">${scoreTxt ? escapeHTML(scoreTxt) : `<span class="muted">결과 미입력</span>`}</div>`;
+    <div class="recent-score">${scoreHTML || (scoreTxt ? escapeHTML(scoreTxt) : `<span class="muted">결과 미입력</span>`)}</div>`;
   }else{
    recentEl.innerHTML = `<div class="recent-kicker">최근 자체전 결과</div><div class="muted">아직 등록된 자체전이 없습니다.</div>`;
   }
@@ -3084,16 +3145,21 @@ function setTeamCaptain(index, playerId){
  toast(`👑 ${playerNameById(playerId)} 주장으로 지정했습니다`);
 }
 
-/* 예전 배열 형식 · 새 객체 형식 둘 다 { ids, captainId } 로 읽는다 */
+/* 예전 배열 형식 · 새 객체 형식 둘 다 { ids, captainId } 로 읽는다 (조끼 이름·색상 메타는 있으면 보존) */
 function normalizeAssignmentTeam(team){
- if(Array.isArray(team)) return { ids: team.filter(Boolean).map(String), captainId:"" };
+ if(Array.isArray(team)) return { ids: team.filter(Boolean).map(String), captainId:"", name:"", vest:"" };
  if(team && typeof team === "object"){
   const ids = Array.isArray(team.ids) ? team.ids
    : (Array.isArray(team.members) ? team.members : []);
   const captainId = String(team.captainId || "");
-  return { ids: ids.filter(Boolean).map(String), captainId: ids.indexOf(captainId) >= 0 ? captainId : "" };
+  return {
+   ids: ids.filter(Boolean).map(String),
+   captainId: ids.indexOf(captainId) >= 0 ? captainId : "",
+   name: String(team.name || ""),
+   vest: String(team.vest || "")
+  };
  }
- return { ids:[], captainId:"" };
+ return { ids:[], captainId:"", name:"", vest:"" };
 }
 
 function assignmentTeams(a){
@@ -3139,7 +3205,7 @@ function wishStatsForTeams(teams){
 
 function renderGeneratedTeams(){
  return generatedTeams.map((team, i) => {
-  const st = TEAM_STYLES[i] || { name:`팀 ${i + 1}`, color:"", cls:"t0", letter:String.fromCharCode(65 + i) };
+  const st = teamStyle(i);
   const players = teamMemberList(team).sort((a,b) =>
    positionRank(a.position) - positionRank(b.position) ||
    String(a.name).localeCompare(String(b.name), "ko")
@@ -3150,7 +3216,7 @@ function renderGeneratedTeams(){
   const others = generatedTeams.map((_, j) => j).filter(j => j !== i);
   return `<div class="team-card ${st.cls}">
    <div class="team-head">
-    <div><span class="team-name">${escapeHTML(st.name)}</span> <span class="team-color">(${escapeHTML(st.color)})</span></div>
+    <div><span class="team-name">${escapeHTML(st.name)}</span> ${vestBadgeHTML(i, " 조끼")}</div>
     <div class="team-count"><b>${players.length}</b><span>명</span></div>
    </div>
    <div class="team-meta muted">${players.length}명${guestN ? ` <span class="badge guest">게스트 ${guestN}</span>` : ""} · 선호 포지션 구성 — ${escapeHTML(teamPositionText(team))}</div>
@@ -3169,8 +3235,8 @@ function renderGeneratedTeams(){
      <div class="p-move">
       <button class="mini ${p.id === captainId ? "cap-on" : ""}" data-act="setCaptain" data-id="${escapeHTML(p.id)}" data-arg="${i}" title="${escapeHTML(p.name)} 주장으로 지정" aria-label="${escapeHTML(p.name)} 주장으로 지정">👑</button>
       ${others.map(j => {
-       const letter = (TEAM_STYLES[j] && TEAM_STYLES[j].letter) || String.fromCharCode(65 + j);
-       return `<button class="mini" data-act="movePlayer" data-id="${escapeHTML(p.id)}" data-arg="${j}" title="팀 ${letter}(으)로 이동">→ ${letter}</button>`;
+       const target = teamStyle(j);
+       return `<button class="mini move-btn ${target.cls}" data-act="movePlayer" data-id="${escapeHTML(p.id)}" data-arg="${j}" title="${escapeHTML(target.name)}(으)로 이동" aria-label="${escapeHTML(target.name)}(으)로 이동">→ ${escapeHTML(target.short)}</button>`;
       }).join("")}
      </div>
     </div>`).join("") : `<div class="empty small-empty">배정된 선수가 없습니다.</div>`}
@@ -3204,7 +3270,7 @@ function renderTeams(){
   const wish = wishStatsForTeams(generatedTeams);
   const totalPlayers = generatedTeams.reduce((s,t) => s + t.length, 0);
   const guestPlayers = generatedTeams.reduce((s,t) => s + t.filter(id => isGuestPlayer(id)).length, 0);
-  const posText = generatedTeams.map((t, i) => `${(TEAM_STYLES[i] && TEAM_STYLES[i].letter) || String.fromCharCode(65 + i)}: ${teamPositionText(t)}`).join(" / ");
+  const posText = generatedTeams.map((t, i) => `${teamStyle(i).short}: ${teamPositionText(t)}`).join(" / ");
   resultEl.innerHTML = `<div class="team-summary">참석 ${totalPlayers}명${guestPlayers ? ` (게스트 ${guestPlayers})` : ""} · ${generatedTeams.length}개 팀 · 선호팀 반영 ${wish.sat}/${wish.total}쌍 · 선호 포지션 구성 <span class="muted">(${escapeHTML(posText)})</span> <span class="muted">· ${escapeHTML(formatDateKo(generatedDate || teamsDate))}</span></div>` + renderGeneratedTeams();
  }
 
@@ -3238,20 +3304,20 @@ function renderSavedTeams(){
 
  list.innerHTML = arr.map(a => {
   const teams = assignmentTeams(a);
-  const summary = teams.map((t, i) => {
-   const letter = (TEAM_STYLES[i] && TEAM_STYLES[i].letter) || String.fromCharCode(65 + i);
-   return `${letter} ${t.ids.length}명`;
-  }).join(" · ");
+  const summary = teams.map((t, i) =>
+   `${escapeHTML(teamStyle(i).short)} ${t.ids.length}명`
+  ).join(" · ");
   const capLine = teams.map((t, i) => {
-   const letter = (TEAM_STYLES[i] && TEAM_STYLES[i].letter) || String.fromCharCode(65 + i);
    const capId = t.captainId || autoCaptainId(t.ids);
-   return `${letter} ${escapeHTML(capId ? assignmentPlayerName(capId, a) : "미정")}`;
+   return `${escapeHTML(teamStyle(i).short)} ${escapeHTML(capId ? assignmentPlayerName(capId, a) : "미정")}`;
   }).join(" · ");
   const guestCount = assignmentGuestCount(a);
+  const vestLine = teams.map((_, i) => vestBadgeHTML(i)).join(" ");
   return `<div class="saved-item ${a.id === lastAssignmentId ? "selected" : ""}">
    <div class="saved-main">
     <div><b>${escapeHTML(formatDateKo(a.date))}</b> ${a.confirmed ? `<span class="badge ok">확정</span>` : `<span class="badge">미확정</span>`}${guestCount ? ` <span class="badge guest">게스트 ${guestCount}</span>` : ""}</div>
-    <div class="muted">${escapeHTML(summary)}</div>
+    <div class="saved-vests">${vestLine}</div>
+    <div class="muted">${summary}</div>
     <div class="saved-cap">👑 주장: ${capLine}</div>
    </div>
    <div class="saved-actions">
@@ -3292,7 +3358,7 @@ async function saveTeams(){
  });
  const assignment = {
   id, date,
-  teams: generatedTeams.map((t, i) => ({ ids: [...t], captainId: teamCaptainId(i) })),
+  teams: generatedTeams.map((t, i) => ({ ids: [...t], captainId: teamCaptainId(i), name: teamStyle(i).name, vest: teamStyle(i).main })),
   guests: guestSnap,
   confirmed: true,
   createdAt: new Date().toISOString()
@@ -3373,11 +3439,9 @@ function drawTeamsCanvas(){
  const W = 760;
  const pad = 40;
  const teamGap = 22;
- const teamColors = [
-  { main:"#ef4444", label:"팀 A (레드)" },
-  { main:"#3b82f6", label:"팀 B (블루)" },
-  { main:"#22c55e", label:"팀 C (그린)" }
- ];
+ const teamColors = TEAM_STYLES.map(st => ({
+  main: st.main, accent: st.accent, fg: st.fg, label: st.name, short: st.short
+ }));
  const FONT = '-apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
  const dateStr = formatDateKo(generatedDate || teamsDate);
 
@@ -3394,7 +3458,7 @@ function drawTeamsCanvas(){
  });
 
  const headerH = 150;
- const teamHeadH = 96;
+ const teamHeadH = 104;
  const rowH = 46;
  const teamPad = 16;
  let bodyH = 0;
@@ -3454,29 +3518,37 @@ function drawTeamsCanvas(){
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  canvasRoundRect(ctx, pad, y, 9, blockH, 4);
+  /* 조끼 색상 띠 (형광 #c8f900 · 하양 #f8fafc · 주황 #ff8b35) */
+  canvasRoundRect(ctx, pad, y, 10, blockH, 4);
   ctx.fillStyle = td.st.main;
   ctx.fill();
 
+  /* 팀 이름 = 조끼 색 배지 (하양팀은 흰 배지 + 어두운 글씨) */
   ctx.textAlign = "left";
-  ctx.fillStyle = "#f8fafc";
-  ctx.font = `900 28px ${FONT}`;
-  ctx.fillText(td.st.label, pad + 28, y + teamPad + 24);
+  ctx.font = `900 26px ${FONT}`;
+  const nameW = Math.ceil(ctx.measureText(td.st.label).width);
+  const pillW = nameW + 36, pillH = 40;
+  const pillX = pad + 28, pillY = y + teamPad + 2;
+  canvasRoundRect(ctx, pillX, pillY, pillW, pillH, 20);
+  ctx.fillStyle = td.st.main;
+  ctx.fill();
+  ctx.fillStyle = td.st.fg;
+  ctx.fillText(td.st.label, pillX + 18, pillY + pillH / 2 + 1);
 
   ctx.textAlign = "right";
-  ctx.fillStyle = "#ff963f";
+  ctx.fillStyle = td.st.main;
   ctx.font = `900 30px ${FONT}`;
-  ctx.fillText(`${td.players.length}명`, W - pad - 24, y + teamPad + 24);
+  ctx.fillText(`${td.players.length}명`, W - pad - 24, pillY + pillH / 2 + 1);
   ctx.textAlign = "left";
 
   ctx.fillStyle = "#94a3b8";
   ctx.font = `600 15px ${FONT}`;
-  ctx.fillText(`선호 포지션 구성 — ${td.posText}${td.guests ? ` · 게스트 ${td.guests}` : ""}`, pad + 28, y + teamPad + 48);
+  ctx.fillText(`선호 포지션 구성 — ${td.posText}${td.guests ? ` · 게스트 ${td.guests}` : ""}`, pad + 28, y + teamPad + 56);
 
   /* 👑 주장 강조 (작은 (C) 대신 이름까지 크게) */
   ctx.fillStyle = "#ff8b35";
   ctx.font = `900 20px ${FONT}`;
-  ctx.fillText(`👑 주장: ${td.captainName}`, pad + 28, y + teamPad + 74);
+  ctx.fillText(`👑 주장: ${td.captainName}`, pad + 28, y + teamPad + 82);
 
   let py = y + teamPad + teamHeadH;
   if(!td.players.length){
@@ -3766,6 +3838,8 @@ function renderMatches(){
   });
   const fmtMap = o => Object.entries(o).map(([n,v]) => `${escapeHTML(n)} ${v}`).join(", ");
   const scoreText = matchScoreText(m);
+  const scoreHere = parseScrimmageScore(m.teamScores || m.score);
+  const scoreDisplayHTML = scoreHere ? scrimmageScoreHTML(scoreHere) : (scoreText ? escapeHTML(scoreText) : "미입력");
   const editing = m.id === scoreEditId;
   const parsed = parseScrimmageScore(m.teamScores || m.score) || {};
   const valOf = k => (parsed[k] === undefined || parsed[k] === null ? "" : String(parsed[k]));
@@ -3783,7 +3857,7 @@ function renderMatches(){
      <div class="muted">${escapeHTML(formatDateKo(m.date))}${m.time ? " " + escapeHTML(m.time) : ""}${m.place ? " · " + escapeHTML(m.place) : ""}</div>
     </div>
     <div class="match-top-right">
-     <div class="score-pill scrimmage">${scoreText ? escapeHTML(scoreText) : "미입력"}</div>
+     <div class="score-pill scrimmage">${scoreDisplayHTML}</div>
      ${mom.leaders.length ? `<div class="mom-top-badge">🏆 MOM ${escapeHTML(leaderNames)}</div>` : ""}
     </div>
    </div>
@@ -3848,11 +3922,11 @@ function renderMatches(){
     <button class="share-btn" data-act="shareFeedback" data-id="${escapeHTML(m.id)}" style="margin-top:9px">📢 소감 분석 카톡 공유 / 복사</button>
    </div>
    ${editing ? `<div class="score-editor">
-    <div class="muted" style="margin-bottom:7px">자체전 팀별 스코어 입력 — 3팀이면 C팀도 입력</div>
+    <div class="muted" style="margin-bottom:7px">자체전 팀별 스코어 입력 — 2팀: 형광·하양 / 3팀이면 주황도 입력</div>
     <div class="score-inputs">
-     <label>A팀<input type="number" min="0" inputmode="numeric" id="scoreA-${escapeHTML(m.id)}" value="${escapeHTML(valOf("A"))}" placeholder="0"></label>
-     <label>B팀<input type="number" min="0" inputmode="numeric" id="scoreB-${escapeHTML(m.id)}" value="${escapeHTML(valOf("B"))}" placeholder="0"></label>
-     <label>C팀<input type="number" min="0" inputmode="numeric" id="scoreC-${escapeHTML(m.id)}" value="${escapeHTML(valOf("C"))}" placeholder="3팀만"></label>
+     <label><span class="score-team t0">형광팀</span><input type="number" min="0" inputmode="numeric" id="scoreA-${escapeHTML(m.id)}" value="${escapeHTML(valOf("A"))}" placeholder="0"></label>
+     <label><span class="score-team t1">하양팀</span><input type="number" min="0" inputmode="numeric" id="scoreB-${escapeHTML(m.id)}" value="${escapeHTML(valOf("B"))}" placeholder="0"></label>
+     <label><span class="score-team t2">주황팀</span><input type="number" min="0" inputmode="numeric" id="scoreC-${escapeHTML(m.id)}" value="${escapeHTML(valOf("C"))}" placeholder="3팀만"></label>
     </div>
     <div class="row tight">
      <button class="primary small" data-act="saveMatchScore" data-id="${escapeHTML(m.id)}">저장</button>
@@ -3986,11 +4060,28 @@ function drawMatchReportCanvas(match){
  ctx.textAlign = "center";
  if(scoreKeys.length >= 2){
   const labelOf = k => SCRIMMAGE_TEAM_LABELS[k] || (k + "팀");
-  ctx.fillStyle = "#94a3b8";
+  const vestOf = k => SCRIMMAGE_TEAM_VESTS[k] || "#cbd5e1";
   ctx.font = `800 17px ${FONT}`;
-  ctx.fillText(scoreKeys.length === 2
-   ? `${labelOf(scoreKeys[0])}  vs  ${labelOf(scoreKeys[1])}`
-   : scoreKeys.map(labelOf).join("  ·  "), W / 2, sMid - 46);
+  ctx.textAlign = "left";
+  if(scoreKeys.length === 2){
+   const l = labelOf(scoreKeys[0]), r = labelOf(scoreKeys[1]), vs = "VS";
+   const lw = ctx.measureText(l).width, rw = ctx.measureText(r).width, vw = ctx.measureText(vs).width;
+   const gap = 14, total = lw + gap + vw + gap + rw;
+   let tx = W / 2 - total / 2;
+   ctx.fillStyle = vestOf(scoreKeys[0]); ctx.fillText(l, tx, sMid - 46); tx += lw + gap;
+   ctx.fillStyle = "#94a3b8"; ctx.fillText(vs, tx, sMid - 46); tx += vw + gap;
+   ctx.fillStyle = vestOf(scoreKeys[1]); ctx.fillText(r, tx, sMid - 46);
+  }else{
+   const parts = [];
+   scoreKeys.forEach((k, i) => {
+    if(i > 0) parts.push({ text:"  ·  ", color:"#94a3b8" });
+    parts.push({ text:labelOf(k), color:vestOf(k) });
+   });
+   const total = parts.reduce((s,p) => s + ctx.measureText(p.text).width, 0);
+   let tx = W / 2 - total / 2;
+   parts.forEach(p => { ctx.fillStyle = p.color; ctx.fillText(p.text, tx, sMid - 46); tx += ctx.measureText(p.text).width; });
+  }
+  ctx.textAlign = "center";
   ctx.fillStyle = "#f8fafc";
   ctx.font = `900 54px ${FONT}`;
   ctx.fillText(scoreKeys.length === 2
@@ -4287,7 +4378,7 @@ async function saveMatchScore(id, scores){
   return (Number.isFinite(n) && n >= 0) ? Math.floor(n) : null;
  };
  const a = pick("A"), b = pick("B"), c = pick("C");
- if(a === null || b === null) return alert("A팀과 B팀 점수를 입력하세요.");
+ if(a === null || b === null) return alert("형광팀과 하양팀 점수를 입력하세요.");
  const teamScores = { A:a, B:b };
  if(c !== null) teamScores.C = c;
  const scoreText = formatScrimmageScore(teamScores);
