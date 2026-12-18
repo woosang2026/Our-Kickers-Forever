@@ -312,6 +312,24 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .attendee-chip.guest{background:rgba(255,139,53,.14);border-color:rgba(255,139,53,.4);color:#ffd7b0}
 .attendee-guest-tag{flex:none;padding:2px 6px;border-radius:999px;background:rgba(255,139,53,.25);color:#ffb27a;font-size:10px;font-weight:900;line-height:1.2}
 .attendee-empty{font-size:13px;font-weight:700;color:#94a3b8;line-height:1.55;padding:8px 10px;background:#142238;border:1px dashed #33465e;border-radius:11px}
+.att-status-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.att-status-pill{display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 2px;border-radius:11px;background:#142238;border:1px solid #2a3a50;white-space:nowrap;line-height:1.1}
+.att-status-pill .st-label{font-size:10.5px;font-weight:800;color:#94a3b8;letter-spacing:-.3px}
+.att-status-pill .st-num{font-size:16px;font-weight:900}
+.att-status-pill.attending{border-color:rgba(34,197,94,.35)}
+.att-status-pill.attending .st-num{color:#4ade80}
+.att-status-pill.pending .st-num{color:#e2e8f0}
+.att-status-pill.absent .st-num{color:#f87171}
+.att-status-pill.unvoted .st-num{color:#facc15}
+.home-attendees-card .att-status-bar{gap:5px;margin-bottom:9px}
+.home-attendees-card .att-status-pill{padding:6px 1px;border-radius:10px}
+.home-attendees-card .att-status-pill .st-label{font-size:10px}
+.home-attendees-card .att-status-pill .st-num{font-size:15px}
+.attendees-card .nonvoter-box{margin-top:11px;padding:10px 11px;background:rgba(15,26,43,.55)}
+.attendees-card .nonvoter-head{margin-bottom:6px;font-size:12px;flex-wrap:wrap}
+.nonvoter-head .share-nonvoters-btn{padding:7px 10px;font-size:11px}
+.cnt.yellow{background:rgba(234,179,8,.16);color:#fde047}
+@media (max-width:360px){.att-status-bar{gap:4px}.att-status-pill .st-label{font-size:9.5px}.att-status-pill .st-num{font-size:14px}}
 .sum-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
 .sum-chip{background:#142238;border:1px solid #2a3a50;border-radius:13px;padding:9px 2px;text-align:center}
 .sum-chip span{display:block;font-size:11px;color:#94a3b8;font-weight:700}
@@ -752,19 +770,8 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <input type="date" id="attendanceDate">
   <div class="match-chip-row" id="attendanceChip"></div>
   <div id="attendanceMatchInfo"></div>
-  <div class="sum-row" id="attSummary"></div>
-  <div id="attSummaryNote"></div>
   <div id="attendanceList"></div>
-  <div class="nonvoter-box" id="nonVoterBox">
-   <div class="nonvoter-head">
-    <span>🙋 미투표(미응답) 인원</span>
-    <span class="badge pending-badge" id="nonVoterCount">0</span>
-   </div>
-   <div class="nonvoter-list" id="nonVoterList"></div>
-   <button class="primary" data-act="shareNonVoters" style="width:100%;margin-top:10px">📢 미투표자 카톡 공유 / 복사</button>
-  </div>
   <button class="primary" id="saveAttendanceBtn" data-act="saveAttendance" style="width:100%;margin-top:10px">출석 저장</button>
-  <div class="muted" style="margin-top:8px">‘참석’으로 저장된 회원과 해당 날짜 게스트가 팀배정 자동 편성에 포함됩니다.</div>
  </div>
 
  <div class="card hidden" id="rosterConfirmCard"></div>
@@ -775,7 +782,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <input id="guestName" placeholder="게스트 이름" maxlength="20">
   <button class="primary" data-act="addGuest" style="width:100%">게스트 추가</button>
   <div id="guestList" style="margin-top:10px"></div>
-  <div class="muted" style="margin-top:8px">게스트는 정회원(최대 32명) 명단·통계·랭킹에 포함되지 않으며, 이 날짜의 팀 편성과 카톡 공유 이미지에만 반영됩니다.</div>
+  <div class="muted" style="margin-top:8px">정회원 명단·통계 제외 · 이 날짜 팀 편성에만 반영</div>
  </div>
 </section>
 
@@ -800,7 +807,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
  <div id="teamsBuildPane" class="hidden">
   <div class="card">
    <h3>최종 팀 자동 편성</h3>
-   <div class="muted" style="margin-bottom:10px">참석 확정자와 해당 날짜 게스트가 배정됩니다. 인원 균형, 정회원·게스트 분배, 선호 팀원(양방향)을 함께 고려해 밸런스를 맞춥니다. 조끼 색깔은 2팀이면 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>, 3팀이면 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>·<b class="score-team t2">주황</b>으로 고정됩니다.</div>
+   <div class="muted" style="margin-bottom:10px">참석 확정자 + 게스트 자동 배정 · 조끼 2팀 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b> / 3팀 <b class="score-team t0">형광</b>·<b class="score-team t1">하양</b>·<b class="score-team t2">주황</b></div>
    <div class="row">
     <select id="teamCount" aria-label="팀 개수">
      <option value="2">2개 팀 · 형광 / 하양</option>
@@ -822,7 +829,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
 
   <div class="card team-rule-card" style="margin-top:13px">
    <h3>📋 경기 운영 멘트 <span class="badge">선택</span></h3>
-   <div class="muted" style="margin-bottom:8px">경기 시간 · 쉬는 시간 · 교체 방식을 적어 두면 저장된 팀 배정과 카톡 팀 이미지 하단에 함께 표시됩니다.</div>
+   <div class="muted" style="margin-bottom:8px">저장된 팀 배정·카톡 팀 이미지 하단에 표시됩니다</div>
    <input id="teamRuleNote" maxlength="120" placeholder="예: 15분 경기 · 3분 휴식 / 6명 이상 시 5분마다 로테이션 교체">
    <div class="row" style="margin-top:8px">
     <button class="secondary small" data-act="saveRuleNote">저장된 배정에 운영 멘트 저장</button>
@@ -839,7 +846,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <div class="card">
    <h3>선호팀 제출 <span class="badge">완전 비밀</span></h3>
    <div class="wish-secret-note">🔒 선호팀은 회장·총무를 포함해 그 누구에게도 공개되지 않는 완전 비밀입니다. 자동 팀 편성에만 반영됩니다.</div>
-   <div class="lock-note">원하는 팀원을 자유롭게 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 8대 8처럼 인원이 많아도 인원 제한 없이 참석 확정자 중 원하는 만큼 선택할 수 있습니다. 참석 확정자는 로그인 후 본인의 선호팀만 제출·수정할 수 있습니다. 선호 팀원은 해당 날짜 참석 확정자 중에서만 선택할 수 있습니다.</div>
+   <div class="lock-note">원하는 팀원을 인원 제한 없이 자유롭게 선택 · 다음 팀 편성에 자동 반영</div>
    <div class="wish-att-badge" id="wishAttBadge"></div>
    <div class="wish-att-badge" id="wishRosterBadge"></div>
    <div class="my-name-bar" id="wishMyName"></div>
@@ -851,7 +858,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <div class="card">
    <h3>🔐 나의 제출 현황</h3>
    <div id="wishMyStatus"></div>
-   <div class="muted" style="margin-top:8px">다른 회원이 누구를 선택했는지는 회장·총무를 포함해 누구에게도 표시되지 않습니다. 자동 팀 편성에만 사용됩니다.</div>
+   <div class="muted" style="margin-top:8px">타인 선호는 누구에게도 표시되지 않습니다</div>
   </div>
  </div>
 </section>
@@ -1832,7 +1839,7 @@ function loginFormHTML(){
  const members = data.members || [];
  if(accountMode === "signup"){
   return `<h3>🆕 신규 회원 가입</h3>
-  <div class="muted">이름과 4자리 숫자 비밀번호를 설정하면 바로 로그인됩니다. 가입 후 회장·총무가 팀 운영에서 역할을 지정할 수 있어요.</div>
+  <div class="muted">이름 + 4자리 비밀번호로 바로 가입·로그인</div>
   <div class="myname-mode-tabs">
    <button class="secondary small" data-act="accountMode" data-arg="login">로그인</button>
    <button class="primary small" data-act="accountMode" data-arg="signup">신규 회원 가입</button>
@@ -1848,7 +1855,7 @@ function loginFormHTML(){
  }
  if(!members.length){
   return `<h3>🔐 회원 로그인</h3>
-  <div class="muted">아직 등록된 회원이 없습니다. 이름과 4자리 숫자 비밀번호로 첫 회원으로 가입해 주세요.</div>
+  <div class="muted">아직 회원이 없습니다. 첫 회원으로 가입해 주세요.</div>
   <button class="primary" data-act="accountMode" data-arg="signup" style="width:100%">🆕 신규 회원 가입</button>`;
  }
  const sel = selectedLoginMember() || members[0];
@@ -1860,7 +1867,7 @@ function loginFormHTML(){
  }).join("");
  const needSet = !!(sel && !sel.pinHash);
  return `<h3>🔐 회원 로그인</h3>
-  <div class="muted">이름을 고르고 4자리 숫자 비밀번호를 입력하세요. 아직 비밀번호가 없는 회원은 첫 로그인 때 입력한 번호가 새 비밀번호로 설정됩니다.</div>
+  <div class="muted">이름을 고르고 4자리 비밀번호를 입력하세요</div>
   <div class="myname-mode-tabs">
    <button class="primary small" data-act="accountMode" data-arg="login">로그인</button>
    <button class="secondary small" data-act="accountMode" data-arg="signup">신규 회원 가입</button>
@@ -1874,7 +1881,7 @@ function loginFormHTML(){
   <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="loginPinConfirm" placeholder="••••" autocomplete="off">` : ""}
   <div class="pin-err ${loginError ? "" : "hidden"}" id="loginError">${escapeHTML(loginError)}</div>
   <button class="primary" data-act="loginMember" style="width:100%">로그인</button>
-  ${needsAdminBootstrap() ? `<div class="muted" style="margin-top:8px">운영진(회장·총무)이 아직 없어요. 첫 운영진은 <b>팀 운영 → 초기 운영진 설정</b>에서 기존 관리자 PIN(초기 0000)으로 지정할 수 있습니다.</div>` : ""}`;
+  ${needsAdminBootstrap() ? `<div class="muted" style="margin-top:8px">운영진 미지정 · <b>팀 운영 → 초기 운영진 설정</b> (PIN 0000)</div>` : ""}`;
 }
 
 function accountBarHTML(me){
@@ -1906,7 +1913,7 @@ function renderMyNameSetup(){
   }else{
    att.classList.remove("hidden");
    att.innerHTML = `<h3>🔐 회원 로그인</h3>
-    <div class="muted">로그인하면 내 출석을 1탭으로 체크할 수 있어요. 홈 화면의 로그인 카드에서 이름과 4자리 비밀번호로 로그인하세요.</div>
+    <div class="muted">로그인하면 1탭으로 출석 체크</div>
     <button class="primary" data-act="goLogin" style="width:100%">홈에서 로그인하기</button>`;
   }
  }
@@ -2087,7 +2094,7 @@ function renderMyAttCheck(){
  if(!me){ el.classList.add("hidden"); el.innerHTML = ""; return; }
  el.classList.remove("hidden");
  const date = attendanceDate;
- const st = attendanceStatus(date, me.id);
+ const st = attendanceRawStatus(date, me.id);
  const locked = isAttendanceLocked(date);
  const dl = matchDeadlineFor(date);
  if(locked && !isAdmin()){
@@ -2099,7 +2106,7 @@ function renderMyAttCheck(){
     <span class="badge rejected">⏰ 투표 마감</span>
    </div>
    <div class="att-locked">⏰ 투표 마감 — ${escapeHTML(formatDeadlineKo(dl))} 마감<br><span style="font-weight:700;color:#fdba74">회장·총무만 출석을 수정할 수 있습니다.</span></div>
-   <div class="my-att-note">내 출석 상태: ${ATT_STATUS_KO[st] || "미정"}</div>`;
+   <div class="my-att-note">내 출석 상태: ${st ? ATT_STATUS_KO[st] : "미투표"}</div>`;
   return;
  }
  const btns = [ ["attending","✅ 참석"], ["pending","🤔 미정"], ["absent","❌ 불참"] ];
@@ -2108,12 +2115,12 @@ function renderMyAttCheck(){
     <h3>👤 내 출석 바로 체크</h3>
     <div class="muted">${escapeHTML(formatDateKo(date))} · <b class="orange">${escapeHTML(me.name)}</b> <button class="link-btn" data-act="changeMemberPin">비밀번호 변경</button></div>
    </div>
-   <span class="badge ${st === "attending" ? "ok" : st === "absent" ? "rejected" : ""}">${ATT_STATUS_KO[st] || "미정"}</span>
+   <span class="badge ${st === "attending" ? "ok" : st === "absent" ? "rejected" : ""}">${st ? ATT_STATUS_KO[st] : "미투표"}</span>
   </div>
   <div class="my-att-btns">
    ${btns.map(([s, label]) => `<button class="my-att-btn ${s} ${st === s ? "on" : ""}" data-act="quickAtt" data-arg="${s}" aria-pressed="${st === s ? "true" : "false"}">${label}</button>`).join("")}
   </div>
-  <div class="my-att-note">버튼을 누르면 ${escapeHTML(formatDateKo(date))} 출석이 바로 저장됩니다.${dl ? ` <b class="orange">⏰ 투표 마감: ${escapeHTML(formatDeadlineKo(dl))}</b>` : ""} 아래 전체 명단은 현황 확인용입니다.</div>`;
+  <div class="my-att-note">누르면 바로 저장${dl ? ` · <b class="orange">⏰ 마감 ${escapeHTML(formatDeadlineKo(dl))}</b>` : ""}</div>`;
 }
 
 async function quickAttendance(status){
@@ -2201,7 +2208,7 @@ function matchChipHTML(dateStr, act){
   const first = ms[0];
   const timeTxt = first.time ? `${escapeHTML(first.time)} · ` : "";
   const more = ms.length > 1 ? ` <span class="chip-muted">외 ${ms.length - 1}경기</span>` : "";
-  return `<div class="date-chip">📅 <b>${escapeHTML(chipDateLabel(dateStr))}</b> ${timeTxt}${escapeHTML(first.place || "장소 미정")}${more}</div>`;
+  return `<div class="date-chip">📅 <b>${escapeHTML(chipDateLabel(dateStr))}</b> ${timeTxt}${first.title ? `${escapeHTML(first.title)} · ` : ""}${escapeHTML(first.place || "장소 미정")}${more}</div>`;
  }
  const next = nearestUpcomingDate();
  if(next && next !== dateStr){
@@ -2243,11 +2250,29 @@ function attendanceStatus(date, memberId){
  return "pending";
 }
 
+/* 원본 응답(저장값) 기준: 참석/미정/불참 또는 "" (기록 없음 = 미투표) */
+function attendanceRawStatus(date, memberId){
+ const day = (data.attendance || {})[date];
+ if(!day || typeof day !== "object") return "";
+ const v = day[memberId];
+ if(v === undefined || v === null || v === "") return "";
+ if(v === true || v === "attending" || v === "present" || v === "참석") return "attending";
+ if(v === false || v === "absent" || v === "불참") return "absent";
+ if(v === "pending" || v === "미정") return "pending";
+ return "";
+}
+
+/* 저장값 기준 4상태 카운트 (참석·미정·불참·미투표) */
 function attendanceCounts(date){
- const c = { total:0, attending:0, pending:0, absent:0 };
+ const c = { total:0, attending:0, pending:0, absent:0, unvoted:0 };
  (data.members || []).forEach(m => {
+  if(!m) return;
   c.total++;
-  c[attendanceStatus(date, m.id)]++;
+  const st = attendanceRawStatus(date, m.id);
+  if(st === "attending") c.attending++;
+  else if(st === "absent") c.absent++;
+  else if(st === "pending") c.pending++;
+  else c.unvoted++;
  });
  return c;
 }
@@ -2320,10 +2345,39 @@ function attendingPlayers(date){
 function getAttDraft(date){
  if(!attDraft || attDraftDate !== date){
   attDraft = {};
-  (data.members || []).forEach(m => { attDraft[m.id] = attendanceStatus(date, m.id); });
+  (data.members || []).forEach(m => { attDraft[m.id] = attendanceRawStatus(date, m.id); });
   attDraftDate = date;
  }
  return attDraft;
+}
+
+/* 현재 선택 날짜의 화면상 초안(있으면) 반환 — 다른 날짜 초안을 덮어쓰지 않는다 */
+function currentAttDraftFor(date){
+ return (attDraft && attDraftDate === date) ? attDraft : null;
+}
+
+/* 화면 초안(있으면) 우선 + 저장값 기준 상태 ("" = 미투표) */
+function liveAttendanceStatus(date, memberId, draft){
+ const d = draft || currentAttDraftFor(date);
+ if(d && d[memberId] !== undefined) return d[memberId];
+ return attendanceRawStatus(date, memberId);
+}
+
+/* 선택 날짜 4상태 요약 + 게스트 (화면 토글 즉시 반영) */
+function attendanceStatusSummary(date, draft){
+ const c = { total:0, attending:0, pending:0, absent:0, unvoted:0, guests:0, attendingTotal:0 };
+ (data.members || []).forEach(m => {
+  if(!m) return;
+  c.total++;
+  const st = liveAttendanceStatus(date, m.id, draft);
+  if(st === "attending") c.attending++;
+  else if(st === "absent") c.absent++;
+  else if(st === "pending") c.pending++;
+  else c.unvoted++;
+ });
+ c.guests = guestsFor(date).length;
+ c.attendingTotal = c.attending + c.guests;
+ return c;
 }
 
 /* ---------- Firestore 동기화 (기존 경로/트랜잭션 유지) ---------- */
@@ -3029,7 +3083,7 @@ function renderHome(){
   onboard.classList.toggle("hidden", members.length > 0);
   onboard.innerHTML = members.length ? "" : `
    <h3>👋 첫 회원을 등록해 주세요</h3>
-   <div class="muted" style="margin-bottom:12px">회원을 등록하면 출석 체크 · 팀 자동 편성 · 기록 · 통계를 바로 사용할 수 있습니다.</div>
+   <div class="muted" style="margin-bottom:12px">등록하면 출석·팀 편성·기록·통계를 바로 사용</div>
    <button class="cta" data-act="openMembers">＋ 회원 등록하기</button>`;
  }
 
@@ -3053,12 +3107,13 @@ function renderHome(){
     ${gCount ? `<span class="cnt gray">게스트 ${gCount}</span>` : ""}
     <span class="cnt gray">미정 ${c.pending}</span>
     <span class="cnt red">불참 ${c.absent}</span>
+    <span class="cnt yellow">미투표 ${c.unvoted}</span>
    </div>
    <button class="cta" data-act="goAttendance" data-arg="${escapeHTML(upcoming.date)}">출석 체크하기</button>`;
  }else{
   upEl.innerHTML = `
    <div class="up-kicker">다음 경기</div>
-   <div class="up-empty">등록된 예정 경기가 없습니다.<br>아래 캘린더에서 총무가 경기 일정을 미리 등록할 수 있습니다.</div>
+   <div class="up-empty">등록된 예정 경기가 없습니다.</div>
    <button class="cta" data-act="goAttendance" data-arg="${todayStr}">출석 체크하기</button>`;
  }
 
@@ -3106,7 +3161,7 @@ function renderCalendar(){
 
  const detail = $("calDetail");
  if(!calSelectedDate){
-  detail.innerHTML = `<div class="empty small-empty">날짜를 탭하면 경기 일정을 확인하고 등록·수정할 수 있습니다.</div>`;
+  detail.innerHTML = `<div class="empty small-empty">날짜를 탭하면 일정 확인·등록</div>`;
  }else{
   const ms = matchesOnDate(calSelectedDate);
   const canManageCal = !adminUIHidden();
@@ -3128,7 +3183,7 @@ function renderCalendar(){
       ${canManageCal ? `<button class="secondary small" data-act="calEditMatch" data-id="${escapeHTML(m.id)}">수정</button>
       <button class="danger small" data-act="calDeleteMatch" data-id="${escapeHTML(m.id)}">삭제</button>` : ""}
      </div>
-    </div>`).join("") : `<div class="empty small-empty">이 날짜에 예정된 경기가 없습니다.${canManageCal ? "<br>회장·총무가 일정을 미리 등록할 수 있습니다." : ""}</div>`}
+    </div>`).join("") : `<div class="empty small-empty">예정된 경기 없음${canManageCal ? " · 회장·총무가 일정 등록" : ""}</div>`}
   `;
  }
 
@@ -3468,10 +3523,9 @@ async function deleteMember(id){
 /* =========================================================
    ATTENDANCE
    ========================================================= */
-/* 미투표(미응답) 회원: 선택한 날짜의 현재 상태(저장값 + 화면상 변경분) 기준 pending */
+/* 미투표(아직 응답 기록이 없는) 회원: 저장값 + 화면상 변경분(draft) 기준 */
 function pendingMembersFor(date, draft){
- const d = draft || getAttDraft(date);
- return (data.members || []).filter(m => m && ((d[m.id] || attendanceStatus(date, m.id)) === "pending"));
+ return (data.members || []).filter(m => m && !liveAttendanceStatus(date, m.id, draft));
 }
 
 /* 경기 날짜/시간/장소 안내 줄 — 날짜에 등록된 경기가 없으면 날짜만 */
@@ -3488,20 +3542,12 @@ function matchInfoLine(date){
 /* 카카오톡 공유용 미투표자 안내 문구 */
 function buildNonVoterMessage(date, draft){
  const dd = date || attendanceDate || today();
- const d = draft || getAttDraft(dd);
- const counts = { attending:0, absent:0, pending:0 };
- const pendingNames = [];
- (data.members || []).forEach(m => {
-  if(!m) return;
-  const st = d[m.id] || attendanceStatus(dd, m.id);
-  if(st === "attending") counts.attending++;
-  else if(st === "absent") counts.absent++;
-  else { counts.pending++; pendingNames.push(m.name); }
- });
+ const c = attendanceStatusSummary(dd, draft || null);
+ const pendingNames = pendingMembersFor(dd, draft || null).map(m => m.name);
  const info = matchInfoLine(dd);
  const lines = ["📢 [Our Kickers Forever] 출석 투표 안내", "", info.dateLine];
  if(info.placeLine) lines.push(info.placeLine);
- lines.push("", `참석 ${counts.attending} · 불참 ${counts.absent} · 미투표 ${counts.pending}`, "");
+ lines.push("", `참석 ${c.attending} · 미정 ${c.pending} · 불참 ${c.absent} · 미투표 ${c.unvoted}`, "");
  if(pendingNames.length){
   lines.push(`아직 투표하지 않으신 분 (${pendingNames.length}명):`, pendingNames.join(", "), "");
  }else{
@@ -3528,8 +3574,8 @@ function renderRosterConfirmCard(date){
   : (confirmed ? `<span class="badge ok">✅ 투표 마감으로 자동 확정</span>` : `<span class="badge pending-badge">🔒 인원 확정 전 · 선호팀 잠금</span>`);
  const btnLabel = manual ? "🔓 인원 확정 해제" : "✅ 인원 확정 (선호팀 오픈)";
  const note = confirmed
-  ? (manual ? "이 날짜는 인원 확정 상태입니다. 확정을 해제하면 선호팀을 다시 미리 제출할 수 없게 잠깁니다." : "투표 마감 시각이 지나 자동으로 확정된 상태입니다. 회장·총무 확정을 누르면 직접 확정으로 전환됩니다.")
-  : `확정하면 참석 확정자(${attended}명)가 선호팀을 제출할 수 있습니다. 확정 전에는 선호팀을 미리 제출할 수 없습니다.`;
+  ? (manual ? "확정됨 · 해제하면 선호팀 제출이 다시 잠깁니다" : "투표 마감으로 자동 확정됨 · 직접 확정으로 전환할 수 있습니다")
+  : `확정 전 선호팀 잠금 · 확정하면 참석 확정자 ${attended}명 오픈`;
  card.innerHTML = `<h3>✅ 출석 인원 확정 <span class="badge">회장·총무 전용</span></h3>
   <div class="wish-att-badge" id="rosterConfirmStatus">${statusBadge} <span class="muted">${escapeHTML(formatDateKo(date))} · 참석 확정 ${attended}명</span></div>
   <div class="muted" style="margin-bottom:8px">${escapeHTML(note)}</div>
@@ -3563,7 +3609,7 @@ async function toggleRosterConfirm(){
 
 /* 출석 탭 상단 · 홈 미리보기 공용: 참석 확정 정회원 + 해당 날짜 게스트 */
 function attendingSummaryPlayers(date, draft){
- const members = (data.members || []).filter(m => m && (draft && draft[m.id] ? draft[m.id] : attendanceStatus(date, m.id)) === "attending");
+ const members = (data.members || []).filter(m => m && liveAttendanceStatus(date, m.id, draft) === "attending");
  const guests = guestsFor(date);
  return { members, guests, total: members.length + guests.length };
 }
@@ -3572,21 +3618,51 @@ function attendeeChipsHTML(info){
  const guestChips = info.guests.map(g => `<span class="attendee-chip guest"><span class="attendee-name">${escapeHTML(g.name || "게스트")}</span><span class="attendee-guest-tag">게스트</span></span>`).join("");
  return `<div class="attendee-chips">${memberChips}${guestChips}</div>`;
 }
-function renderAttendingSummary(date, draft){
+/* 4상태 요약 줄: ✅ 참석 · 🤔 미정 · ❌ 불참 · ⏳ 미투표 */
+function attStatusBarHTML(c){
+ return `<div class="att-status-bar" aria-label="출석 현황">
+  <div class="att-status-pill attending" data-status="attending" data-count="${c.attendingTotal}"><span class="st-label">✅ 참석</span><b class="st-num">${c.attendingTotal}</b></div>
+  <div class="att-status-pill pending" data-status="pending" data-count="${c.pending}"><span class="st-label">🤔 미정</span><b class="st-num">${c.pending}</b></div>
+  <div class="att-status-pill absent" data-status="absent" data-count="${c.absent}"><span class="st-label">❌ 불참</span><b class="st-num">${c.absent}</b></div>
+  <div class="att-status-pill unvoted" data-status="unvoted" data-count="${c.unvoted}"><span class="st-label">⏳ 미투표</span><b class="st-num">${c.unvoted}</b></div>
+ </div>`;
+}
+function nonVoterListHTML(pendingMembers){
+ if(pendingMembers.length) return pendingMembers.map(m => `<span class="nv-chip">${escapeHTML(m.name)}</span>`).join("");
+ return (data.members || []).length
+  ? `<span class="muted">🎉 전원 투표 완료!</span>`
+  : `<span class="muted">등록된 회원이 없습니다.</span>`;
+}
+function nonVoterBoxHTML(pendingMembers, listHTML){
+ return `<div class="nonvoter-box" id="nonVoterBox">
+  <div class="nonvoter-head">
+   <span>🙋 미투표 <span class="badge pending-badge" id="nonVoterCount">${pendingMembers.length}</span></span>
+   <button class="secondary small share-nonvoters-btn" data-act="shareNonVoters">📢 미투표자 카톡 공유 / 복사</button>
+  </div>
+  <div class="nonvoter-list" id="nonVoterList">${listHTML}</div>
+ </div>`;
+}
+function renderAttendingSummary(date, draft, extra){
  const el = $("attendingSummary");
  if(!el) return;
  const d = date || attendanceDate;
  const info = attendingSummaryPlayers(d, draft);
+ const c = attendanceStatusSummary(d, draft);
  const breakdown = info.guests.length
   ? `<span class="attendee-breakdown">정회원 ${info.members.length} · 게스트 ${info.guests.length}</span>`
   : "";
  const body = info.total
   ? attendeeChipsHTML(info)
-  : `<div class="attendee-empty">아직 참석자가 없습니다. 위에서 참석을 눌러 첫 번째로 등록해 보세요!</div>`;
- el.innerHTML = `<div class="attendee-head"><h3>✅ 현재 참석자 (${info.total}명)</h3><div class="attendee-counts">${breakdown}</div></div>${body}`;
+  : `<div class="attendee-empty">아직 참석자가 없습니다</div>`;
+ const pending = (extra && extra.pendingMembers) ? extra.pendingMembers : pendingMembersFor(d, draft);
+ const listHTML = (extra && extra.nvListHTML !== undefined) ? extra.nvListHTML : nonVoterListHTML(pending);
+ el.innerHTML = `${attStatusBarHTML(c)}
+  <div class="attendee-head"><h3>✅ 현재 참석자 (${info.total}명)</h3><div class="attendee-counts">${breakdown}</div></div>
+  ${body}
+  ${nonVoterBoxHTML(pending, listHTML)}`;
 }
 
-/* 홈: 다음 경기의 현재 참석자 미리보기 (출석 체크 전에도 누가 오는지 바로 확인) */
+/* 홈: 다음 경기 4상태 요약 + 현재 참석자 미리보기 */
 function renderHomeAttendingPreview(){
  const el = $("homeAttendingPreview");
  if(!el) return;
@@ -3597,14 +3673,17 @@ function renderHomeAttendingPreview(){
   return;
  }
  const info = attendingSummaryPlayers(upcoming.date);
+ const c = attendanceStatusSummary(upcoming.date);
  const breakdown = info.guests.length
   ? `<span class="attendee-breakdown">정회원 ${info.members.length} · 게스트 ${info.guests.length}</span>`
   : "";
  const body = info.total
   ? attendeeChipsHTML(info)
-  : `<div class="attendee-empty">아직 참석자가 없습니다. 다음 경기에서 첫 번째로 참석을 눌러 보세요!</div>`;
+  : `<div class="attendee-empty">아직 참석자가 없습니다</div>`;
  el.classList.remove("hidden");
- el.innerHTML = `<div class="attendee-head"><h3>✅ 현재 참석자 (${info.total}명)</h3><div class="attendee-counts">${breakdown}<span class="home-attendee-meta">다음 경기 · ${escapeHTML(chipDateLabel(upcoming.date))}</span></div></div>${body}`;
+ el.innerHTML = `${attStatusBarHTML(c)}
+  <div class="attendee-head"><h3>✅ 현재 참석자 (${info.total}명)</h3><div class="attendee-counts">${breakdown}<span class="home-attendee-meta">다음 경기 · ${escapeHTML(chipDateLabel(upcoming.date))}</span></div></div>
+  ${body}`;
 }
 
 function renderAttendance(){
@@ -3613,17 +3692,15 @@ function renderAttendance(){
  if(input && input.value !== date) input.value = date;
 
  const draft = getAttDraft(date);
- const counts = { attending:0, pending:0, absent:0 };
  const list = $("attendanceList");
  const locked = isAttendanceLocked(date);
  const canEditAtt = !locked || isAdmin();
 
  if(!data.members.length){
-  list.innerHTML = `<div class="empty">아직 등록된 회원이 없습니다.<br><button class="primary" data-act="openMembers" style="width:100%;margin-top:10px">＋ 회원 등록하기</button><div class="muted" style="margin-top:8px">등록한 회원이 출석·팀 편성 대상이 됩니다.</div></div>`;
+  list.innerHTML = `<div class="empty">아직 등록된 회원이 없습니다.<br><button class="primary" data-act="openMembers" style="width:100%;margin-top:10px">＋ 회원 등록하기</button></div>`;
  }else{
   list.innerHTML = data.members.map(m => {
-   const st = draft[m.id] || attendanceStatus(date, m.id);
-   counts[st] = (counts[st] || 0) + 1;
+   const st = draft[m.id] || "";
    const meNow = myIdentityMember();
    const isMe = meNow && meNow.id === m.id;
    const btnsHTML = canEditAtt
@@ -3632,7 +3709,7 @@ function renderAttendance(){
    return `<div class="att-row">
     <div class="att-info">
      <div class="att-name">${escapeHTML(m.name)}${isMe ? `<span class="badge ok me-badge">나</span>` : ""}</div>
-     ${canEditAtt ? "" : `<div class="muted">${st === "attending" ? "참석" : st === "absent" ? "불참" : "미정"}</div>`}
+     ${canEditAtt ? "" : `<div class="muted">${st ? ATT_STATUS_KO[st] : "미투표"}</div>`}
     </div>
     <div class="att-btns">
      ${btnsHTML}
@@ -3643,32 +3720,14 @@ function renderAttendance(){
  const saveBtn = $("saveAttendanceBtn");
  if(saveBtn) saveBtn.classList.toggle("hidden", !canEditAtt);
 
- $("attSummary").innerHTML = `
-  <div class="sum-chip total"><span>정회원</span><b>${data.members.length}</b></div>
-  <div class="sum-chip attending"><span>참석</span><b>${counts.attending + guestsFor(date).length}</b></div>
-  <div class="sum-chip pending"><span>미정</span><b>${counts.pending}</b></div>
-  <div class="sum-chip absent"><span>불참</span><b>${counts.absent}</b></div>`;
-
- const dayGuests = guestsFor(date);
- const noteEl = $("attSummaryNote");
- if(noteEl){
-  noteEl.innerHTML = dayGuests.length
-   ? `<div class="guest-note">참석 ${counts.attending + dayGuests.length}명 (정회원 ${counts.attending} + 게스트 ${dayGuests.length})</div>`
-   : "";
- }
-
- /* 미투표(미응답) 인원 배지 + 목록 */
+ /* 미투표(미응답) 인원 + 상단 4상태 요약 카드(4상태 + 참석자 칩) */
  const pendingMembers = pendingMembersFor(date, draft);
+ const nvListHTML = nonVoterListHTML(pendingMembers);
+ renderAttendingSummary(date, draft, { pendingMembers, nvListHTML });
  const nvCount = $("nonVoterCount");
  if(nvCount) nvCount.textContent = String(pendingMembers.length);
  const nvList = $("nonVoterList");
- if(nvList){
-  nvList.innerHTML = pendingMembers.length
-   ? pendingMembers.map(m => `<span class="nv-chip">${escapeHTML(m.name)}</span>`).join("")
-   : (data.members.length
-      ? `<span class="muted">🎉 전원 투표 완료! 미투표자가 없습니다.</span>`
-      : `<span class="muted">등록된 회원이 없습니다.</span>`);
- }
+ if(nvList) nvList.innerHTML = nvListHTML;
 
  renderGuests(date);
 
@@ -3680,11 +3739,8 @@ function renderAttendance(){
  const deadlineHTML = dl
   ? `<div class="att-match-chip">⏰ 투표 마감: ${escapeHTML(formatDeadlineKo(dl))}${locked ? ` · <b>마감됨</b>${isAdmin() ? " (회장·총무는 수정 가능)" : ""}` : " 까지"}</div>`
   : "";
- info.innerHTML = ms.length
-  ? ms.map(m => `<div class="att-match-chip">📅 ${escapeHTML(m.time || "시간 미정")} · ${escapeHTML(m.title || "경기")} · ${escapeHTML(m.place || "장소 미정")}</div>`).join("") + deadlineHTML
-  : `<div class="muted" style="margin-top:6px">이 날짜에 등록된 경기 일정이 없습니다. <button class="secondary small" data-act="goCalendar">캘린더에서 일정 등록</button></div>`;
+ info.innerHTML = deadlineHTML || (ms.length ? "" : `<div class="muted" style="margin-top:6px">이 날짜엔 경기 일정이 없습니다 <button class="secondary small" data-act="goCalendar">일정 등록</button></div>`);
 
- renderAttendingSummary(date, draft);
  renderRosterConfirmCard(date);
 }
 
@@ -3704,7 +3760,7 @@ function renderGuests(date){
      </div>
      <button class="danger small" data-act="deleteGuest" data-id="${escapeHTML(g.id)}" data-arg="${escapeHTML(date)}">삭제</button>
     </div>`).join("")
-  : `<div class="empty small-empty">이 날짜에 추가된 게스트가 없습니다.<br>이름을 입력하고 ‘게스트 추가’를 누르면 이 날짜 팀 편성에 포함됩니다.</div>`;
+  : `<div class="empty small-empty">추가된 게스트가 없습니다</div>`;
 }
 
 async function addGuest(){
@@ -3767,11 +3823,15 @@ async function saveAttendance(){
  }
  const draft = getAttDraft(date);
  const out = {};
- (data.members || []).forEach(m => { out[m.id] = draft[m.id] || attendanceStatus(date, m.id); });
+ (data.members || []).forEach(m => {
+  const st = draft[m.id];
+  if(st === "attending" || st === "pending" || st === "absent") out[m.id] = st;
+ });
 
  const ok = await change(d => {
   if(!d.attendance || typeof d.attendance !== "object") d.attendance = {};
-  d.attendance[date] = out;
+  if(Object.keys(out).length) d.attendance[date] = out;
+  else delete d.attendance[date];
  });
  if(ok){
   attDraft = null;
@@ -4100,14 +4160,14 @@ function renderTeams(){
  const dayGuestCount = guestsFor(teamsDate).length;
  const totalPlayers = counts.attending + dayGuestCount;
  $("teamsDateStatus").innerHTML = ((data.members || []).length || dayGuestCount)
-  ? `참석 확정 <b class="green-text">${totalPlayers}명</b>${dayGuestCount ? ` <span class="muted">(정회원 ${counts.attending} + 게스트 ${dayGuestCount})</span>` : ""} · 미정 ${counts.pending}명 · 불참 ${counts.absent}명 <span class="muted">— 참석 확정자와 해당 날짜 게스트가 팀에 배정됩니다.</span>`
+  ? `참석 확정 <b class="green-text">${totalPlayers}명</b>${dayGuestCount ? ` <span class="muted">(정회원 ${counts.attending} + 게스트 ${dayGuestCount})</span>` : ""} · 미정 ${counts.pending} · 불참 ${counts.absent} · 미투표 ${counts.unvoted}`
   : `회원이 없습니다. <button class="secondary small" data-act="openMembers">회원 등록하기</button>`;
 
  const resultEl = $("teamResult");
  const actionsEl = $("teamActions");
 
  if(!generatedTeams.length){
-  resultEl.innerHTML = `<div class="card"><div class="empty">아직 편성된 팀이 없습니다.<br>참석 확정자를 기준으로 <b class="orange">최종 팀 자동 편성</b>을 실행해 보세요.</div></div>`;
+  resultEl.innerHTML = `<div class="card"><div class="empty">아직 편성된 팀이 없습니다.<br><b class="orange">팀 자동 편성</b>을 눌러 주세요.</div></div>`;
   actionsEl.classList.add("hidden");
  }else{
   actionsEl.classList.remove("hidden");
@@ -4695,7 +4755,7 @@ function renderMyWishStatus(me, saved, attending){
  }).filter(Boolean);
  const stateTxt = names.length ? names.map(escapeHTML).join(", ") : (saved ? "선호 없음(제출됨)" : "아직 제출하지 않았습니다");
  el.innerHTML = `<div class="item"><b>${escapeHTML(me.name)}</b> → <span class="muted">${stateTxt}</span></div>
-  <div class="muted" style="margin-top:6px">내 선호는 나만 볼 수 있고, 팀 자동 편성에만 반영됩니다.</div>`;
+  <div class="muted" style="margin-top:6px">나만 볼 수 있음 · 팀 자동 편성에만 반영</div>`;
 }
 
 function renderWishes(){
@@ -4730,7 +4790,7 @@ function renderWishes(){
 
  /* 인원 확정 전에는 누구도 미리 선호팀을 고를 수 없다 */
  if(!rosterConfirmed){
-  $("wishChoices").innerHTML = `<div class="wish-gate-note wish-lock-note">🔒 출석 인원 확정 후에만 선호팀을 고를 수 있습니다. (인원 확정 전에는 미리 제출할 수 없어요)<br><span class="muted">${escapeHTML(formatDateKo(teamsDate))} 출석 인원 확정은 회장·총무가 ‘✅ 인원 확정 (선호팀 오픈)’을 누르거나 투표 마감 시각이 지나면 열립니다.</span></div>`;
+  $("wishChoices").innerHTML = `<div class="wish-gate-note wish-lock-note">🔒 출석 인원 확정 후에만 선호팀을 고를 수 있습니다. (인원 확정 전에는 미리 제출할 수 없어요)<br><span class="muted">회장·총무 확정 또는 투표 마감 시 자동 오픈</span></div>`;
   $("wishCountLabel").textContent = "선호 팀원 선택 · 인원 확정 후 가능";
   const mineSavedLocked = me ? ((data.wishes || []).find(w => w && w.memberId === me.id) || null) : null;
   renderMyWishStatus(me, mineSavedLocked, attending);
@@ -4738,14 +4798,14 @@ function renderWishes(){
  }
 
  if(!me){
-  $("wishChoices").innerHTML = `<div class="empty">🔐 로그인 후 본인의 선호팀을 제출할 수 있습니다.<br>홈 화면의 로그인 카드에서 이름과 4자리 비밀번호로 로그인하세요.</div>`;
+  $("wishChoices").innerHTML = `<div class="empty">🔐 로그인 후 본인의 선호팀을 제출할 수 있습니다.<br>홈 로그인 카드에서 로그인하세요</div>`;
   $("wishCountLabel").textContent = "선호 팀원 선택 · 0명 선택됨";
   renderMyWishStatus(null, null, attending);
   return;
  }
 
  if(!isAttending){
-  $("wishChoices").innerHTML = `<div class="wish-gate-note">출석 탭에서 먼저 '참석'을 체크하면 선호팀을 제출할 수 있어요.<br><span class="muted">${escapeHTML(formatDateKo(teamsDate))}에 내 출석이 '참석'으로 저장되면 명단이 열립니다.</span></div>`;
+  $("wishChoices").innerHTML = `<div class="wish-gate-note">출석 탭에서 먼저 '참석'을 체크하면 선호팀을 제출할 수 있어요.</div>`;
   $("wishCountLabel").textContent = "선호 팀원 선택 · 0명 선택됨";
   const mineSaved = (data.wishes || []).find(w => w && w.memberId === me.id) || null;
   renderMyWishStatus(me, mineSaved, attending);
