@@ -3656,10 +3656,11 @@ function renderAttendingSummary(date, draft, extra){
   : `<div class="attendee-empty">아직 참석자가 없습니다</div>`;
  const pending = (extra && extra.pendingMembers) ? extra.pendingMembers : pendingMembersFor(d, draft);
  const listHTML = (extra && extra.nvListHTML !== undefined) ? extra.nvListHTML : nonVoterListHTML(pending);
+ const nvBox = pending.length ? nonVoterBoxHTML(pending, listHTML) : "";
  el.innerHTML = `${attStatusBarHTML(c)}
   <div class="attendee-head"><h3>✅ 현재 참석자 (${info.total}명)</h3><div class="attendee-counts">${breakdown}</div></div>
   ${body}
-  ${nonVoterBoxHTML(pending, listHTML)}`;
+  ${nvBox}`;
 }
 
 /* 홈: 다음 경기 4상태 요약 + 현재 참석자 미리보기 */
