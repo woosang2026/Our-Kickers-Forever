@@ -578,6 +578,7 @@ button.mini.cap-on{background:#f0c75e;border-color:#f0c75e;color:#1a1206}
 .role-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap;line-height:1.25}
 .role-badge.role-president{background:rgba(217,56,72,.2);color:#f0c75e;border:1px solid rgba(217,56,72,.45)}
 .role-badge.role-treasurer{background:rgba(96,165,250,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.4)}
+.role-badge.role-staff{background:rgba(240,199,94,.14);color:#f0c75e;border:1px solid rgba(240,199,94,.42)}
 .role-badge.role-member{background:#173029;color:#cbd5e1;border:1px solid rgba(241,245,249,.12)}
 .account-home{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .account-main{min-width:0}
@@ -1364,7 +1365,7 @@ input[type="checkbox"].wishCheck:checked{background-color:#d93848;border-color:#
  </div>
  <div class="card hidden" id="auditLogCard">
   <h3>📋 관리자 작업 이력 <span class="badge" id="auditLogCount">0</span></h3>
-  <div class="muted" style="margin-bottom:8px">회장·총무의 회비·장부·공지·회원·경기·승인 작업이 기록됩니다.</div>
+  <div class="muted" style="margin-bottom:8px">회장·총무·스태프의 회비·장부·공지·회원·경기·승인 작업이 기록됩니다.</div>
   <div id="auditLogList"></div>
  </div>
 </section>
@@ -1622,8 +1623,8 @@ const DEFAULT_ADMIN_PIN = "0000";             // 총무 초기 비밀번호 (잠
 const ADMIN_SESSION_KEY = "okf_admin_unlocked"; // 이 브라우저 세션에서만 유지
 const NOTICE_MAX = 240;
 /* ---------- 회원 역할(회장/총무/일반회원) · 로그인 ---------- */
-const ROLE_LABELS = { president:"회장", treasurer:"총무", member:"일반회원" };
-const ROLE_ORDER = ["president", "treasurer", "member"];
+const ROLE_LABELS = { president:"회장", treasurer:"총무", staff:"스태프", member:"일반회원" };
+const ROLE_ORDER = ["president", "treasurer", "staff", "member"];
 const AUDIT_LOG_MAX = 300;                     // 관리자 작업 이력 최대 보관 수
 const LEDGER_HISTORY_MAX = 200;                // 장부 수정·삭제 이력 최대 보관 수
 
@@ -1735,16 +1736,18 @@ function normalizeRole(value){
  const v = String(value === null || value === undefined ? "" : value).trim().toLowerCase();
  if(v === "president" || v === "회장") return "president";
  if(v === "treasurer" || v === "총무") return "treasurer";
+ if(v === "staff" || v === "스태프") return "staff";
  return "member";
 }
 function roleLabel(role){
  const r = normalizeRole(role);
  return ROLE_LABELS[r] || ROLE_LABELS.member;
 }
-function roleIcon(role){
+function roleEmoji(role){
  const r = normalizeRole(role);
- return r === "president" ? "👑" : r === "treasurer" ? "💼" : "⚽";
+ return r === "president" ? "👑" : r === "treasurer" ? "💼" : r === "staff" ? "⚙️" : "⚽";
 }
+function roleIcon(role){ return roleEmoji(role); }
 function roleBadgeHTML(role){
  const r = normalizeRole(role);
  return `<span class="role-badge role-${r}">${roleIcon(r)} ${escapeHTML(roleLabel(r))}</span>`;
@@ -1801,9 +1804,16 @@ function myMemberRole(){
  const me = myIdentityMember();
  return me ? normalizeRole(me.role) : "member";
 }
-function isRoleAdmin(){
- const r = myMemberRole();
+function isFinanceRole(role){
+ const r = normalizeRole(role);
  return r === "president" || r === "treasurer";
+}
+function isScheduleRole(role){
+ const r = normalizeRole(role);
+ return r === "president" || r === "treasurer" || r === "staff";
+}
+function isRoleAdmin(){
+ return isFinanceRole(myMemberRole());
 }
 /* 회장·총무 역할이 있으면 역할 로그인만 인정, 아직 없으면 기존 앱 관리자 PIN 잠금 해제로 부트스트랩 허용 */
 function isAdmin(){
@@ -1812,6 +1822,49 @@ function isAdmin(){
 }
 function adminUIHidden(){ return hasAdminRoleMember() && !isRoleAdmin(); }
 function needsAdminBootstrap(){ return !hasAdminRoleMember(); }
+
+/* ---------- 세분화된 권한 분리 ----------
+   - 일정·경기 운영(canManageSchedule): 회장 · 총무 · 스태프
+   - 회비·장부(canManageFinance): 회장 · 총무만 (스태프 차단)
+   - 회원 역할·삭제·앱 관리자 PIN·감사 이력(canManageRoles): 회장 · 총무만 (스태프 차단)
+   actor 인자를 주면 그 역할(문자열 또는 {actorRole}/{role}/{id})로 순수 판정하고,
+   생략하면 현재 로그인 세션 기준으로 판정한다. (회장·총무가 아직 없는 부트스트랩 단계에서만 기존 PIN 잠금 해제 허용) */
+function actorRoleOf(actor){
+ if(actor === undefined || actor === null) return myMemberRole();
+ if(typeof actor === "string") return normalizeRole(actor);
+ if(typeof actor === "object"){
+  const raw = (actor.actorRole !== undefined) ? actor.actorRole : (actor.role !== undefined ? actor.role : "");
+  if(String(raw || "").trim() !== "") return normalizeRole(raw);
+  const id = (actor.id !== undefined) ? actor.id : (actor.actorId !== undefined ? actor.actorId : "");
+  if(id && String(id) !== "admin-pin"){
+   const m = (data.members || []).find(x => x && String(x.id) === String(id));
+   if(m) return normalizeRole(m.role);
+  }
+ }
+ return "member";
+}
+function canManageSchedule(actor){
+ if(actor !== undefined && actor !== null) return isScheduleRole(actorRoleOf(actor));
+ if(isScheduleRole(myMemberRole())) return true;
+ if(hasAdminRoleMember()) return false;
+ return !!adminUnlocked;
+}
+function canManageFinance(actor){
+ if(actor !== undefined && actor !== null) return isFinanceRole(actorRoleOf(actor));
+ if(isFinanceRole(myMemberRole())) return true;
+ if(hasAdminRoleMember()) return false;
+ return !!adminUnlocked;
+}
+function canManageRoles(actor){
+ if(actor !== undefined && actor !== null) return isFinanceRole(actorRoleOf(actor));
+ if(isFinanceRole(myMemberRole())) return true;
+ if(hasAdminRoleMember()) return false;
+ return !!adminUnlocked;
+}
+/* UI 노출 판정: 부트스트랩(회장·총무 없음) 단계에서는 기존처럼 컨트롤을 보여주고 누르면 PIN을 묻는다 */
+function canSeeScheduleUI(){ return !hasAdminRoleMember() || isScheduleRole(myMemberRole()); }
+function canSeeFinanceUI(){ return !hasAdminRoleMember() || isFinanceRole(myMemberRole()); }
+function canSeeRolesUI(){ return !hasAdminRoleMember() || isFinanceRole(myMemberRole()); }
 
 /* ---------- 출석 투표 마감 ---------- */
 function normalizeDeadline(value){
@@ -2250,7 +2303,7 @@ function loginFormHTML(){
  const chosenId = sel ? sel.id : "";
  const opts = members.map(m => {
   const r = normalizeRole(m.role);
-  const suffix = r === "president" ? " · 회장" : r === "treasurer" ? " · 총무" : "";
+  const suffix = r === "president" ? " · 회장" : r === "treasurer" ? " · 총무" : r === "staff" ? " · 스태프" : "";
   return `<option value="${escapeHTML(m.id)}" ${m.id === chosenId ? "selected" : ""}>${escapeHTML(m.name)}${suffix}</option>`;
  }).join("");
  const needSet = !!(sel && !sel.pinHash);
@@ -2486,7 +2539,7 @@ function renderMyAttCheck(){
  const st = attendanceRawStatus(date, me.id);
  const locked = isAttendanceLocked(date);
  const dl = matchDeadlineFor(date);
- if(locked && !isAdmin()){
+ if(locked && !canManageSchedule()){
   el.innerHTML = `<div class="my-att-head">
     <div>
      <h3>👤 내 출석 바로 체크</h3>
@@ -2494,7 +2547,7 @@ function renderMyAttCheck(){
     </div>
     <span class="badge rejected">⏰ 투표 마감</span>
    </div>
-   <div class="att-locked">⏰ 투표 마감 — ${escapeHTML(formatDeadlineKo(dl))} 마감<br><span style="font-weight:700;color:#f3d27a">회장·총무만 출석을 수정할 수 있습니다.</span></div>
+   <div class="att-locked">⏰ 투표 마감 — ${escapeHTML(formatDeadlineKo(dl))} 마감<br><span style="font-weight:700;color:#f3d27a">회장·총무·스태프만 출석을 수정할 수 있습니다.</span></div>
    <div class="my-att-note">내 출석 상태: ${st ? ATT_STATUS_KO[st] : "미투표"}</div>`;
   return;
  }
@@ -2518,8 +2571,8 @@ async function quickAttendance(status){
  if(!me){ toast("먼저 내 이름을 설정해 주세요."); return; }
  const date = attendanceDate;
  if(!date) return alert("날짜를 선택하세요.");
- if(isAttendanceLocked(date) && !isAdmin()){
-  toast("⏰ 투표 마감 — 회장·총무만 출석을 수정할 수 있습니다.");
+ if(isAttendanceLocked(date) && !canManageSchedule()){
+  toast("⏰ 투표 마감 — 회장·총무·스태프만 출석을 수정할 수 있습니다.");
   return;
  }
  let ok = false;
@@ -3216,18 +3269,24 @@ const ADMIN_RETRY = {
 };
 
 /* 수정 동작의 공통 권한 검사:
-   - 회장/총무 역할이 있으면: 로그인한 회장·총무만 허용 (일반회원은 안내만)
+   - kind: schedule(회장·총무·스태프) / finance·roles(회장·총무만)
+   - 운영진 역할이 있으면: 허용된 역할만 통과 (그 외는 권한 안내만)
    - 아직 운영진 역할이 없으면(부트스트랩): 기존 앱 관리자 PIN 잠금 해제로 허용 */
-function requireAdmin(tag, id, arg){
- if(isAdmin()) return true;
+function requireKind(kind, tag, id, arg){
+ const allowed = kind === "schedule" ? canManageSchedule() : (kind === "roles" ? canManageRoles() : canManageFinance());
+ if(allowed) return true;
  if(hasAdminRoleMember()){
-  toast("🔒 회장·총무만 사용할 수 있는 기능입니다");
+  toast(kind === "schedule" ? "🔒 회장·총무·스태프만 사용할 수 있는 기능입니다" : "🔒 회장·총무만 사용할 수 있는 기능입니다");
   return false;
  }
  pendingAdminAction = { tag: tag || "", id: id === undefined ? "" : id, arg: arg === undefined ? "" : arg };
  openPinModal();
  return false;
 }
+function requireAdmin(tag, id, arg){ return requireKind("finance", tag, id, arg); }
+function requireSchedule(tag, id, arg){ return requireKind("schedule", tag, id, arg); }
+function requireFinance(tag, id, arg){ return requireKind("finance", tag, id, arg); }
+function requireRoles(tag, id, arg){ return requireKind("roles", tag, id, arg); }
 
 /* 세션 잠금 (인증 배지의 '잠금' 버튼) */
 function lockAdmin(){
@@ -3239,6 +3298,7 @@ function lockAdmin(){
 }
 
 function openPinChangeModal(){
+ if(myMemberRole() === "staff"){ toast("🔒 회장·총무만 앱 관리자 비밀번호를 변경할 수 있습니다"); return; }
  pinChangeOpen = true;
  ["pinCurrent", "pinNew", "pinConfirm"].forEach(id => { const el = $(id); if(el) el.value = ""; });
  setPinErrorBox("pinChangeError", "");
@@ -3256,6 +3316,7 @@ function closePinChangeModal(){
 }
 
 async function savePinChange(){
+ if(myMemberRole() === "staff"){ toast("🔒 회장·총무만 앱 관리자 비밀번호를 변경할 수 있습니다"); return false; }
  const curEl = $("pinCurrent"), newEl = $("pinNew"), conEl = $("pinConfirm");
  const cur = String(curEl && curEl.value !== undefined ? curEl.value : "").trim();
  const next = String(newEl && newEl.value !== undefined ? newEl.value : "").trim();
@@ -3318,13 +3379,29 @@ function adminBarHTML(){
  </div>`;
 }
 
+function staffBarHTML(kind){
+ const me = myIdentityMember();
+ const note = kind === "roles"
+  ? "일정·경기 운영 담당 · 회원·역할 관리는 회장·총무만"
+  : "일정·경기 운영 담당 · 회비·장부 수정은 회장·총무만";
+ return `<div class="admin-bar-in">
+   <span class="admin-badge locked">⚙️ 스태프${me ? " · " + escapeHTML(me.name) : ""}</span>
+   <span class="muted">${note}</span>
+   <div class="admin-bar-btns">
+    <button class="secondary small" data-act="changeMemberPin">내 비밀번호 변경</button>
+   </div>
+  </div>`;
+}
+
 function renderAdminBars(){
+ const isStaff = hasAdminRoleMember() && myMemberRole() === "staff";
  const hidden = adminUIHidden();
  ["duesAdminBar", "membersAdminBar"].forEach(id => {
   const el = $(id);
   if(!el) return;
-  el.classList.toggle("hidden", hidden);
-  el.innerHTML = hidden ? "" : adminBarHTML();
+  const show = isStaff || !hidden;
+  el.classList.toggle("hidden", !show);
+  el.innerHTML = !show ? "" : (isStaff ? staffBarHTML(id === "membersAdminBar" ? "roles" : "finance") : adminBarHTML());
  });
  const bootstrapLocked = !hasAdminRoleMember() && !adminUnlocked;
  const duesHint = $("duesLockHint");
@@ -3350,11 +3427,12 @@ function renderHomeNotice(){
  const el = $("homeNotice");
  if(!el) return;
  const n = noticeData();
+ const editorRole = (() => { const r = myMemberRole(); return (r === "president" || r === "treasurer" || r === "staff") ? roleLabel(r) : "총무"; })();
 
- if(noticeEditing && isAdmin()){
+ if(noticeEditing && canManageSchedule()){
   el.classList.remove("hidden");
   el.innerHTML = `<div class="notice-head">
-    <span class="notice-kicker">📢 팀 공지 편집 <span class="admin-badge unlocked">🔓 총무</span></span>
+    <span class="notice-kicker">📢 팀 공지 편집 <span class="admin-badge unlocked">🔓 ${escapeHTML(editorRole)}</span></span>
     <span class="muted">${n.updatedAt ? escapeHTML(formatDateKo(String(n.updatedAt).slice(0,10))) + " 수정" : "새 공지"}</span>
    </div>
    <textarea id="noticeText" maxlength="${NOTICE_MAX}" placeholder="예: 이번 주 토요일 06:00 모란구장 · 우천 시 단톡 공지 · 조끼 챙기기">${escapeHTML(n.text)}</textarea>
@@ -3372,14 +3450,14 @@ function renderHomeNotice(){
     <span class="muted">${n.updatedAt ? escapeHTML(formatDateKo(String(n.updatedAt).slice(0,10))) : "총무 공지"}</span>
    </div>
    <div class="notice-text">${escapeHTML(n.text)}</div>
-   ${isAdmin() ? `<div class="row tight notice-actions">
+   ${canManageSchedule() ? `<div class="row tight notice-actions">
     <button class="secondary small" data-act="editNotice">공지 수정</button>
     <button class="secondary small" data-act="clearNotice">공지 삭제</button>
    </div>` : ""}`;
   return;
  }
 
- if(isAdmin()){
+ if(canManageSchedule()){
   el.classList.remove("hidden");
   el.innerHTML = `<button class="notice-add" data-act="editNotice">＋ 공지 등록 (총무)</button>`;
   return;
@@ -3390,7 +3468,7 @@ function renderHomeNotice(){
 }
 
 function openNoticeEditor(){
- if(!requireAdmin("editNotice")) return;
+ if(!requireSchedule("editNotice")) return;
  noticeEditing = true;
  renderHomeNotice();
  const ta = $("noticeText");
@@ -3398,7 +3476,7 @@ function openNoticeEditor(){
 }
 
 async function saveNotice(){
- if(!requireAdmin("editNotice")) return;
+ if(!requireSchedule("editNotice")) return;
  const ta = $("noticeText");
  const text = String(ta && ta.value !== undefined ? ta.value : "")
   .split("\n").map(l => l.trim()).filter(Boolean).join("\n").slice(0, NOTICE_MAX);
@@ -3417,7 +3495,7 @@ async function saveNotice(){
 }
 
 async function clearNotice(){
- if(!requireAdmin("editNotice")) return;
+ if(!requireSchedule("editNotice")) return;
  if(!confirm("홈 팀 공지를 삭제하시겠습니까?")) return;
  const actor = currentActor();
  const before = noticeData().text;
@@ -3563,7 +3641,7 @@ function renderCalendar(){
   detail.innerHTML = `<div class="empty small-empty">날짜를 탭하면 일정 확인·등록</div>`;
  }else{
   const ms = matchesOnDate(calSelectedDate);
-  const canManageCal = !adminUIHidden();
+  const canManageCal = canSeeScheduleUI();
   detail.innerHTML = `
    <div class="cal-detail-head">
     <div><b>${escapeHTML(formatDateKo(calSelectedDate))}</b> <span class="muted">${ms.length ? `경기 ${ms.length}개` : "일정 없음"}</span></div>
@@ -3582,7 +3660,7 @@ function renderCalendar(){
       ${canManageCal ? `<button class="secondary small" data-act="calEditMatch" data-id="${escapeHTML(m.id)}">수정</button>
       <button class="danger small" data-act="calDeleteMatch" data-id="${escapeHTML(m.id)}">삭제</button>` : ""}
      </div>
-    </div>`).join("") : `<div class="empty small-empty">예정된 경기 없음${canManageCal ? " · 회장·총무가 일정 등록" : ""}</div>`}
+    </div>`).join("") : `<div class="empty small-empty">예정된 경기 없음${canManageCal ? " · 회장·총무·스태프가 일정 등록" : ""}</div>`}
   `;
  }
 
@@ -3593,7 +3671,7 @@ function renderCalendar(){
 }
 
 function openCalForm(date, match){
- if(adminUIHidden()){ toast("🔒 회장·총무만 일정을 수정할 수 있습니다"); return; }
+ if(!canSeeScheduleUI()){ toast("🔒 회장·총무·스태프만 일정을 수정할 수 있습니다"); return; }
  calFormOpen = true;
  calEditingId = match ? match.id : "";
  $("calDate").value = match ? (match.date || date) : (date || today());
@@ -3608,7 +3686,7 @@ function openCalForm(date, match){
 }
 
 async function saveCalMatch(){
- if(!requireAdmin("saveCalMatch")) return;
+ if(!requireSchedule("saveCalMatch")) return;
  const date = $("calDate").value;
  const time = $("calTime").value.trim() || DEFAULT_TIME;
  const place = $("calPlace").value.trim();
@@ -3651,7 +3729,7 @@ async function saveCalMatch(){
 }
 
 async function deleteMatchById(id, confirmMsg){
- if(!requireAdmin("deleteMatchById", id, confirmMsg || "")) return;
+ if(!requireSchedule("deleteMatchById", id, confirmMsg || "")) return;
  if(!confirm(confirmMsg || "이 경기를 삭제하시겠습니까?")) return;
  const actor = currentActor();
  let removedLabel = id;
@@ -3674,7 +3752,7 @@ async function deleteMatchById(id, confirmMsg){
    ========================================================= */
 function renderMembers(){
  $("memberCount").textContent = `${(data.members || []).length} / 32명`;
- const canAdminUI = !adminUIHidden();
+ const canAdminUI = canSeeRolesUI();
  syncMemberFormUI();
  const list = $("memberList");
  if(!data.members.length){
@@ -3694,7 +3772,7 @@ function renderMembers(){
   }
   const roleCtl = canAdminUI
    ? `<select class="role-select" id="memberRole_${escapeHTML(m.id)}" aria-label="${escapeHTML(m.name)} 역할">
-      ${ROLE_ORDER.map(x => `<option value="${x}" ${x === r ? "selected" : ""}>${roleLabel(x)}</option>`).join("")}
+      ${ROLE_ORDER.map(x => `<option value="${x}" ${x === r ? "selected" : ""}>${roleEmoji(x)} ${roleLabel(x)}</option>`).join("")}
      </select>
      <button class="secondary small" data-act="saveMemberRole" data-id="${escapeHTML(m.id)}">역할</button>`
    : "";
@@ -3712,7 +3790,7 @@ function renderMembers(){
 }
 
 async function addMember(){
- if(!requireAdmin("addMember")) return;
+ if(!requireRoles("addMember")) return;
  const name = $("memberName").value.trim();
  if(!name) return alert("이름을 입력하세요.");
  if(data.members.length >= 32) return alert("회원은 최대 32명까지 등록할 수 있습니다.");
@@ -3735,7 +3813,7 @@ async function addMember(){
 }
 
 async function saveMemberEdit(id){
- if(!requireAdmin("saveMemberEdit", id)) return;
+ if(!requireRoles("saveMemberEdit", id)) return;
  const box = [...document.querySelectorAll(".member-edit")].find(el => el.dataset.editId === id);
  if(!box) return;
  const name = box.querySelector(".edit-name").value.trim();
@@ -3759,17 +3837,17 @@ async function saveMemberEdit(id){
  }
 }
 
-/* 회원 역할 변경 (회장/총무/일반회원) — 회장·총무만 */
+/* 회원 역할 변경 (회장/총무/스태프/일반회원) — 회장·총무만 */
 async function saveMemberRole(id){
- if(!requireAdmin("saveMemberRole", id)) return false;
+ if(!requireRoles("saveMemberRole", id)) return false;
  const sel = $("memberRole_" + id);
  const nextRole = normalizeRole(sel ? sel.value : "");
  const target = memberById(id);
  if(!target) return alert("회원을 찾을 수 없습니다.");
  const beforeRole = normalizeRole(target.role);
  if(beforeRole === nextRole){ toast("역할 변경 없음"); return true; }
- if((beforeRole === "president" || beforeRole === "treasurer") && nextRole === "member"){
-  const others = (data.members || []).filter(m => m && m.id !== id && (normalizeRole(m.role) === "president" || normalizeRole(m.role) === "treasurer"));
+ if(isFinanceRole(beforeRole) && !isFinanceRole(nextRole)){
+  const others = (data.members || []).filter(m => m && m.id !== id && isFinanceRole(m.role));
   if(!others.length){ alert("최소 한 명의 회장 또는 총무가 있어야 합니다.\n다른 회원을 먼저 운영진으로 지정해 주세요."); return false; }
  }
  const actor = currentActor();
@@ -3813,13 +3891,14 @@ function renderAdminBootstrap(){
  }
  const opts = members.map(m => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)}</option>`).join("");
  card.innerHTML = `<h3>🛠 초기 운영진 설정 <span class="badge">최초 1회</span></h3>
-  <div class="muted" style="margin-bottom:10px">아직 회장·총무가 없습니다. 기존 앱 관리자 PIN(초기 0000)을 확인한 뒤 첫 회장 또는 총무를 지정하세요. 지정된 회원은 로그인 후 운영진 기능을 사용할 수 있습니다.</div>
+  <div class="muted" style="margin-bottom:10px">아직 회장·총무가 없습니다. 기존 앱 관리자 PIN(초기 0000)을 확인한 뒤 첫 회장·총무(또는 스태프)를 지정하세요. 지정된 회원은 로그인 후 역할에 맞는 운영 기능을 사용할 수 있습니다.</div>
   <label class="label">운영진으로 지정할 회원</label>
   <select id="bootstrapMember" aria-label="초기 운영진 회원">${opts}</select>
   <label class="label">역할</label>
   <select id="bootstrapRole" aria-label="초기 운영진 역할">
    <option value="president">👑 회장</option>
    <option value="treasurer">💼 총무</option>
+   <option value="staff">⚙️ 스태프</option>
   </select>
   <label class="label">기존 관리자 PIN (초기 0000)</label>
   <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="bootstrapAdminPin" placeholder="••••" autocomplete="off">
@@ -3840,7 +3919,7 @@ async function claimInitialAdmin(){
  const pin = String(pinEl && pinEl.value !== undefined ? pinEl.value : "").trim();
  let msg = "";
  if(!m) msg = "운영진으로 지정할 회원을 선택하세요.";
- else if(role !== "president" && role !== "treasurer") msg = "회장 또는 총무 역할을 선택하세요.";
+ else if(role !== "president" && role !== "treasurer" && role !== "staff") msg = "회장·총무·스태프 역할을 선택하세요.";
  else if(!isFourDigitPin(pin)) msg = "관리자 PIN 4자리를 입력하세요.";
  else if(pin !== currentAdminPin()) msg = "관리자 PIN이 맞지 않습니다.";
  setBootstrapError(msg);
@@ -3867,7 +3946,7 @@ async function claimInitialAdmin(){
 }
 
 async function deleteMember(id){
- if(!requireAdmin("deleteMember", id)) return;
+ if(!requireRoles("deleteMember", id)) return;
  const m = memberById(id);
  if(!confirm(`'${m ? m.name : "회원"}'을(를) 삭제하시겠습니까?\n이 회원의 기록과 선호 정보도 함께 삭제됩니다.`)) return;
  const actor = currentActor();
@@ -3958,7 +4037,7 @@ function buildNonVoterMessage(date, draft){
 function renderRosterConfirmCard(date){
  const card = $("rosterConfirmCard");
  if(!card) return;
- if(!isAdmin()){
+ if(!canManageSchedule()){
   card.classList.add("hidden");
   card.innerHTML = "";
   return;
@@ -3974,15 +4053,15 @@ function renderRosterConfirmCard(date){
  const note = confirmed
   ? (manual ? "확정됨 · 해제하면 선호팀 제출이 다시 잠깁니다" : "투표 마감으로 자동 확정됨 · 직접 확정으로 전환할 수 있습니다")
   : `확정 전 선호팀 잠금 · 확정하면 참석 확정자 ${attended}명 오픈`;
- card.innerHTML = `<h3>✅ 출석 인원 확정 <span class="badge">회장·총무 전용</span></h3>
+ card.innerHTML = `<h3>✅ 출석 인원 확정 <span class="badge">회장·총무·스태프 전용</span></h3>
   <div class="wish-att-badge" id="rosterConfirmStatus">${statusBadge} <span class="muted">${escapeHTML(formatDateKo(date))} · 참석 확정 ${attended}명</span></div>
   <div class="muted" style="margin-bottom:8px">${escapeHTML(note)}</div>
   <button class="primary" id="rosterConfirmBtn" data-act="toggleRosterConfirm" style="width:100%">${btnLabel}</button>`;
 }
 
 async function toggleRosterConfirm(){
- if(!isAdmin()){
-  toast("회장·총무만 인원 확정을 변경할 수 있습니다.");
+ if(!canManageSchedule()){
+  toast("회장·총무·스태프만 인원 확정을 변경할 수 있습니다.");
   return;
  }
  const date = attendanceDate;
@@ -4080,7 +4159,7 @@ function renderAttendance(){
  const draft = getAttDraft(date);
  const list = $("attendanceList");
  const locked = isAttendanceLocked(date);
- const canEditAtt = !locked || isAdmin();
+ const canEditAtt = !locked || canManageSchedule();
 
  if(!data.members.length){
   list.innerHTML = `<div class="empty">아직 등록된 회원이 없습니다.<br><button class="primary" data-act="openMembers" style="width:100%;margin-top:10px">＋ 회원 등록하기</button></div>`;
@@ -4128,7 +4207,7 @@ function renderAttendance(){
  if(chipEl) chipEl.innerHTML = matchChipHTML(date, "goAttendance");
  const dl = matchDeadlineFor(date);
  const deadlineHTML = dl
-  ? `<div class="att-match-chip">⏰ 투표 마감: ${escapeHTML(formatDeadlineKo(dl))}${locked ? ` · <b>마감됨</b>${isAdmin() ? " (회장·총무는 수정 가능)" : ""}` : " 까지"}</div>`
+  ? `<div class="att-match-chip">⏰ 투표 마감: ${escapeHTML(formatDeadlineKo(dl))}${locked ? ` · <b>마감됨</b>${canManageSchedule() ? " (회장·총무·스태프 수정 가능)" : ""}` : " 까지"}</div>`
   : "";
  info.innerHTML = deadlineHTML || (ms.length ? "" : `<div class="muted" style="margin-top:6px">이 날짜엔 경기 일정이 없습니다 <button class="secondary small" data-act="goCalendar">일정 등록</button></div>`);
 
@@ -4148,7 +4227,7 @@ function syncGuestFormUI(){
  setCollapseState("guestFormToggle", "guestFormCaret", guestFormOpen);
 }
 function syncMemberFormUI(){
- const canAdminUI = !adminUIHidden();
+ const canAdminUI = canSeeRolesUI();
  const count = (data.members || []).length;
  const open = count === 0 || memberFormOpen; // 회원 0명 땐 첫 등록을 위해 펼쳐 둠
  const addCard = $("memberAddCard");
@@ -4158,7 +4237,7 @@ function syncMemberFormUI(){
  setCollapseState("memberFormToggle", "memberFormCaret", open);
 }
 function syncCollapseUI(){
- const hiddenAdmin = adminUIHidden();
+ const hiddenAdmin = !canSeeScheduleUI();
  const calCard = $("calendarCard");
  if(calCard) calCard.classList.toggle("hidden", !homeCalendarOpen);
  setCollapseState("homeCalendarToggle", "homeCalendarCaret", homeCalendarOpen);
@@ -4242,8 +4321,8 @@ async function deleteGuest(date, id){
 
 function setAtt(memberId, status){
  if(!["attending","pending","absent"].includes(status)) return;
- if(isAttendanceLocked(attendanceDate) && !isAdmin()){
-  toast("⏰ 투표 마감 — 회장·총무만 출석을 수정할 수 있습니다.");
+ if(isAttendanceLocked(attendanceDate) && !canManageSchedule()){
+  toast("⏰ 투표 마감 — 회장·총무·스태프만 출석을 수정할 수 있습니다.");
   return;
  }
  const draft = getAttDraft(attendanceDate);
@@ -4254,8 +4333,8 @@ function setAtt(memberId, status){
 async function saveAttendance(){
  const date = attendanceDate;
  if(!date) return alert("날짜를 선택하세요.");
- if(isAttendanceLocked(date) && !isAdmin()){
-  toast("⏰ 투표 마감 — 회장·총무만 출석을 저장할 수 있습니다.");
+ if(isAttendanceLocked(date) && !canManageSchedule()){
+  toast("⏰ 투표 마감 — 회장·총무·스태프만 출석을 저장할 수 있습니다.");
   return;
  }
  const draft = getAttDraft(date);
@@ -4691,6 +4770,7 @@ function teamRuleNoteValue(){
 }
 
 async function saveTeams(){
+ if(!canManageSchedule()){ toast("🔒 회장·총무·스태프만 팀 배정을 저장할 수 있습니다"); return; }
  if(!generatedTeams.length || !generatedTeams.some(t => t.length)) return alert("먼저 팀을 편성하세요.");
  const date = generatedDate || teamsDate || today();
  const id = uid();
@@ -4714,10 +4794,12 @@ async function saveTeams(){
   createdAt: new Date().toISOString()
  };
  let ok = false;
+ const actor = currentActor();
  await change(d => {
   if(!Array.isArray(d.teamAssignments)) d.teamAssignments = [];
   if(d.teamAssignments.some(a => a && a.id === id)) throw new Error("이미 저장된 팀 배정입니다.");
   d.teamAssignments.push(assignment);
+  pushAudit(d, "teams_save", `${date} · 팀 배정 확정 저장 (${generatedTeams.length}팀 · ${flatIds.length}명)${ruleNote ? " · 운영 멘트" : ""}`, actor);
   ok = true;
  });
  if(ok){
@@ -4729,6 +4811,7 @@ async function saveTeams(){
 
 /* 이미 저장된 팀 배정의 경기 운영 멘트만 수정 (없으면 같은 날짜의 최근 저장 배정 대상) */
 async function saveRuleNote(){
+ if(!canManageSchedule()){ toast("🔒 회장·총무·스태프만 경기 운영 멘트를 저장할 수 있습니다"); return; }
  const note = teamRuleNoteValue();
  const arr = (data.teamAssignments || []).filter(a => a && a.id);
  let target = arr.find(a => a.id === lastAssignmentId);
@@ -4739,11 +4822,13 @@ async function saveRuleNote(){
  }
  if(!target) return alert("먼저 ‘확정하기 (저장)’으로 팀 배정을 저장하세요. 저장할 때 운영 멘트도 함께 저장됩니다.");
  const targetId = target.id;
+ const actor = currentActor();
  let ok = false;
  await change(d => {
   const a = (d.teamAssignments || []).find(x => x && x.id === targetId);
   if(!a) throw new Error("저장된 팀 배정을 찾을 수 없습니다.");
   a.ruleNote = note;
+  pushAudit(d, "teams_rule", `${a.date || "-"} · 경기 운영 멘트 저장: ${note.slice(0, 80)}`, actor);
   ok = true;
  });
  if(ok){
@@ -4773,9 +4858,14 @@ function viewAssignment(id){
 }
 
 async function deleteAssignment(id){
+ if(!canManageSchedule()){ toast("🔒 회장·총무·스태프만 팀 배정을 삭제할 수 있습니다"); return; }
  if(!confirm("이 팀 배정을 삭제하시겠습니까?")) return;
+ const gone = (data.teamAssignments || []).find(a => a && a.id === id);
+ const goneLabel = gone ? `${gone.date || "-"} 팀 배정` : "팀 배정";
+ const actor = currentActor();
  const ok = await change(d => {
   d.teamAssignments = (d.teamAssignments || []).filter(a => a && a.id !== id);
+  pushAudit(d, "teams_delete", `팀 배정 삭제: ${goneLabel}`, actor);
  });
  if(ok){
   if(lastAssignmentId === id) lastAssignmentId = "";
@@ -5427,7 +5517,7 @@ function renderMatches(){
   return;
  }
 
- const canManageMatch = !adminUIHidden();
+ const canManageMatch = canSeeScheduleUI();
  list.innerHTML = matches.map(m => {
   const recs = (data.records || []).filter(r => r && r.matchId === m.id);
   const goalMap = {}, assistMap = {}, recordMoms = [];
@@ -5931,7 +6021,7 @@ function feedbackGroupHTML(groups, emptyText){
 }
 
 async function addMatch(){
- if(!requireAdmin("addMatch")) return;
+ if(!requireSchedule("addMatch")) return;
  const date = $("matchDate").value;
  const title = $("matchTitle").value.trim() || DEFAULT_TITLE;
  const time = $("matchTime").value.trim() || DEFAULT_TIME;
@@ -5969,7 +6059,7 @@ async function addMatch(){
 }
 
 function editMatchScore(id){
- if(!requireAdmin("editMatchScore", id)) return;
+ if(!requireSchedule("editMatchScore", id)) return;
  const m = matchById(id);
  if(!m) return;
  scoreEditId = (scoreEditId === id) ? "" : id;
@@ -5979,7 +6069,7 @@ function editMatchScore(id){
 /* 자체전 팀별 스코어 저장: { A:6, B:4 } 또는 3팀 { A:6, B:4, C:2 }.
    기존 match.score 문자열은 새 표기로 갱신하되, 다른 필드는 그대로 보존한다. */
 async function saveMatchScore(id, scores){
- if(!requireAdmin("saveMatchScore", id)) return;
+ if(!requireSchedule("saveMatchScore", id)) return;
  const m = matchById(id);
  if(!m) return alert("경기를 찾을 수 없습니다.");
  const src = scores || {};
@@ -5996,11 +6086,13 @@ async function saveMatchScore(id, scores){
  const scoreText = formatScrimmageScore(teamScores);
 
  let ok = false;
+ const actor = currentActor();
  await change(d => {
   const target = (d.matches || []).find(x => x && x.id === id);
   if(!target) throw new Error("경기를 찾을 수 없습니다.");
   target.teamScores = teamScores;
   target.score = scoreText;
+  pushAudit(d, "match_score", `${target.date || "-"} · ${target.title || "경기"} 결과 ${scoreText}`, actor);
   ok = true;
  });
  if(ok){
@@ -6015,7 +6107,7 @@ async function saveMatchScoreFromUI(id){
 }
 
 async function addOfficialRecord(){
- if(!requireAdmin("addOfficialRecord")) return;
+ if(!requireSchedule("addOfficialRecord")) return;
  const memberId = $("officialMember").value;
  const matchId = $("officialMatch").value;
  const goals = Math.max(0, Math.floor(Number($("officialGoals").value) || 0));
@@ -6069,7 +6161,7 @@ async function submitReport(){
 }
 
 async function approveSubmission(id){
- if(!requireAdmin("approveSubmission", id)) return;
+ if(!requireSchedule("approveSubmission", id)) return;
  const s = (data.submissions || []).find(x => x && x.id === id);
  if(!s || s.status !== "pending") return alert("이미 처리된 제보입니다.");
  const msg = `${memberName(s.memberId)} · ⚽ ${Number(s.goals) || 0} · 🅰 ${Number(s.assists) || 0}${isMomRecord(s) ? " · 🏆 MOM" : ""}\n이 제보를 승인하여 공식 기록에 반영할까요?`;
@@ -6099,7 +6191,7 @@ async function approveSubmission(id){
 }
 
 async function rejectSubmission(id){
- if(!requireAdmin("rejectSubmission", id)) return;
+ if(!requireSchedule("rejectSubmission", id)) return;
  const s = (data.submissions || []).find(x => x && x.id === id);
  if(!s || s.status !== "pending") return alert("이미 처리된 제보입니다.");
  if(!confirm("이 제보를 반려하시겠습니까?")) return;
@@ -6126,7 +6218,7 @@ function renderReports(){
 
  $("pendingCount").textContent = String(pending.length);
 
- const canApprove = !adminUIHidden();
+ const canApprove = canSeeScheduleUI();
  $("pendingList").innerHTML = pending.length
   ? pending.map(s => `<div class="report-card">
      <div class="report-head">
@@ -6139,7 +6231,7 @@ function renderReports(){
      ${canApprove ? `<div class="row tight">
       <button class="primary small" data-act="approveSubmission" data-id="${escapeHTML(s.id)}">승인</button>
       <button class="danger small" data-act="rejectSubmission" data-id="${escapeHTML(s.id)}">반려</button>
-     </div>` : `<div class="muted">🔒 회장·총무만 승인·반려할 수 있습니다.</div>`}
+     </div>` : `<div class="muted">🔒 회장·총무·스태프만 승인·반려할 수 있습니다.</div>`}
     </div>`).join("")
   : `<div class="empty">확인 대기 중인 제보가 없습니다.</div>`;
 
@@ -7044,6 +7136,9 @@ const AUDIT_ACTION_LABELS = {
  dues_court_settings:"구장비 정산 설정", dues_court_paid:"구장비 납부 변경",
  ledger_add:"장부 추가", ledger_edit:"장부 수정", ledger_delete:"장부 삭제",
  submission_approve:"제보 승인", submission_reject:"제보 반려",
+ roster_confirm:"인원 확정", roster_unconfirm:"인원 확정 해제",
+ teams_save:"팀 배정 저장", teams_rule:"경기 운영 멘트", teams_delete:"팀 배정 삭제",
+ match_score:"경기 결과 입력",
  record_add:"공식 기록 추가"
 };
 function auditActionLabel(action){ return AUDIT_ACTION_LABELS[action] || action || "작업"; }
@@ -7051,6 +7146,7 @@ function actorRoleLabel(role){
  const r = String(role || "");
  if(r === "president") return "회장";
  if(r === "treasurer") return "총무";
+ if(r === "staff") return "스태프";
  if(r === "admin") return "관리자 PIN";
  return "일반회원";
 }
@@ -7065,7 +7161,7 @@ function renderAuditLogs(){
  if(!card) return;
  const listEl = $("auditLogList");
  const countEl = $("auditLogCount");
- const show = isAdmin();
+ const show = canManageRoles();
  card.classList.toggle("hidden", !show);
  if(!show){
   if(listEl) listEl.innerHTML = "";
@@ -7428,7 +7524,7 @@ async function copyCourtNotice(){
 
 /* ---------- 회비 관리 상태 변경 ---------- */
 async function toggleAnnualPaid(memberId){
- if(!requireAdmin("toggleAnnualPaid", memberId)) return;
+ if(!requireFinance("toggleAnnualPaid", memberId)) return;
  const year = currentDuesYear();
  if(!memberById(memberId)) return;
  const actor = currentActor();
@@ -7460,7 +7556,7 @@ async function toggleAnnualPaid(memberId){
 }
 
 async function saveAnnualFee(){
- if(!requireAdmin("saveAnnualFee")) return;
+ if(!requireFinance("saveAnnualFee")) return;
  const el = $("duesAnnualFee");
  const raw = el ? String(el.value).trim() : "";
  if(raw === "") return alert("연 회비 금액을 입력하세요.");
@@ -7479,13 +7575,13 @@ async function saveAnnualFee(){
 }
 
 function editAnnualDetail(memberId){
- if(!requireAdmin("editAnnualDetail", memberId)) return;
+ if(!requireFinance("editAnnualDetail", memberId)) return;
  editingAnnualId = editingAnnualId === memberId ? "" : memberId;
  renderDuesAnnual();
 }
 
 async function saveAnnualDetail(memberId){
- if(!requireAdmin("saveAnnualDetail", memberId)) return;
+ if(!requireFinance("saveAnnualDetail", memberId)) return;
  const year = currentDuesYear();
  if(!memberById(memberId)) return;
  const amtEl = $("annualAmt_" + memberId);
@@ -7530,7 +7626,7 @@ function ensureCourtDraft(){
 
 async function saveCourtSettings(silent){
  /* 자동 저장(입력 변경)도 권한 확인 필요 */
- if(!requireAdmin("saveCourtSettings")) return;
+ if(!requireFinance("saveCourtSettings")) return;
  const date = duesCourtDate || nearestUpcomingDate() || today();
  const draft = ensureCourtDraft();
  const actor = currentActor();
@@ -7549,7 +7645,7 @@ async function saveCourtSettings(silent){
 }
 
 async function toggleCourtPaid(playerId){
- if(!requireAdmin("toggleCourtPaid", playerId)) return;
+ if(!requireFinance("toggleCourtPaid", playerId)) return;
  const date = duesCourtDate || nearestUpcomingDate() || today();
  const draft = ensureCourtDraft();
  const actor = currentActor();
@@ -7582,7 +7678,7 @@ function currentLedgerType(){
 }
 
 async function addLedgerEntry(){
- if(!requireAdmin("addLedgerEntry")) return;
+ if(!requireFinance("addLedgerEntry")) return;
  const date = $("ledgerDate") ? ($("ledgerDate").value || today()) : today();
  const type = currentLedgerType();
  const category = effectiveLedgerCategory(type);
@@ -7624,7 +7720,7 @@ function setLedgerCategory(category, type){
 }
 
 function editLedgerEntry(id){
- if(!requireAdmin("editLedgerEntry", id)) return;
+ if(!requireFinance("editLedgerEntry", id)) return;
  ledgerEditId = ledgerEditId === id ? "" : id;
  renderDuesLedger();
 }
@@ -7635,7 +7731,7 @@ function cancelLedgerEdit(){
 }
 
 async function saveLedgerEdit(id){
- if(!requireAdmin("saveLedgerEdit", id)) return;
+ if(!requireFinance("saveLedgerEdit", id)) return;
  const entry = (duesData().ledger || []).find(e => e && e.id === id);
  if(!entry) return alert("장부 항목을 찾을 수 없습니다.");
  const valOf = (idKey, fallback) => {
@@ -7679,7 +7775,7 @@ async function saveLedgerEdit(id){
 }
 
 async function deleteLedgerEntry(id){
- if(!requireAdmin("deleteLedgerEntry", id)) return;
+ if(!requireFinance("deleteLedgerEntry", id)) return;
  if(!confirm("이 장부 항목을 삭제하시겠습니까?")) return;
  const actor = currentActor();
  let ok = false;
@@ -7706,7 +7802,7 @@ function renderDuesAnnual(){
  const year = currentDuesYear();
  const stats = annualPaidStats(year);
  const fee = stats.fee;
- const canAdminUI = !adminUIHidden();
+ const canAdminUI = canSeeFinanceUI();
  const badge = $("duesPaidBadge");
  if(badge) badge.textContent = `${stats.paidCount} / ${stats.total}`;
 
@@ -7774,7 +7870,7 @@ function updateCourtCalc(){
  const split = calculateCourtSplit(duesCourtDate, draft.totalFee, draft.includeGuests);
  const settle = courtSettlementFor(duesCourtDate);
  const paidIds = settle.paid || {};
- const canAdminUI = !adminUIHidden();
+ const canAdminUI = canSeeFinanceUI();
  const calcEl = $("duesCourtCalc");
  if(calcEl){
   calcEl.innerHTML = split.count
@@ -7816,12 +7912,12 @@ function renderDuesCourt(){
  const feeInput = $("duesCourtFee");
  if(feeInput){
   feeInput.value = draft.totalFee ? String(draft.totalFee) : "";
-  feeInput.disabled = !isAdmin();   // 구장비 정산 수정은 회장·총무만
+  feeInput.disabled = !canManageFinance();   // 구장비 정산 수정은 회장·총무만
  }
  const chk = $("duesCourtIncludeGuests");
  if(chk){
   chk.checked = !!draft.includeGuests;
-  chk.disabled = !isAdmin();
+  chk.disabled = !canManageFinance();
  }
  updateCourtCalc();
 }
@@ -7841,7 +7937,7 @@ function renderDuesLedger(){
  const ledger = duesData().ledger || [];
  const b = ledgerBalance(ledger);
  const p = pooledBalance(ledger);
- const canAdminUI = !adminUIHidden();
+ const canAdminUI = canSeeFinanceUI();
  const addCard = $("ledgerAddCard");
  if(addCard) addCard.classList.toggle("hidden", !canAdminUI);
  const balEl = $("duesLedgerBalance");
@@ -7942,11 +8038,11 @@ function renderDues(){
  if(!duesYear) duesYear = today().slice(0,4);
  if(!duesCourtDateChosen) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
  if(!duesCourtDate) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
- const hiddenAdmin = adminUIHidden();
+ const hiddenAdmin = !canSeeFinanceUI();
  const feeInput = $("duesAnnualFee");
  if(feeInput){
   feeInput.value = String(Number(duesData().annualFee) || 0);
-  feeInput.disabled = !isAdmin();   // 금액 변경은 회장·총무만
+  feeInput.disabled = !canManageFinance();   // 금액 변경은 회장·총무만
  }
  const feeRow = $("duesAnnualFeeRow");
  if(feeRow) feeRow.classList.toggle("hidden", hiddenAdmin);
