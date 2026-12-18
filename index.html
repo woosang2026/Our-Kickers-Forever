@@ -819,11 +819,11 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <div class="card">
    <h3>선호팀 제출 <span class="badge">완전 비밀</span></h3>
    <div class="wish-secret-note">🔒 선호팀은 회장·총무를 포함해 그 누구에게도 공개되지 않는 완전 비밀입니다. 자동 팀 편성에만 반영됩니다.</div>
-   <div class="lock-note">원하는 팀원(최대 3명)을 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 참석 확정자는 로그인 후 본인의 선호팀만 제출·수정할 수 있습니다. 선호 팀원은 해당 날짜 참석 확정자 중에서만 선택할 수 있습니다.</div>
+   <div class="lock-note">원하는 팀원을 자유롭게 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 8대 8처럼 인원이 많아도 인원 제한 없이 참석 확정자 중 원하는 만큼 선택할 수 있습니다. 참석 확정자는 로그인 후 본인의 선호팀만 제출·수정할 수 있습니다. 선호 팀원은 해당 날짜 참석 확정자 중에서만 선택할 수 있습니다.</div>
    <div class="wish-att-badge" id="wishAttBadge"></div>
    <div class="wish-att-badge" id="wishRosterBadge"></div>
    <div class="my-name-bar" id="wishMyName"></div>
-   <div class="label" id="wishCountLabel">선호 팀원 선택 (최대 3명) · 0/3</div>
+   <div class="label" id="wishCountLabel">선호 팀원 선택 · 0명 선택됨</div>
    <div id="wishChoices"></div>
    <button class="primary" id="wishSubmitBtn" data-act="saveWish" style="width:100%;margin-top:10px">선호팀 제출</button>
    <button class="secondary" data-act="teamsSub" data-arg="build" style="width:100%;margin-top:8px">다음: 팀 편성으로 이동 →</button>
@@ -4662,7 +4662,7 @@ function renderWishes(){
  /* 인원 확정 전에는 누구도 미리 선호팀을 고를 수 없다 */
  if(!rosterConfirmed){
   $("wishChoices").innerHTML = `<div class="wish-gate-note wish-lock-note">🔒 출석 인원 확정 후에만 선호팀을 고를 수 있습니다. (인원 확정 전에는 미리 제출할 수 없어요)<br><span class="muted">${escapeHTML(formatDateKo(teamsDate))} 출석 인원 확정은 회장·총무가 ‘✅ 인원 확정 (선호팀 오픈)’을 누르거나 투표 마감 시각이 지나면 열립니다.</span></div>`;
-  $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명) · 인원 확정 후 가능";
+  $("wishCountLabel").textContent = "선호 팀원 선택 · 인원 확정 후 가능";
   const mineSavedLocked = me ? ((data.wishes || []).find(w => w && w.memberId === me.id) || null) : null;
   renderMyWishStatus(me, mineSavedLocked, attending);
   return;
@@ -4670,14 +4670,14 @@ function renderWishes(){
 
  if(!me){
   $("wishChoices").innerHTML = `<div class="empty">🔐 로그인 후 본인의 선호팀을 제출할 수 있습니다.<br>홈 화면의 로그인 카드에서 이름과 4자리 비밀번호로 로그인하세요.</div>`;
-  $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명)";
+  $("wishCountLabel").textContent = "선호 팀원 선택 · 0명 선택됨";
   renderMyWishStatus(null, null, attending);
   return;
  }
 
  if(!isAttending){
   $("wishChoices").innerHTML = `<div class="wish-gate-note">출석 탭에서 먼저 '참석'을 체크하면 선호팀을 제출할 수 있어요.<br><span class="muted">${escapeHTML(formatDateKo(teamsDate))}에 내 출석이 '참석'으로 저장되면 명단이 열립니다.</span></div>`;
-  $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명)";
+  $("wishCountLabel").textContent = "선호 팀원 선택 · 0명 선택됨";
   const mineSaved = (data.wishes || []).find(w => w && w.memberId === me.id) || null;
   renderMyWishStatus(me, mineSaved, attending);
   return;
@@ -4689,7 +4689,7 @@ function renderWishes(){
 
  if(!choices.length){
   $("wishChoices").innerHTML = `<div class="wish-gate-note">아직 참석 확정 인원이 모이지 않았어요. 명단 확보 후 선택할 수 있습니다.</div>`;
-  $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명)";
+  $("wishCountLabel").textContent = "선호 팀원 선택 · 0명 선택됨";
   renderMyWishStatus(me, saved, attending);
   return;
  }
@@ -4700,8 +4700,20 @@ function renderWishes(){
     </label>`).join("");
 
  const checkedCount = savedPref.filter(id => choices.some(c => c.id === id)).length;
- $("wishCountLabel").innerHTML = `선호 팀원 선택 (최대 3명) · <b class="orange">${checkedCount}/3</b>`;
+ $("wishCountLabel").innerHTML = wishCountLabelHTML(checkedCount);
  renderMyWishStatus(me, saved, attending);
+}
+
+/* 선호 팀원 선택 수 라벨 (인원 제한 없음) */
+function wishCountLabelHTML(n){
+ return `선호 팀원 선택 · <b class="orange">${n}명 선택됨</b>`;
+}
+
+/* 선호 팀원 체크 변경: 인원 제한 없이 선택 수만 갱신한다 */
+function onWishChoiceChange(e){
+ if(!e || !e.target || !e.target.classList || !e.target.classList.contains("wishCheck")) return;
+ const n = [...$("wishChoices").querySelectorAll(".wishCheck:checked")].length;
+ $("wishCountLabel").innerHTML = wishCountLabelHTML(n);
 }
 
 async function saveWish(){
@@ -4711,9 +4723,8 @@ async function saveWish(){
  if(attendanceStatus(teamsDate, me.id) !== "attending") return alert("참석 확정자만 선호팀을 제출할 수 있습니다.");
  const choicesEl = $("wishChoices");
  const checked = choicesEl ? [...choicesEl.querySelectorAll(".wishCheck:checked")].map(x => x.value) : [];
- if(checked.length > 3) return alert("선호 팀원은 최대 3명까지 선택할 수 있습니다.");
- /* 저장 시점에 해당 날짜 참석 확정자만 남긴다 (그 사이 불참·미정으로 바뀐 대상 자동 제외) */
- const preferred = filterWishTargetsForDate(teamsDate, checked, me.id).slice(0, 3);
+ /* 저장 시점에 해당 날짜 참석 확정자만 남긴다 (그 사이 불참·미정으로 바뀐 대상 자동 제외) — 인원 제한 없음 */
+ const preferred = filterWishTargetsForDate(teamsDate, checked, me.id);
 
  let ok = false;
  await change(d => {
@@ -7482,16 +7493,7 @@ $("teamRuleNote").addEventListener("input", e => { teamsRuleNote = normalizeRule
 
 $("reportMember").addEventListener("change", e => onReportMemberChange(e.target.value));
 
-$("wishChoices").addEventListener("change", e => {
- if(!e.target.classList.contains("wishCheck")) return;
- const checks = [...$("wishChoices").querySelectorAll(".wishCheck:checked")];
- if(checks.length > 3){
-  e.target.checked = false;
-  alert("선호 팀원은 최대 3명까지 선택할 수 있습니다.");
- }
- const n = [...$("wishChoices").querySelectorAll(".wishCheck:checked")].length;
- $("wishCountLabel").innerHTML = `선호 팀원 선택 (최대 3명) · <b class="orange">${n}/3</b>`;
-});
+$("wishChoices").addEventListener("change", onWishChoiceChange);
 
 $("statsMember").addEventListener("change", e => {
  statsMemberId = e.target.value;
