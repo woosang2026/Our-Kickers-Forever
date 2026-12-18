@@ -298,6 +298,21 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 
 /* ---------- Attendance ---------- */
 .attendees-card{border-color:rgba(134,191,168,.32);background:linear-gradient(160deg,rgba(134,191,168,.08),#1b293d 64%)}
+.att-top-card{padding:14px 16px 16px}
+.att-date-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.att-date-row .label{flex:none;margin:0;white-space:nowrap;font-size:12px;font-weight:800;color:#cbd5e1}
+.att-date-row input[type="date"]{flex:1;min-width:0;margin:0;padding:9px 10px;font-size:15px;font-weight:800;border-radius:10px}
+.att-top-card .match-chip-row{margin:0 0 8px}
+.att-top-card .att-match-chip{margin:0 0 8px}
+.att-top-card #attendanceMatchInfo:empty{display:none}
+.att-top-divider{border-top:1px solid rgba(134,191,168,.18);margin:11px 0 12px}
+.att-login-line{display:flex;align-items:center;gap:8px;background:#142238;border:1px solid #2c3b50;border-radius:12px;padding:8px 10px 8px 12px;margin-bottom:13px}
+.att-login-line .att-login-text{flex:1;min-width:0;font-size:12.5px;font-weight:800;color:#cbd5e1;line-height:1.3}
+.att-login-line .att-login-arrow{flex:none;color:#ff963f;font-weight:900;font-size:13px}
+.att-login-line button{flex:none;white-space:nowrap;padding:7px 10px;font-size:11.5px;border-radius:9px;background:#2a3b52;color:#e2e8f0;border:1px solid #3a4c66;box-shadow:none}
+.att-list-card{padding-top:14px}
+.att-list-card h3{margin:0 0 4px;font-size:15px}
+.att-list-card .att-row:first-child{padding-top:8px}
 .attendee-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .attendee-head h3{margin:0;font-size:16px}
 .attendee-counts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -895,14 +910,26 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
   <h2>출석</h2>
   <button class="secondary small" data-act="goCalendar">📅 캘린더</button>
  </div>
- <div class="card attendees-card" id="attendingSummary" aria-live="polite"></div>
- <div class="card myname-card hidden" id="myNameSetupAttendance"></div>
- <div class="card my-att-card hidden" id="myAttCheck"></div>
- <div class="card">
-  <label class="label">출석 날짜</label>
-  <input type="date" id="attendanceDate">
+
+ <!-- 상단 통합 카드: 경기 날짜 → 경기 안내 → 4상태 현황 → 현재 참석자 -->
+ <div class="card attendees-card att-top-card" id="attTopCard">
+  <div class="att-date-row">
+   <label class="label" for="attendanceDate">📅 출석 날짜</label>
+   <input type="date" id="attendanceDate">
+  </div>
   <div class="match-chip-row" id="attendanceChip"></div>
   <div id="attendanceMatchInfo"></div>
+  <div class="att-top-divider" aria-hidden="true"></div>
+  <div id="attendingSummary" aria-live="polite"></div>
+ </div>
+
+ <!-- 로그인 전: 1줄 슬림 안내 · 로그인 후: 내 출석 1탭 바 -->
+ <div class="att-login-line hidden" id="myNameSetupAttendance"></div>
+ <div class="card my-att-card hidden" id="myAttCheck"></div>
+
+ <!-- 회원 전체 출석 명단 -->
+ <div class="card att-list-card">
+  <h3>📋 회원 출석 명단</h3>
   <div id="attendanceList"></div>
   <button class="primary" id="saveAttendanceBtn" data-act="saveAttendance" style="width:100%;margin-top:10px">출석 저장</button>
  </div>
@@ -2077,9 +2104,9 @@ function renderMyNameSetup(){
    att.innerHTML = "";
   }else{
    att.classList.remove("hidden");
-   att.innerHTML = `<h3>🔐 회원 로그인</h3>
-    <div class="muted">로그인하면 1탭으로 출석 체크</div>
-    <button class="primary" data-act="goLogin" style="width:100%">홈에서 로그인하기</button>`;
+   att.innerHTML = `<span class="att-login-text">🔐 로그인하면 내 출석 1탭 체크</span>
+    <span class="att-login-arrow" aria-hidden="true">→</span>
+    <button class="secondary small" data-act="goLogin">홈에서 로그인</button>`;
   }
  }
 }
