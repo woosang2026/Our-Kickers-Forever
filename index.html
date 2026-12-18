@@ -636,12 +636,21 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
 .hero-card .up-time{margin-top:0;padding:5px 10px;border-radius:999px;background:rgba(255,139,53,.16);border:1px solid rgba(255,139,53,.36);color:#ffd7b0;font-size:11.5px;font-weight:900;white-space:nowrap}
 .hero-card .up-title{position:relative;font-size:25px;font-weight:900;line-height:1.18;letter-spacing:-.5px;color:#ffffff}
 .hero-card .up-sub{position:relative;color:#cbd5e1;font-size:13px;font-weight:700;margin-top:6px;line-height:1.45}
-.hero-card .up-counts{position:relative;display:flex;gap:5px;margin:12px 0 13px;flex-wrap:nowrap}
+.hero-card .up-counts{position:relative;display:flex;gap:5px;margin:12px 0 9px;flex-wrap:nowrap}
 .hero-card .up-counts .cnt{flex:1 1 0;min-width:0;text-align:center;padding:7px 2px;border-radius:10px;font-size:11px;font-weight:900;background:#142033;border:1px solid rgba(148,163,184,.16);color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-card .up-counts .cnt.green{background:#142033;border-color:rgba(255,139,53,.5);color:#ffb27a;box-shadow:inset 0 0 0 1px rgba(255,139,53,.08)}
 .hero-card .up-counts .cnt.gray{background:#142033;border-color:rgba(148,163,184,.16);color:#94a3b8}
 .hero-card .up-counts .cnt.red{background:#142033;border-color:rgba(148,163,184,.16);color:#94a3b8}
 .hero-card .up-counts .cnt.yellow{background:#142033;border-color:rgba(148,163,184,.16);color:#94a3b8}
+/* 홈 다음 경기 카드 안 참석자 이름 칩(4상태 필 아래 · CTA 위) */
+.hero-card .hero-attendees{position:relative;display:flex;align-items:flex-start;gap:8px;margin:0 0 13px;padding:8px 10px;border-radius:12px;background:rgba(20,32,51,.72);border:1px solid rgba(148,163,184,.16)}
+.hero-card .hero-att-label{flex:none;font-size:11px;font-weight:900;color:#ffb27a;letter-spacing:.2px;line-height:24px;white-space:nowrap}
+.hero-card .hero-att-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.hero-card .hero-att-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px 9px;border-radius:999px;background:#1b2d47;border:1px solid #33465e;color:#f8fafc;font-size:12px;font-weight:800;line-height:1.25}
+.hero-card .hero-att-chip .hero-att-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-card .hero-att-chip.guest{background:rgba(255,139,53,.14);border-color:rgba(255,139,53,.4);color:#ffd7b0}
+.hero-card .hero-att-guest-tag{flex:none;padding:1px 5px;border-radius:999px;background:rgba(255,139,53,.25);color:#ffb27a;font-size:9.5px;font-weight:900;line-height:1.25}
+.hero-card .hero-att-empty{font-size:12.5px;font-weight:700;color:#94a3b8;line-height:24px}
 .hero-card .cta{position:relative;padding:15px;border-radius:14px;font-size:16px;letter-spacing:.1px;background:linear-gradient(135deg,#ff8b35 0%,#ffa14d 100%);color:#1a1206;box-shadow:0 10px 24px rgba(255,139,53,.38)}
 .hero-card .up-empty{position:relative;font-size:14.5px;color:#94a3b8;padding:6px 0 13px}
 
@@ -3295,8 +3304,9 @@ function renderHome(){
 
  const upEl = $("upcomingCard");
  if(upcoming){
-  const c = attendanceCounts(upcoming.date);
-  const gCount = guestsFor(upcoming.date).length;
+  const c = attendanceStatusSummary(upcoming.date);
+  const gCount = c.guests;
+  const attInfo = attendingSummaryPlayers(upcoming.date);
   upEl.innerHTML = `
    <div class="hero-top">
     <div class="up-kicker">다음 경기</div>
@@ -3311,6 +3321,7 @@ function renderHome(){
     <span class="cnt red">불참 ${c.absent}</span>
     <span class="cnt yellow">미투표 ${c.unvoted}</span>
    </div>
+   ${heroAttendeesHTML(attInfo)}
    <button class="cta" data-act="goAttendance" data-arg="${escapeHTML(upcoming.date)}">출석 체크하기</button>`;
  }else{
   upEl.innerHTML = `
@@ -3862,8 +3873,16 @@ function renderAttendingSummary(date, draft, extra){
   ${nvBox}`;
 }
 
-/* 홈에는 참석자 명단 미리보기를 두지 않는다 — 명단은 출석 탭 상단이 유일한 자리,
-   홈은 다음 경기 카드의 4상태 카운트만 보여준다 (정보 다이어트) */
+/* 홈 다음 경기 카드 안 컴팩트 참석자 이름 칩(정회원 + 해당 날짜 게스트).
+   별도 미리보기 카드는 두지 않고 히어로 카드 안(4상태 필 아래 · CTA 위)에 바로 표시한다.
+   저장 전 토글(attDraft)도 liveAttendanceStatus 기준으로 즉시 반영된다. */
+function heroAttendeesHTML(info){
+ const total = info ? info.total : 0;
+ if(!total) return `<div class="hero-attendees empty"><span class="hero-att-empty">아직 참석자가 없습니다</span></div>`;
+ const memberChips = info.members.map(m => `<span class="hero-att-chip member"><span class="hero-att-name">${escapeHTML(m.name)}</span></span>`).join("");
+ const guestChips = info.guests.map(g => `<span class="hero-att-chip guest"><span class="hero-att-name">${escapeHTML(g.name || "게스트")}</span><span class="hero-att-guest-tag">게스트</span></span>`).join("");
+ return `<div class="hero-attendees"><span class="hero-att-label">참석자</span><div class="hero-att-chips">${memberChips}${guestChips}</div></div>`;
+}
 
 function renderAttendance(){
  const date = attendanceDate;
@@ -4042,6 +4061,7 @@ function setAtt(memberId, status){
  const draft = getAttDraft(attendanceDate);
  draft[memberId] = status;
  renderAttendance();
+ renderHome(); /* 홈 다음 경기 카드의 참석자 이름 칩·4상태 카운트도 즉시 갱신 */
 }
 async function saveAttendance(){
  const date = attendanceDate;
