@@ -140,9 +140,25 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 
 .members-link{width:100%;display:flex;align-items:center;justify-content:space-between;background:#1b293d;border:1px solid #2c3b50;border-radius:16px;padding:14px 16px;color:#e2e8f0;font-size:14px;font-weight:800;margin-bottom:13px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .members-link span{color:#ff963f}
-#syncStatus{font-weight:800;font-size:13px}
-#syncStatus.sync-ok{color:#4ade80}
-#syncStatus.sync-err{color:#f87171}
+
+/* 첫 사용자 온보딩 · 연결 오류 배너 */
+.onboarding{border-color:rgba(255,139,53,.42);background:linear-gradient(160deg,rgba(255,139,53,.14),#1b293d 62%)}
+.onboarding h3{font-size:16px;margin-bottom:6px}
+.sync-banner{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.42);color:#fca5a5;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:800;margin-bottom:13px;line-height:1.5}
+.sync-banner .chip-muted{display:block;margin-top:3px}
+.chip-muted{color:#94a3b8;font-weight:700}
+
+/* 날짜 선택 옆 경기 칩 */
+.match-chip-row{margin:-2px 0 11px}
+.match-chip-row:empty{display:none}
+.date-chip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:rgba(255,139,53,.12);border:1px solid rgba(255,139,53,.32);color:#fdba74;border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:800;line-height:1.35}
+.date-chip b{color:#ffd7b0}
+.date-chip .secondary.small{background:#2a3b52;color:#e2e8f0;border:1px solid #3a4c66;font-size:11px;padding:6px 9px}
+
+/* 내 이름 기억 표시 */
+.my-name-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#142238;border:1px solid #2a3a50;border-radius:10px;padding:7px 10px;margin:-4px 0 10px;font-size:12px;font-weight:800;color:#cbd5e1;line-height:1.3}
+.my-name-bar b{color:#f8fafc}
+.my-name-bar .link-btn{background:transparent;color:#ff963f;font-size:11px;font-weight:900;padding:3px 7px;border-radius:7px;box-shadow:none;white-space:nowrap}
 
 /* ---------- Calendar ---------- */
 .cal-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -384,6 +400,8 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 
 <!-- ================= HOME ================= -->
 <section id="page-home" class="page">
+ <div class="sync-banner hidden" id="syncErrorBanner" role="alert"></div>
+
  <div class="card" id="upcomingCard"></div>
 
  <div class="card" id="calendarCard">
@@ -465,15 +483,12 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
   </div>
  </div>
 
+ <div class="card onboarding hidden" id="homeOnboarding"></div>
+
  <button class="members-link" data-act="openMembers">
   <span>⚙️ 팀 운영 · 회원 관리 <span class="muted" id="homeMemberCount"></span></span>
   <span>→</span>
  </button>
-
- <div class="card">
-  <h3>TEAM STATUS</h3>
-  <div id="syncStatus" class="muted">Firebase 연결 확인 중...</div>
- </div>
 </section>
 
 <!-- ================= ATTENDANCE ================= -->
@@ -485,6 +500,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
  <div class="card">
   <label class="label">출석 날짜</label>
   <input type="date" id="attendanceDate">
+  <div class="match-chip-row" id="attendanceChip"></div>
   <div id="attendanceMatchInfo"></div>
   <div class="sum-row" id="attSummary"></div>
   <div id="attSummaryNote"></div>
@@ -523,6 +539,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
  <div class="card">
   <label class="label">경기 날짜</label>
   <input type="date" id="teamsDate">
+  <div class="match-chip-row" id="teamsChip"></div>
   <div id="teamsDateStatus" class="muted"></div>
   <button class="secondary small" data-act="goGuests" style="width:100%;margin-top:8px">👥 이 날짜 게스트 추가 · 삭제</button>
  </div>
@@ -567,6 +584,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
    <div class="lock-note">🔒 원하는 팀원(최대 3명)을 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 참석 확정자와 해당 날짜 게스트가 제출할 수 있습니다.</div>
    <label class="label">제출자 (참석 확정자)</label>
    <select id="wishOwner"></select>
+   <div class="my-name-bar" id="wishMyName"></div>
    <div class="label" id="wishCountLabel">선호 팀원 선택 (최대 3명) · 0/3</div>
    <div id="wishChoices"></div>
    <button class="primary" data-act="saveWish" style="width:100%;margin-top:10px">선호팀 제출</button>
@@ -633,6 +651,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
    <select id="reportMatch"></select>
    <label class="label">선수 선택</label>
    <select id="reportMember"></select>
+   <div class="my-name-bar" id="reportMyName"></div>
    <div class="row">
     <input type="number" min="0" inputmode="numeric" id="reportGoals" placeholder="득점">
     <input type="number" min="0" inputmode="numeric" id="reportAssists" placeholder="도움">
@@ -699,6 +718,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
    <div class="muted" style="margin-bottom:10px">같은 팀원의 강점을 5가지 긍정 지표(슈팅·연계·돌파·수비·활동량)로 1~5점 평가해 주세요. 여러 명이 평가하면 평균이 오각형 레이더 차트로 표시됩니다. 본인은 평가할 수 없습니다.</div>
    <label class="label">내 이름 (평가자)</label>
    <select id="peerEvaluator"></select>
+   <div class="my-name-bar" id="peerMyName"></div>
    <label class="label">평가할 팀원 (대상 · 본인 제외)</label>
    <select id="peerTarget"></select>
    <div id="peerForm"></div>
@@ -818,6 +838,7 @@ const TEAM_STYLES = [
 const DOW_KO = ["일","월","화","수","목","금","토"];
 const DEFAULT_TIME = "06:00 - 08:00";
 const DEFAULT_TITLE = "정기 풋살";
+const MY_MEMBER_KEY = "okf_my_member_id";   // 이 브라우저에 기억하는 '내 이름'
 
 /* ---------- 상태 ---------- */
 let data = {
@@ -825,6 +846,10 @@ let data = {
 };
 
 let activeTab = "home";
+
+let myMemberId = "";          // 내 이름(localStorage) — 회원 id
+let dateUserChosen = false;    // 사용자가 날짜를 직접 고르면 자동 선택 중단
+let syncError = "";            // Firebase 연결 오류 메시지(없으면 정상)
 
 let attendanceDate = today();
 let attDraft = null;
@@ -959,6 +984,117 @@ function toast(msg){
  el.classList.add("show");
  clearTimeout(toast._t);
  toast._t = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+/* ---------- 이 브라우저에 '내 이름' 기억 (localStorage) ---------- */
+function storageGet(key){
+ try{
+  return (typeof localStorage !== "undefined" && localStorage) ? localStorage.getItem(key) : null;
+ }catch(e){ return null; }
+}
+
+function storageSet(key, value){
+ try{
+  if(typeof localStorage !== "undefined" && localStorage) localStorage.setItem(key, value);
+ }catch(e){ /* 사생활 보호 모드 등 저장 불가 환경은 무시 */ }
+}
+
+function loadMyMemberId(){
+ return String(storageGet(MY_MEMBER_KEY) || "");
+}
+
+function saveMyMemberId(id){
+ const v = String(id || "");
+ if(!v) return;
+ myMemberId = v;
+ storageSet(MY_MEMBER_KEY, v);
+}
+
+/* 목록에서 지정한 id를 우선, 없으면 기억된 '내 이름', 그것도 없으면 빈 값 */
+function pickPreferredId(list, currentId){
+ const arr = Array.isArray(list) ? list : [];
+ if(currentId && arr.some(x => x && x.id === currentId)) return currentId;
+ if(myMemberId && arr.some(x => x && x.id === myMemberId)) return myMemberId;
+ return "";
+}
+
+/* 세 화면(선호팀·동료 평가·기록 제보)의 '내 이름' 표시 */
+function renderMyNameBars(){
+ const reportSel = $("reportMember");
+ const pairs = [
+  { el:"wishMyName", sel:"wishOwner", id:wishOwnerId },
+  { el:"peerMyName", sel:"peerEvaluator", id:peerEvaluatorId },
+  { el:"reportMyName", sel:"reportMember", id:reportSel ? reportSel.value : "" }
+ ];
+ pairs.forEach(p => {
+  const el = $(p.el);
+  if(!el) return;
+  const m = memberById(p.id);
+  el.innerHTML = m
+   ? `👤 내 이름: <b>${escapeHTML(m.name)}</b><button class="link-btn" data-act="changeMyName" data-arg="${escapeHTML(p.sel)}">변경</button>`
+   : `👤 내 이름: <span class="chip-muted">아직 선택 안 됨 · 아래에서 고르면 기억됩니다</span>`;
+ });
+}
+
+/* ---------- 가장 가까운 예정 경기 날짜 ---------- */
+function nearestUpcomingMatch(){
+ const t = today();
+ return (data.matches || [])
+  .filter(m => m && m.date && String(m.date) >= t)
+  .sort((a,b) => String(a.date).localeCompare(String(b.date)) || String(a.time || "").localeCompare(String(b.time || "")))[0] || null;
+}
+
+function nearestUpcomingDate(){
+ const m = nearestUpcomingMatch();
+ return m ? String(m.date) : "";
+}
+
+/* 12/19 (토) 형식 */
+function chipDateLabel(dateStr){
+ const m = String(dateStr || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+ if(!m) return String(dateStr || "");
+ const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+ const wd = isNaN(dt.getTime()) ? "" : ` (${DOW_KO[dt.getDay()]})`;
+ return `${Number(m[2])}/${Number(m[3])}${wd}`;
+}
+
+/* 날짜 선택 옆 경기 칩: 그 날짜의 경기 정보 또는 '다음 경기로 이동' 버튼 */
+function matchChipHTML(dateStr, act){
+ const ms = matchesOnDate(dateStr);
+ if(ms.length){
+  const first = ms[0];
+  const timeTxt = first.time ? `${escapeHTML(first.time)} · ` : "";
+  const more = ms.length > 1 ? ` <span class="chip-muted">외 ${ms.length - 1}경기</span>` : "";
+  return `<div class="date-chip">📅 <b>${escapeHTML(chipDateLabel(dateStr))}</b> ${timeTxt}${escapeHTML(first.place || "장소 미정")}${more}</div>`;
+ }
+ const next = nearestUpcomingDate();
+ if(next && next !== dateStr){
+  return `<div class="date-chip">📅 <span class="chip-muted">이 날짜엔 경기 없음</span><button class="secondary small" data-act="${escapeHTML(act)}" data-arg="${escapeHTML(next)}">다음 경기 ${escapeHTML(chipDateLabel(next))} 로 이동</button></div>`;
+ }
+ return `<div class="date-chip">📅 <span class="chip-muted">등록된 경기 없음 · 캘린더에서 일정을 등록하면 자동으로 선택됩니다</span></div>`;
+}
+
+/* 회원이 날짜를 직접 고르기 전에는 가장 가까운 예정 경기 날짜를 기본 선택 */
+function autoPickDate(){
+ if(dateUserChosen) return;
+ const d = nearestUpcomingDate() || today();
+ attendanceDate = d;
+ teamsDate = d;
+ attDraft = null;
+ attDraftDate = null;
+}
+
+/* 사용자가 날짜를 직접 선택 (버튼·입력) */
+function applyDateSelection(date){
+ const d = String(date || "").trim() || nearestUpcomingDate() || today();
+ dateUserChosen = true;
+ attendanceDate = d;
+ teamsDate = d;
+ attDraft = null;
+ attDraftDate = null;
+ resetGenerated();
+ wishOwnerId = "";
+ return d;
 }
 
 /* ---------- 출석 상태 정규화 (기존 boolean true 호환) ---------- */
@@ -1136,11 +1272,17 @@ async function change(fn){
 }
 
 function setSyncUI(ok, message){
- const statusEl = $("syncStatus");
- if(statusEl){
-  statusEl.textContent = message;
-  statusEl.className = ok ? "sync-ok" : "sync-err";
+ syncError = ok ? "" : String(message || "알 수 없는 오류");
+
+ /* 정상일 때는 아무 카드도 보여주지 않고, 실제 연결 오류일 때만 경고 배너 */
+ const banner = $("syncErrorBanner");
+ if(banner){
+  banner.classList.toggle("hidden", ok);
+  banner.innerHTML = ok
+   ? ""
+   : `⚠️ 실시간 동기화 연결 오류: ${escapeHTML(syncError)}<br><span class="chip-muted">연결이 복구되면 자동으로 다시 동기화됩니다.</span>`;
  }
+
  const pill = $("headerSync");
  if(pill){
   pill.classList.remove("pending","err");
@@ -1157,10 +1299,11 @@ onSnapshot(ref, snap => {
  data = normalizeData(snap.exists() ? snap.data() : {});
  attDraft = null;
  attDraftDate = null;
- setSyncUI(true, "Firebase 데이터 동기화 완료");
+ autoPickDate();
+ setSyncUI(true, "");
  render();
 }, error => {
- setSyncUI(false, "연결 오류: " + (error && error.message ? error.message : error));
+ setSyncUI(false, error && error.message ? error.message : String(error || "연결 오류"));
 });
 
 /* ---------- 탭 이동 ---------- */
@@ -1211,6 +1354,16 @@ function renderHome(){
  $("homeWinRate").textContent = played ? winRate.toFixed(1) + "%" : "-";
  $("homeMembers").textContent = members.length;
  $("homeMemberCount").textContent = members.length ? `(${members.length}/32명)` : "";
+
+ /* 회원이 한 명도 없을 때 홈 요약에 바로 보이는 등록 CTA */
+ const onboard = $("homeOnboarding");
+ if(onboard){
+  onboard.classList.toggle("hidden", members.length > 0);
+  onboard.innerHTML = members.length ? "" : `
+   <h3>👋 첫 회원을 등록해 주세요</h3>
+   <div class="muted" style="margin-bottom:12px">회원을 등록하면 출석 체크 · 팀 자동 편성 · 기록 · 통계를 바로 사용할 수 있습니다.</div>
+   <button class="cta" data-act="openMembers">＋ 회원 등록하기</button>`;
+ }
 
  /* 다음 경기 카드 */
  const todayStr = today();
@@ -1486,7 +1639,7 @@ function renderAttendance(){
  const list = $("attendanceList");
 
  if(!data.members.length){
-  list.innerHTML = `<div class="empty">회원을 먼저 등록하세요.<br><button class="secondary small" data-act="openMembers" style="margin-top:8px">⚙️ 팀 운영 · 회원 관리</button></div>`;
+  list.innerHTML = `<div class="empty">아직 등록된 회원이 없습니다.<br><button class="primary" data-act="openMembers" style="width:100%;margin-top:10px">＋ 회원 등록하기</button><div class="muted" style="margin-top:8px">등록한 회원이 출석·팀 편성 대상이 됩니다.</div></div>`;
  }else{
   list.innerHTML = data.members.map(m => {
    const st = draft[m.id] || attendanceStatus(date, m.id);
@@ -1521,6 +1674,8 @@ function renderAttendance(){
 
  const ms = matchesOnDate(date);
  const info = $("attendanceMatchInfo");
+ const chipEl = $("attendanceChip");
+ if(chipEl) chipEl.innerHTML = matchChipHTML(date, "goAttendance");
  info.innerHTML = ms.length
   ? ms.map(m => `<div class="att-match-chip">📅 ${escapeHTML(m.time || "시간 미정")} · ${escapeHTML(m.title || "경기")} · ${escapeHTML(m.place || "장소 미정")}</div>`).join("")
   : `<div class="muted" style="margin-top:6px">이 날짜에 등록된 경기 일정이 없습니다. <button class="secondary small" data-act="goCalendar">캘린더에서 일정 등록</button></div>`;
@@ -1839,6 +1994,9 @@ function renderGeneratedTeams(){
 function renderTeams(){
  const dateInput = $("teamsDate");
  if(dateInput && dateInput.value !== teamsDate) dateInput.value = teamsDate;
+
+ const chipEl = $("teamsChip");
+ if(chipEl) chipEl.innerHTML = matchChipHTML(teamsDate, "goTeamsDate");
 
  const counts = attendanceCounts(teamsDate);
  const dayGuestCount = guestsFor(teamsDate).length;
@@ -2221,7 +2379,7 @@ function renderWishes(){
   return;
  }
 
- if(!attending.some(m => m.id === wishOwnerId)) wishOwnerId = attending[0].id;
+ if(!attending.some(m => m.id === wishOwnerId)) wishOwnerId = pickPreferredId(attending, "") || attending[0].id;
 
  ownerSel.innerHTML = attending.map(m =>
   `<option value="${escapeHTML(m.id)}" ${m.id === wishOwnerId ? "selected" : ""}>${escapeHTML(m.name)} (${escapeHTML(normPosition(m.position))})${m.isGuest ? " · 게스트" : ""}</option>`
@@ -2276,13 +2434,14 @@ async function saveWish(){
 /* =========================================================
    RECORDS
    ========================================================= */
-function setOptions(sel, items, placeholder){
+function setOptions(sel, items, placeholder, preferred){
  if(!sel) return;
- const prev = sel.value;
+ const has = v => items.some(it => it.value === v);
+ const prev = has(sel.value) ? sel.value : (has(preferred) ? preferred : "");
  sel.innerHTML = items.length
-  ? items.map(it => `<option value="${escapeHTML(it.value)}">${escapeHTML(it.label)}</option>`).join("")
+  ? items.map(it => `<option value="${escapeHTML(it.value)}" ${it.value === prev ? "selected" : ""}>${escapeHTML(it.label)}</option>`).join("")
   : `<option value="">${escapeHTML(placeholder)}</option>`;
- if(items.some(it => it.value === prev)) sel.value = prev;
+ if(has(prev)) sel.value = prev;
 }
 
 function renderRecordOptions(){
@@ -2294,7 +2453,7 @@ function renderRecordOptions(){
 
  setOptions($("officialMember"), memberItems, "회원 없음");
  setOptions($("officialMatch"), matchItems, "경기 없음");
- setOptions($("reportMember"), memberItems, "회원 없음");
+ setOptions($("reportMember"), memberItems, "회원 없음", myMemberId);
  setOptions($("reportMatch"), matchItems, "경기 없음");
 }
 
@@ -2717,7 +2876,7 @@ function renderPeerPane(){
   return;
  }
 
- if(!members.some(m => m.id === peerEvaluatorId)) peerEvaluatorId = members[0].id;
+ if(!members.some(m => m.id === peerEvaluatorId)) peerEvaluatorId = pickPreferredId(members, "") || members[0].id;
  evSel.innerHTML = members.map(m =>
   `<option value="${escapeHTML(m.id)}" ${m.id === peerEvaluatorId ? "selected" : ""}>${escapeHTML(m.name)} (${escapeHTML(normPosition(m.position))})</option>`
  ).join("");
@@ -2853,6 +3012,7 @@ function render(){
  renderMatches();
  renderReports();
  renderStats();
+ renderMyNameBars();
  syncTabsUI();
 }
 
@@ -2874,18 +3034,26 @@ document.addEventListener("click", async e => {
   case "openMembers":
    editingMemberId = "";
    setTab("members");
+   setTimeout(() => { const inp = $("memberName"); if(inp && inp.focus) inp.focus(); }, 80);
    break;
   case "closeMembers":
    setTab("home");
    break;
+  case "changeMyName": {
+   const sel = $(arg);
+   if(sel){
+    if(sel.scrollIntoView) sel.scrollIntoView({ behavior:"smooth", block:"center" });
+    if(sel.focus) sel.focus();
+   }
+   break;
+  }
   case "goAttendance":
-   attendanceDate = arg || today();
-   teamsDate = attendanceDate;
-   attDraft = null;
-   attDraftDate = null;
-   resetGenerated();
-   wishOwnerId = "";
+   applyDateSelection(arg);
    setTab("attendance");
+   break;
+  case "goTeamsDate":
+   applyDateSelection(arg);
+   setTab("teams");
    break;
   case "goCalendar": {
    const target = (activeTab === "attendance") ? attendanceDate : calSelectedDate || today();
@@ -2945,12 +3113,7 @@ document.addEventListener("click", async e => {
    renderCalendar();
    break;
   case "calGoAttendance":
-   attendanceDate = arg || calSelectedDate || today();
-   teamsDate = attendanceDate;
-   attDraft = null;
-   attDraftDate = null;
-   resetGenerated();
-   wishOwnerId = "";
+   applyDateSelection(arg || calSelectedDate);
    setTab("attendance");
    break;
 
@@ -3084,27 +3247,56 @@ document.addEventListener("click", async e => {
 });
 
 /* ---------- 입력 변경 리스너 ---------- */
-$("attendanceDate").addEventListener("change", e => {
- attendanceDate = e.target.value || today();
+function onAttendanceDateChange(value){
+ attendanceDate = value || today();
+ dateUserChosen = true;
  attDraft = null;
  attDraftDate = null;
  teamsDate = attendanceDate;
  wishOwnerId = "";
  resetGenerated();
  render();
-});
+}
 
-$("teamsDate").addEventListener("change", e => {
- teamsDate = e.target.value || today();
+function onTeamsDateChange(value){
+ teamsDate = value || today();
+ dateUserChosen = true;
  wishOwnerId = "";
  resetGenerated();
  render();
-});
+}
 
-$("wishOwner").addEventListener("change", e => {
- wishOwnerId = e.target.value;
+/* '내 이름'을 고르면 이 브라우저에 기억하고 세 화면이 함께 따라간다 */
+function onWishOwnerChange(value){
+ const v = String(value || "");
+ saveMyMemberId(v);
+ wishOwnerId = v;
  renderWishes();
-});
+ renderMyNameBars();
+}
+
+function onPeerEvaluatorChange(value){
+ const v = String(value || "");
+ saveMyMemberId(v);
+ peerEvaluatorId = v;
+ if(peerTargetId === peerEvaluatorId) peerTargetId = "";
+ peerDraftKey = "";
+ renderPeerPane();
+ renderMyNameBars();
+}
+
+function onReportMemberChange(value){
+ saveMyMemberId(String(value || ""));
+ renderMyNameBars();
+}
+
+$("attendanceDate").addEventListener("change", e => onAttendanceDateChange(e.target.value));
+
+$("teamsDate").addEventListener("change", e => onTeamsDateChange(e.target.value));
+
+$("wishOwner").addEventListener("change", e => onWishOwnerChange(e.target.value));
+
+$("reportMember").addEventListener("change", e => onReportMemberChange(e.target.value));
 
 $("wishChoices").addEventListener("change", e => {
  if(!e.target.classList.contains("wishCheck")) return;
@@ -3122,12 +3314,7 @@ $("statsMember").addEventListener("change", e => {
  renderPersonalStats();
 });
 
-$("peerEvaluator").addEventListener("change", e => {
- peerEvaluatorId = e.target.value;
- if(peerTargetId === peerEvaluatorId) peerTargetId = "";
- peerDraftKey = "";
- renderPeerPane();
-});
+$("peerEvaluator").addEventListener("change", e => onPeerEvaluatorChange(e.target.value));
 
 $("peerTarget").addEventListener("change", e => {
  peerTargetId = e.target.value;
@@ -3136,7 +3323,8 @@ $("peerTarget").addEventListener("change", e => {
 });
 
 /* ---------- 초기화 ---------- */
-attendanceDate = today();
+myMemberId = loadMyMemberId();
+attendanceDate = nearestUpcomingDate() || today();
 teamsDate = attendanceDate;
 calSelectedDate = today();
 $("attendanceDate").value = attendanceDate;
