@@ -44,23 +44,27 @@ h1,h2,h3,h4{margin:0}
 }
 .club-pill{
  display:inline-flex;align-items:center;
- padding:5px 10px;border-radius:999px;
- border:1.5px solid #2f6b55;background:rgba(47,107,85,.14);
- color:#5fd39a;font-size:11px;font-weight:900;letter-spacing:.7px;white-space:nowrap;
+ padding:4px 9px;border-radius:999px;
+ border:1px solid rgba(148,163,184,.22);background:#142033;
+ color:#94a3b8;font-size:10.5px;font-weight:800;letter-spacing:.8px;white-space:nowrap;
 }
 .brand-sub{font-size:12px;color:#94a3b8;margin-top:6px;font-weight:600;letter-spacing:-.1px}
-.header-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.header-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .pill{
- display:inline-flex;align-items:center;gap:5px;
- padding:7px 11px;border-radius:999px;
- background:#141f31;border:1px solid #2a3a50;
- color:#cbd5e1;font-size:12px;font-weight:800;white-space:nowrap;line-height:1.2;
+ display:inline-flex;align-items:center;gap:6px;
+ padding:6px 10px;border-radius:999px;
+ background:#142033;border:1px solid rgba(148,163,184,.16);
+ color:#94a3b8;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.2;
 }
-.pill b{color:#f8fafc;font-weight:900}
-.pill.sync{border-color:#2f6b55;color:#5fd39a;background:rgba(47,107,85,.12)}
-.pill.sync.pending{border-color:#2a3a50;color:#94a3b8;background:#141f31}
-.pill.sync.err{border-color:#7f2d36;color:#f87171;background:rgba(127,45,54,.15)}
-.pill.action{background:#1b293d;border-color:#3a4c66;color:#ffb27a}
+.pill b{color:#cbd5e1;font-weight:800}
+.pill.sync{border-color:rgba(148,163,184,.16);color:#94a3b8;background:#142033}
+.pill.sync:before{content:"";width:6px;height:6px;border-radius:50%;background:#64748b;flex:none}
+.pill.sync:not(.pending):not(.err){border-color:rgba(134,191,168,.30);color:#cbd5e1}
+.pill.sync:not(.pending):not(.err):before{background:#86bfa8;box-shadow:0 0 0 2px rgba(134,191,168,.16)}
+.pill.sync.pending:before{background:#64748b}
+.pill.sync.err{border-color:rgba(224,139,139,.35);color:#e08b8b;background:#142033}
+.pill.sync.err:before{background:#e08b8b}
+.pill.action{background:#142033;border-color:rgba(148,163,184,.18);color:#cbd5e1}
 .pill.action:active{transform:scale(.97)}
 
 /* ---------- Layout ---------- */
@@ -112,10 +116,8 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .up-time{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:8px;background:rgba(255,139,53,.15);color:#ffb27a;font-size:12px;font-weight:800}
 .up-sub{color:#cbd5e1;font-size:14px;margin-top:6px}
 .up-counts{display:flex;gap:6px;margin:11px 0 13px;flex-wrap:wrap}
-.cnt{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px}
-.cnt.green{background:rgba(34,197,94,.16);color:#4ade80}
-.cnt.gray{background:rgba(148,163,184,.16);color:#cbd5e1}
-.cnt.red{background:rgba(239,68,68,.16);color:#f87171}
+.cnt{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#142033;border:1px solid rgba(148,163,184,.16);color:#94a3b8}
+.cnt.green,.cnt.gray,.cnt.red,.cnt.yellow{background:#142033;border:1px solid rgba(148,163,184,.16);color:#94a3b8}
 .cta{width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:900;background:linear-gradient(135deg,#ff8b35,#ff9d47);color:#1a1206;box-shadow:0 8px 22px rgba(255,139,53,.3)}
 .up-empty{font-size:15px;color:#94a3b8;padding:8px 0 14px}
 
@@ -130,10 +132,10 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .ring{background:#142238;border:1px solid #2a3a50;border-radius:14px;padding:10px 2px;text-align:center}
 .ring b{display:block;font-size:22px;font-weight:900;line-height:1.2}
 .ring span{font-size:11px;color:#94a3b8;font-weight:700}
-.ring.played b{color:#ff963f}
-.ring.goals b{color:#4ade80}
-.ring.assists b{color:#93c5fd}
-.ring.members b{color:#d8b4fe}
+.ring.played b{color:#ff8b35}
+.ring.goals b{color:#e2e8f0}
+.ring.assists b{color:#cbd5e1}
+.ring.members b{color:#94a3b8}
 .recent-scrimmage{background:#142238;border:1px solid #2a3a50;border-radius:14px;padding:12px 13px;margin-top:2px}
 .recent-kicker{font-size:11px;font-weight:800;color:#ff963f;letter-spacing:.6px;margin-bottom:5px}
 .recent-main{font-size:13px;color:#cbd5e1;font-weight:700}
@@ -143,7 +145,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .nonvoter-box{background:#142238;border:1px solid #33465e;border-radius:14px;padding:12px;margin-top:10px}
 .nonvoter-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:900;color:#f8fafc;margin-bottom:8px}
 .nonvoter-list{display:flex;flex-wrap:wrap;gap:5px;min-height:24px;align-items:center}
-.nv-chip{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(234,179,8,.14);border:1px solid rgba(234,179,8,.35);color:#fde047;font-size:12px;font-weight:800}
+.nv-chip{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(217,184,108,.10);border:1px solid rgba(217,184,108,.30);color:#d9b86c;font-size:12px;font-weight:800}
 
 /* ---------- 자체전 스코어 ---------- */
 .score-pill.scrimmage{background:rgba(255,139,53,.14);border-color:#ff8b35;color:#ffb27a}
@@ -218,9 +220,9 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .my-att-head .link-btn{background:transparent;color:#ff963f;font-size:11px;font-weight:900;padding:3px 6px;border-radius:7px;box-shadow:none;white-space:nowrap}
 .my-att-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .my-att-btn{min-height:52px;border-radius:14px;font-size:15px;font-weight:900;background:#26364c;color:#cbd5e1;border:1.5px solid #3a4c66;box-shadow:none;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 6px}
-.my-att-btn.on.attending{background:rgba(34,197,94,.22);color:#4ade80;border-color:#22c55e}
-.my-att-btn.on.pending{background:rgba(148,163,184,.2);color:#f8fafc;border-color:#94a3b8}
-.my-att-btn.on.absent{background:rgba(239,68,68,.22);color:#f87171;border-color:#ef4444}
+.my-att-btn.on.attending{background:rgba(134,191,168,.16);color:#86bfa8;border-color:rgba(134,191,168,.6)}
+.my-att-btn.on.pending{background:rgba(148,163,184,.12);color:#e2e8f0;border-color:rgba(148,163,184,.55)}
+.my-att-btn.on.absent{background:rgba(224,139,139,.14);color:#e08b8b;border-color:rgba(224,139,139,.55)}
 .my-att-note{font-size:11px;color:#94a3b8;font-weight:700;margin-top:8px;line-height:1.5}
 .me-badge{margin-left:5px}
 
@@ -295,7 +297,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .att-match-chip{display:inline-block;background:rgba(255,139,53,.12);border:1px solid rgba(255,139,53,.28);color:#fdba74;border-radius:10px;padding:8px 11px;font-size:12px;font-weight:700;margin:8px 0 4px}
 
 /* ---------- Attendance ---------- */
-.attendees-card{border-color:rgba(34,197,94,.42);background:linear-gradient(160deg,rgba(34,197,94,.12),#1b293d 64%)}
+.attendees-card{border-color:rgba(134,191,168,.32);background:linear-gradient(160deg,rgba(134,191,168,.08),#1b293d 64%)}
 .attendee-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .attendee-head h3{margin:0;font-size:16px}
 .attendee-counts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -310,23 +312,23 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .att-status-pill{display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 2px;border-radius:11px;background:#142238;border:1px solid #2a3a50;white-space:nowrap;line-height:1.1}
 .att-status-pill .st-label{font-size:10.5px;font-weight:800;color:#94a3b8;letter-spacing:-.3px}
 .att-status-pill .st-num{font-size:16px;font-weight:900}
-.att-status-pill.attending{border-color:rgba(34,197,94,.35)}
-.att-status-pill.attending .st-num{color:#4ade80}
-.att-status-pill.pending .st-num{color:#e2e8f0}
-.att-status-pill.absent .st-num{color:#f87171}
-.att-status-pill.unvoted .st-num{color:#facc15}
+.att-status-pill.attending{border-color:rgba(134,191,168,.38)}
+.att-status-pill.attending .st-num{color:#86bfa8}
+.att-status-pill.pending .st-num{color:#cbd5e1}
+.att-status-pill.absent .st-num{color:#e08b8b}
+.att-status-pill.unvoted .st-num{color:#d9b86c}
 .attendees-card .nonvoter-box{margin-top:11px;padding:10px 11px;background:rgba(15,26,43,.55)}
 .attendees-card .nonvoter-head{margin-bottom:6px;font-size:12px;flex-wrap:wrap}
 .nonvoter-head .share-nonvoters-btn{padding:7px 10px;font-size:11px}
-.cnt.yellow{background:rgba(234,179,8,.16);color:#fde047}
+.cnt.yellow{background:#142033;border:1px solid rgba(148,163,184,.16);color:#94a3b8}
 @media (max-width:360px){.att-status-bar{gap:4px}.att-status-pill .st-label{font-size:9.5px}.att-status-pill .st-num{font-size:14px}}
 .sum-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
 .sum-chip{background:#142238;border:1px solid #2a3a50;border-radius:13px;padding:9px 2px;text-align:center}
 .sum-chip span{display:block;font-size:11px;color:#94a3b8;font-weight:700}
 .sum-chip b{font-size:20px;font-weight:900}
-.sum-chip.attending b{color:#4ade80}
+.sum-chip.attending b{color:#86bfa8}
 .sum-chip.pending b{color:#cbd5e1}
-.sum-chip.absent b{color:#f87171}
+.sum-chip.absent b{color:#e08b8b}
 .sum-chip.total b{color:#ff963f}
 .att-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #2a3a50}
 .att-row:last-child{border-bottom:0}
@@ -334,10 +336,10 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .att-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
 .att-meta{font-size:11px;color:#94a3b8}
 .att-btns{display:flex;gap:5px;flex-shrink:0}
-.st-btn{padding:8px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#26364c;color:#94a3b8;border:1px solid transparent;min-width:44px;box-shadow:none}
-.st-btn.on.attending{background:rgba(34,197,94,.18);color:#4ade80;border-color:#22c55e}
-.st-btn.on.pending{background:rgba(148,163,184,.18);color:#e2e8f0;border-color:#64748b}
-.st-btn.on.absent{background:rgba(239,68,68,.18);color:#f87171;border-color:#ef4444}
+.st-btn{padding:8px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#1a293d;color:#94a3b8;border:1px solid rgba(148,163,184,.14);min-width:44px;box-shadow:none}
+.st-btn.on.attending{background:rgba(134,191,168,.16);color:#86bfa8;border-color:rgba(134,191,168,.58)}
+.st-btn.on.pending{background:rgba(148,163,184,.12);color:#e2e8f0;border-color:rgba(148,163,184,.5)}
+.st-btn.on.absent{background:rgba(224,139,139,.14);color:#e08b8b;border-color:rgba(224,139,139,.55)}
 .guest-note{font-size:11px;font-weight:800;color:#fdba74;margin:-3px 2px 10px}
 .guest-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #22334a}
 .guest-info{min-width:0;flex:1}
@@ -361,9 +363,9 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 /* ---------- 조끼 색깔 고정(형광·하양·주황) ---------- */
 .vest-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap;line-height:1.25}
 .vest-badge .vest-dot{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid rgba(15,23,42,.28)}
-.vest-badge.vest-neon{background:#c8f900;color:#1a1206;border:1px solid #a3e635}
-.vest-badge.vest-white{background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1}
-.vest-badge.vest-orange{background:#ff8b35;color:#1a1206;border:1px solid #ff9d47}
+.vest-badge.vest-neon{background:rgba(200,249,0,.12);color:#d7ee6a;border:1px solid rgba(200,249,0,.34)}
+.vest-badge.vest-white{background:rgba(248,250,252,.10);color:#e2e8f0;border:1px solid rgba(248,250,252,.32)}
+.vest-badge.vest-orange{background:rgba(255,139,53,.14);color:#ffb27a;border:1px solid rgba(255,139,53,.4)}
 .score-team{font-weight:900}
 .score-team.t0{color:#c8f900}
 .score-team.t1{color:#f8fafc}
@@ -620,25 +622,26 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
 .hero-card .up-title{position:relative;font-size:25px;font-weight:900;line-height:1.18;letter-spacing:-.5px;color:#ffffff}
 .hero-card .up-sub{position:relative;color:#cbd5e1;font-size:13px;font-weight:700;margin-top:6px;line-height:1.45}
 .hero-card .up-counts{position:relative;display:flex;gap:5px;margin:12px 0 13px;flex-wrap:nowrap}
-.hero-card .up-counts .cnt{flex:1 1 0;min-width:0;text-align:center;padding:7px 2px;border-radius:10px;font-size:11px;font-weight:900;background:#11203a;border:1px solid #2a3a50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-card .up-counts .cnt.green{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.36);color:#4ade80}
-.hero-card .up-counts .cnt.gray{background:rgba(148,163,184,.10);border-color:rgba(148,163,184,.30);color:#cbd5e1}
-.hero-card .up-counts .cnt.red{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.34);color:#f87171}
-.hero-card .up-counts .cnt.yellow{background:rgba(234,179,8,.12);border-color:rgba(234,179,8,.34);color:#fde047}
+.hero-card .up-counts .cnt{flex:1 1 0;min-width:0;text-align:center;padding:7px 2px;border-radius:10px;font-size:11px;font-weight:900;background:#142033;border:1px solid rgba(148,163,184,.16);color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-card .up-counts .cnt.green{background:#142033;border-color:rgba(255,139,53,.5);color:#ffb27a;box-shadow:inset 0 0 0 1px rgba(255,139,53,.08)}
+.hero-card .up-counts .cnt.gray{background:#142033;border-color:rgba(148,163,184,.16);color:#94a3b8}
+.hero-card .up-counts .cnt.red{background:#142033;border-color:rgba(148,163,184,.16);color:#94a3b8}
+.hero-card .up-counts .cnt.yellow{background:#142033;border-color:rgba(148,163,184,.16);color:#94a3b8}
 .hero-card .cta{position:relative;padding:15px;border-radius:14px;font-size:16px;letter-spacing:.1px;background:linear-gradient(135deg,#ff8b35 0%,#ffa14d 100%);color:#1a1206;box-shadow:0 10px 24px rgba(255,139,53,.38)}
 .hero-card .up-empty{position:relative;font-size:14.5px;color:#94a3b8;padding:6px 0 13px}
 
 /* 홈 · 자체전 시즌 요약 원형 링 통계 */
 .ring-row{gap:4px;margin-bottom:11px}
-.ring.ring-stat{--ring-c:#ff963f;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
-.ring-disc{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:conic-gradient(var(--ring-c) 0 76%,#20324b 76% 100%);box-shadow:0 5px 14px rgba(0,0,0,.24)}
-.ring-disc:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#101b2d;border:1px solid #24344a}
+.ring.ring-stat{--ring-c:#e2e8f0;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+.ring-disc{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:conic-gradient(var(--ring-c) 0 76%,#1e2c40 76% 100%);box-shadow:0 5px 14px rgba(0,0,0,.24)}
+.ring-disc:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#0e1929;border:1px solid #24344a}
 .ring-disc b{position:relative;z-index:1;display:block;margin:0;font-size:19px;font-weight:900;line-height:1;color:var(--ring-c);letter-spacing:-.3px}
 .ring.ring-stat span{font-size:10.5px;font-weight:800;color:#94a3b8;letter-spacing:-.2px;white-space:nowrap;line-height:1.2}
-.ring.ring-stat.played{--ring-c:#ff963f}
-.ring.ring-stat.goals{--ring-c:#4ade80}
-.ring.ring-stat.assists{--ring-c:#60a5fa}
-.ring.ring-stat.members{--ring-c:#c084fc}
+.ring.ring-stat.played{--ring-c:#ff8b35}
+.ring.ring-stat.played .ring-disc{box-shadow:0 5px 16px rgba(255,139,53,.22)}
+.ring.ring-stat.goals{--ring-c:#e2e8f0}
+.ring.ring-stat.assists{--ring-c:#cbd5e1}
+.ring.ring-stat.members{--ring-c:#94a3b8}
 
 /* 출석 · 회원 행 (원형 아바타 + 상태 필) */
 .att-row{padding:10px 0;gap:8px}
@@ -647,9 +650,9 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
 .att-row .att-name{font-size:14.5px;max-width:100%;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .att-row .att-name .me-badge{vertical-align:middle}
 .st-btn{padding:7px 8px;min-width:0;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;background:#1a293d;color:#64748b;border:1px solid #2a3a50;box-shadow:none}
-.st-btn.on.attending{background:rgba(34,197,94,.2);color:#4ade80;border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.18)}
-.st-btn.on.pending{background:rgba(148,163,184,.18);color:#e2e8f0;border-color:#94a3b8}
-.st-btn.on.absent{background:rgba(239,68,68,.2);color:#f87171;border-color:#ef4444}
+.st-btn.on.attending{background:rgba(134,191,168,.16);color:#86bfa8;border-color:rgba(134,191,168,.58);box-shadow:0 0 0 1px rgba(134,191,168,.14)}
+.st-btn.on.pending{background:rgba(148,163,184,.12);color:#e2e8f0;border-color:rgba(148,163,184,.5)}
+.st-btn.on.absent{background:rgba(224,139,139,.14);color:#e08b8b;border-color:rgba(224,139,139,.55)}
 
 /* 선호팀 제출 · 아바타 행 + 주황 커스텀 체크박스 */
 .wish-row{padding:9px 8px;margin:0 -4px;gap:10px;border-bottom:1px solid #22334a;border-radius:10px}
@@ -778,7 +781,7 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
  <div class="header-pills">
   <span class="pill">👑 회장 <b>한진호</b></span>
   <span class="pill">💼 총무 <b>유효선</b></span>
-  <span class="pill sync pending" id="headerSync">☁️ 연결 확인 중...</span>
+  <span class="pill sync pending" id="headerSync">연결 확인 중...</span>
   <button class="pill action" data-act="openDues">💰 회비 관리</button>
   <button class="pill action" data-act="openMembers">⚙️ 팀 운영</button>
  </div>
@@ -2828,9 +2831,9 @@ function setSyncUI(ok, message){
  if(pill){
   pill.classList.remove("pending","err");
   if(ok){
-   pill.textContent = "☁️ 실시간 연동됨";
+   pill.textContent = "실시간 연동됨";
   }else{
-   pill.textContent = "☁️ 연결 오류";
+   pill.textContent = "연결 오류";
    pill.classList.add("err");
   }
  }
@@ -5999,7 +6002,7 @@ function renderPersonalStats(){
   </div>
   <div class="stat-rings">
    ${svgProgressRingHTML("공격 기여도", contribPct, "#ff8b35")}
-   ${svgProgressRingHTML("출석률", attPct, "#4ade80")}
+   ${svgProgressRingHTML("출석률", attPct, "#86bfa8")}
   </div>
   <div class="stat-grid stat-grid-3">
    <div class="stat-box"><div class="sv orange">${st.matches}<small>경기</small></div><div class="sl">출전</div></div>
