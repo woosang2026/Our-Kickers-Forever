@@ -510,6 +510,53 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
 .fb-group .muted{flex:1;min-width:0}
 .fb-empty{font-size:11.5px}
 
+/* ---------- 회원 로그인 · 역할 · 내 계정 ---------- */
+.role-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap;line-height:1.25}
+.role-badge.role-president{background:rgba(255,139,53,.2);color:#ffb27a;border:1px solid rgba(255,139,53,.45)}
+.role-badge.role-treasurer{background:rgba(96,165,250,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.4)}
+.role-badge.role-member{background:#22344b;color:#cbd5e1;border:1px solid #33465e}
+.account-home{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.account-main{min-width:0}
+.account-name{font-size:16px;font-weight:900;color:#f8fafc}
+.account-btns{display:flex;gap:6px;flex-wrap:wrap}
+.att-locked{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.4);color:#fca5a5;border-radius:12px;padding:11px 12px;font-size:13px;font-weight:900;line-height:1.5;text-align:center}
+.role-select{width:auto!important;max-width:108px;padding:7px 8px!important;font-size:12px!important;margin:0!important;border-radius:9px!important;background:#0f1a2b!important}
+.audit-item{padding:10px 0;border-bottom:1px solid #2a3a50;font-size:12px;line-height:1.55}
+.audit-item:last-child{border-bottom:0}
+.audit-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.audit-action{font-weight:900;color:#ffb27a;font-size:12.5px}
+.audit-detail{color:#cbd5e1;font-weight:700;margin-top:3px;word-break:break-word}
+.audit-meta{color:#94a3b8;font-size:11px;font-weight:700;margin-top:3px}
+/* ---------- 장부 수정 · 월별/연간 집계 ---------- */
+.ledger-edit{background:#0f1a2b;border:1px solid #3a4c66;border-radius:12px;padding:11px;margin-top:6px}
+.ledger-edit .row{margin-bottom:8px}
+.ledger-edit input,.ledger-edit select{margin:0}
+.ledger-month-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #2a3a50;font-size:12.5px;font-weight:800}
+.ledger-month-row:last-child{border-bottom:0}
+.ledger-month-name{font-size:13.5px;font-weight:900;color:#f8fafc;white-space:nowrap}
+.ledger-month-nums{text-align:right;line-height:1.6;color:#cbd5e1}
+.ledger-history-item{padding:9px 0;border-bottom:1px solid #2a3a50;font-size:12px;line-height:1.55}
+.ledger-history-item:last-child{border-bottom:0}
+.ledger-history-item b{color:#ffb27a}
+/* ---------- 출석 통계 ---------- */
+.att-stat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #2a3a50}
+.att-stat-row:last-child{border-bottom:0}
+.att-stat-main{min-width:0;flex:1}
+.att-stat-name{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.att-stat-val{font-weight:900;color:#ffb27a;font-size:13px;white-space:nowrap;text-align:right}
+.att-stat-val small{display:block;font-size:11px;color:#94a3b8;font-weight:700}
+.att-bar{height:6px;border-radius:999px;background:#26364c;overflow:hidden;margin-top:5px}
+.att-bar > i{display:block;height:100%;background:linear-gradient(90deg,#ff8b35,#ffc46b);border-radius:999px}
+.att-rank-num{width:26px;height:26px;border-radius:50%;background:#26364c;color:#cbd5e1;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.att-rank-num.r1{background:linear-gradient(135deg,#ff8b35,#ffc46b);color:#1a1206}
+.att-rank-num.r2{background:#94a3b8;color:#101827}
+.att-rank-num.r3{background:#b45309;color:#fff7ed}
+.deadline-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.38);color:#fca5a5;font-size:11px;font-weight:900;white-space:nowrap}
+.deadline-chip.open{background:rgba(255,139,53,.12);border-color:rgba(255,139,53,.34);color:#fdba74}
+.wish-secret-note{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.36);color:#bbf7d0;border-radius:12px;padding:11px 12px;font-size:12.5px;font-weight:800;line-height:1.55;margin-bottom:12px}
+.admin-bootstrap{border-color:rgba(255,139,53,.45);background:linear-gradient(160deg,rgba(255,139,53,.12),#1b293d 65%)}
+.admin-bootstrap .row{margin-bottom:8px}
+
 @media (min-width:560px){
  .stat-grid{grid-template-columns:repeat(4,1fr)}
  .season-grid{grid-template-columns:repeat(4,1fr)}
@@ -613,6 +660,8 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    </div>
    <label class="label">경기명</label>
    <input id="calTitle" value="정기 풋살" placeholder="예: 정기 풋살">
+   <label class="label">⏰ 출석 투표 마감 (선택)</label>
+   <input type="datetime-local" id="calDeadline">
    <div class="row tight">
     <button class="primary" data-act="calSaveMatch">저장</button>
     <button class="secondary" data-act="calCancelForm">취소</button>
@@ -691,7 +740,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    <div class="nonvoter-list" id="nonVoterList"></div>
    <button class="primary" data-act="shareNonVoters" style="width:100%;margin-top:10px">📢 미투표자 카톡 공유 / 복사</button>
   </div>
-  <button class="primary" data-act="saveAttendance" style="width:100%;margin-top:10px">출석 저장</button>
+  <button class="primary" id="saveAttendanceBtn" data-act="saveAttendance" style="width:100%;margin-top:10px">출석 저장</button>
   <div class="muted" style="margin-top:8px">‘참석’으로 저장된 회원과 해당 날짜 게스트가 팀배정 자동 편성에 포함됩니다.</div>
  </div>
 
@@ -763,10 +812,9 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
 
  <div id="teamsWishPane">
   <div class="card">
-   <h3>선호팀 제출 <span class="badge">비공개</span></h3>
-   <div class="lock-note">🔒 원하는 팀원(최대 3명)을 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 참석 확정자와 해당 날짜 게스트가 제출할 수 있습니다.</div>
-   <label class="label">제출자 (참석 확정자)</label>
-   <select id="wishOwner"></select>
+   <h3>선호팀 제출 <span class="badge">완전 비밀</span></h3>
+   <div class="wish-secret-note">🔒 선호팀은 회장·총무를 포함해 그 누구에게도 공개되지 않는 완전 비밀입니다. 자동 팀 편성에만 반영됩니다.</div>
+   <div class="lock-note">원하는 팀원(최대 3명)을 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 참석 확정자는 로그인 후 본인의 선호팀만 제출·수정할 수 있습니다.</div>
    <div class="my-name-bar" id="wishMyName"></div>
    <div class="label" id="wishCountLabel">선호 팀원 선택 (최대 3명) · 0/3</div>
    <div id="wishChoices"></div>
@@ -774,9 +822,9 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    <button class="secondary" data-act="teamsSub" data-arg="build" style="width:100%;margin-top:8px">다음: 팀 편성으로 이동 →</button>
   </div>
   <div class="card">
-   <h3>제출된 선호</h3>
-   <div id="wishList"></div>
-   <div class="muted" style="margin-top:8px">현재 버전은 로그인·권한 설정 전 단계로 선호 정보의 실제 비공개 보장은 아직 적용되지 않았습니다.</div>
+   <h3>🔐 나의 제출 현황</h3>
+   <div id="wishMyStatus"></div>
+   <div class="muted" style="margin-top:8px">다른 회원이 누구를 선택했는지는 회장·총무를 포함해 누구에게도 표시되지 않습니다. 자동 팀 편성에만 사용됩니다.</div>
   </div>
  </div>
 </section>
@@ -794,7 +842,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
  </div>
 
  <div id="recordsMatchesPane">
-  <div class="card">
+  <div class="card" id="matchAddCard">
    <h3>경기 등록</h3>
    <input type="date" id="matchDate">
    <input id="matchTitle" placeholder="경기명 (예: 정기 풋살)">
@@ -802,6 +850,8 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
     <input id="matchTime" value="06:00 - 08:00" placeholder="시간">
     <input id="matchPlace" value="" placeholder="예: 모란구장, 탄천구장 (매주 변경)">
    </div>
+   <label class="label">⏰ 출석 투표 마감 (선택 · 비우면 마감 없음)</label>
+   <input type="datetime-local" id="matchDeadline">
    <label class="label">자체전 팀별 스코어 (선택 · 2팀: 형광·하양 / 3팀이면 주황도 입력)</label>
    <div class="score-inputs">
     <label><span class="score-team t0">형광팀</span><input type="number" min="0" inputmode="numeric" id="matchScoreA" placeholder="0"></label>
@@ -811,7 +861,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    <button class="primary" data-act="addMatch" style="width:100%">경기 등록</button>
   </div>
 
-  <div class="card">
+  <div class="card" id="officialRecordCard">
    <h3>공식 기록 추가</h3>
    <div class="muted" style="margin-bottom:10px">관리자가 경기별 득점·도움·MOM(Man of the Match)을 직접 기록합니다.</div>
    <div class="row">
@@ -872,6 +922,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <button data-act="statsSub" data-arg="personal" class="active">개인 통계</button>
   <button data-act="statsSub" data-arg="ranking">시즌 랭킹</button>
   <button data-act="statsSub" data-arg="peer">동료 평가</button>
+  <button data-act="statsSub" data-arg="attendance">출석 통계</button>
  </div>
 
  <div id="statsPersonalPane">
@@ -917,6 +968,25 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    <div id="peerTargetSummary"></div>
   </div>
  </div>
+
+ <div id="statsAttendancePane" class="hidden">
+  <div class="card">
+   <h3>📊 월별 · 연간 출석 통계</h3>
+   <div class="row">
+    <div><label class="label">연도</label><select id="attStatsYear" aria-label="출석 통계 연도"></select></div>
+    <div><label class="label">월</label><select id="attStatsMonth" aria-label="출석 통계 월"></select></div>
+   </div>
+   <div id="attStatsSummary"></div>
+  </div>
+  <div class="card">
+   <h3>🏆 출석왕 랭킹</h3>
+   <div id="attStatsRanking"></div>
+  </div>
+  <div class="card">
+   <h3>회원별 출석 현황</h3>
+   <div id="attStatsList"></div>
+  </div>
+ </div>
 </section>
 
 <!-- ================= MEMBERS (팀 운영) ================= -->
@@ -930,19 +1000,25 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
  </div>
  <div class="admin-bar" id="membersAdminBar"></div>
  <div class="lock-hint hidden" id="membersLockHint">🔒 회원 삭제·수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능</div>
+ <div class="card admin-bootstrap hidden" id="adminBootstrapCard"></div>
  <button class="members-link" data-act="openDues">
   <span>💰 회비 관리 · 연 회비 / 구장비·게스트 정산 / 팀 공금 장부</span>
   <span>→</span>
  </button>
- <div class="card">
+ <div class="card" id="memberAddCard">
   <h3>회원 등록</h3>
   <input id="memberName" placeholder="이름" maxlength="20">
   <button class="primary" data-act="addMember" style="width:100%">회원 등록</button>
-  <div class="muted" style="margin-top:8px">최대 32명까지 등록할 수 있습니다.</div>
+  <div class="muted" style="margin-top:8px">최대 32명까지 등록할 수 있습니다. 새 회원은 첫 로그인 때 본인 4자리 비밀번호를 설정합니다.</div>
  </div>
  <div class="card">
   <h3>회원 목록</h3>
   <div id="memberList"></div>
+ </div>
+ <div class="card hidden" id="auditLogCard">
+  <h3>📋 관리자 작업 이력 <span class="badge" id="auditLogCount">0</span></h3>
+  <div class="muted" style="margin-bottom:8px">회장·총무의 회비·장부·공지·회원·경기·승인 작업이 기록됩니다.</div>
+  <div id="auditLogList"></div>
  </div>
 </section>
 
@@ -970,7 +1046,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    <select id="duesYear" aria-label="연 회비 연도"></select>
    <div class="dues-summary" id="duesAnnualSummary"></div>
    <label class="label">기본 연 회비 금액</label>
-   <div class="row">
+   <div class="row" id="duesAnnualFeeRow">
     <input type="number" min="0" inputmode="numeric" id="duesAnnualFee" placeholder="예: 120000">
     <button class="secondary" data-act="saveAnnualFee" style="flex:none;white-space:nowrap">금액 저장</button>
    </div>
@@ -996,7 +1072,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
     <span class="won-suffix">원</span>
    </div>
    <label class="check-line"><input type="checkbox" id="duesCourtIncludeGuests"> 게스트 포함</label>
-   <button class="secondary small" data-act="saveCourtSettings" style="width:100%;margin-bottom:10px">💾 정산 금액 저장</button>
+   <button class="secondary small" id="duesCourtSaveBtn" data-act="saveCourtSettings" style="width:100%;margin-bottom:10px">💾 정산 금액 저장</button>
    <div class="court-calc" id="duesCourtCalc"></div>
   </div>
   <div class="card">
@@ -1013,7 +1089,7 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    <div class="ledger-totals" id="duesLedgerTotals"></div>
    <div class="ledger-breakdown" id="duesLedgerBreakdown"></div>
   </div>
-  <div class="card">
+  <div class="card" id="ledgerAddCard">
    <h3>장부 항목 추가</h3>
    <div class="row">
     <div><label class="label">날짜</label><input type="date" id="ledgerDate"></div>
@@ -1033,6 +1109,18 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
    <h3>회비 장부</h3>
    <div class="ledger-cat-summary" id="duesLedgerCategorySummary"></div>
    <div id="duesLedgerList"></div>
+  </div>
+  <div class="card">
+   <h3>📆 월별 수입·지출 집계</h3>
+   <div id="duesLedgerMonthly"></div>
+  </div>
+  <div class="card">
+   <h3>🗓 연간 회계 현황</h3>
+   <div id="duesLedgerYearly"></div>
+  </div>
+  <div class="card">
+   <h3>🕘 장부 수정·삭제 이력</h3>
+   <div id="duesLedgerHistory"></div>
   </div>
  </div>
 </section>
@@ -1091,6 +1179,26 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <div class="row tight" style="margin-top:12px">
    <button class="primary" data-act="savePinChange">변경 저장</button>
    <button class="secondary" data-act="closePinChange">취소</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal-back hidden" id="memberPinModal" role="dialog" aria-modal="true" aria-labelledby="memberPinTitle">
+ <div class="modal-card">
+  <h3 id="memberPinTitle">🔑 내 비밀번호 변경</h3>
+  <div class="muted" id="memberPinDesc">내 계정의 4자리 숫자 비밀번호를 바꿀 수 있어요.</div>
+  <div id="memberPinCurrentWrap">
+   <label class="label">현재 비밀번호</label>
+   <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="memberPinCurrent" placeholder="••••" autocomplete="off" aria-label="현재 비밀번호">
+  </div>
+  <label class="label">새 비밀번호 (숫자 4자리)</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="memberPinNew" placeholder="••••" autocomplete="off" aria-label="새 비밀번호">
+  <label class="label">새 비밀번호 확인</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="memberPinConfirm" placeholder="••••" autocomplete="off" aria-label="새 비밀번호 확인">
+  <div class="pin-err hidden" id="memberPinError"></div>
+  <div class="row tight" style="margin-top:12px">
+   <button class="primary" data-act="saveMemberPin">변경 저장</button>
+   <button class="secondary" data-act="closeMemberPin">취소</button>
   </div>
  </div>
 </div>
@@ -1156,12 +1264,17 @@ const SCRIMMAGE_TEAM_VESTS = { A:"#c8f900", B:"#f8fafc", C:"#ff8b35" };
 const DEFAULT_ADMIN_PIN = "0000";             // 총무 초기 비밀번호 (잠금 해제 후 변경 가능)
 const ADMIN_SESSION_KEY = "okf_admin_unlocked"; // 이 브라우저 세션에서만 유지
 const NOTICE_MAX = 240;
+/* ---------- 회원 역할(회장/총무/일반회원) · 로그인 ---------- */
+const ROLE_LABELS = { president:"회장", treasurer:"총무", member:"일반회원" };
+const ROLE_ORDER = ["president", "treasurer", "member"];
+const AUDIT_LOG_MAX = 300;                     // 관리자 작업 이력 최대 보관 수
+const LEDGER_HISTORY_MAX = 200;                // 장부 수정·삭제 이력 최대 보관 수
 
 /* ---------- 상태 ---------- */
 let data = {
  members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{}, matchFeedback:{},
- adminPin:DEFAULT_ADMIN_PIN, notice:{ text:"", updatedAt:"" },
- dues:{ monthlyFee:DEFAULT_MONTHLY_FEE, monthlyPaid:{}, annualFee:DEFAULT_ANNUAL_FEE, annualPaid:{}, courtSettlements:{}, ledger:[] }
+ adminPin:DEFAULT_ADMIN_PIN, notice:{ text:"", updatedAt:"" }, auditLogs:[], adminBootstrap:null,
+ dues:{ monthlyFee:DEFAULT_MONTHLY_FEE, monthlyPaid:{}, annualFee:DEFAULT_ANNUAL_FEE, annualPaid:{}, courtSettlements:{}, ledger:[], ledgerHistory:[] }
 };
 
 let activeTab = "home";
@@ -1222,6 +1335,17 @@ let noticeEditing = false;            // 홈 팀 공지 편집 중
 let generatedCaptains = [];           // 팀별 주장 id (generatedTeams와 같은 순서 · ""이면 자동)
 let teamsRuleNote = "";               // 경기 운영 멘트 (경기 시간 · 쉬는 시간 · 교체 방식) — 팀 배정 저장/이미지에 포함
 
+/* 회원 로그인(이름 + 4자리 비밀번호) · 내 계정 · 출석 통계 · 장부 편집 */
+let accountMode = "login";            // login | signup (홈 로그인/내 계정 카드)
+let loginError = "";                  // 로그인·가입 실패 안내
+let loginSelectedId = "";             // 로그인 명단에서 고른 회원 id
+let memberPinModalOpen = false;       // 내 4자리 비밀번호 설정/변경 모달
+let memberPinSetMode = false;         // pinHash 없는 회원의 첫 비밀번호 설정 모드
+let memberPinError = "";              // 내 비밀번호 설정/변경 오류
+let ledgerEditId = "";                // 장부 항목 인라인 수정 중인 id
+let attStatsYear = "";                // 출석 통계 연도 YYYY
+let attStatsMonth = "all";            // all | 1..12
+
 /* ---------- 유틸 ---------- */
 function $(id){ return document.getElementById(id); }
 
@@ -1238,6 +1362,164 @@ function escapeHTML(value){
 
 function uid(){
  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+
+/* ---------- 회원 역할 · 4자리 PIN 해시 · 마감 · 감사 로그 공통 유틸 ---------- */
+function normalizeRole(value){
+ const v = String(value === null || value === undefined ? "" : value).trim().toLowerCase();
+ if(v === "president" || v === "회장") return "president";
+ if(v === "treasurer" || v === "총무") return "treasurer";
+ return "member";
+}
+function roleLabel(role){
+ const r = normalizeRole(role);
+ return ROLE_LABELS[r] || ROLE_LABELS.member;
+}
+function roleIcon(role){
+ const r = normalizeRole(role);
+ return r === "president" ? "👑" : r === "treasurer" ? "💼" : "⚽";
+}
+function roleBadgeHTML(role){
+ const r = normalizeRole(role);
+ return `<span class="role-badge role-${r}">${roleIcon(r)} ${escapeHTML(roleLabel(r))}</span>`;
+}
+function normalizePinHash(value){
+ const s = String(value === null || value === undefined ? "" : value).trim();
+ return s;
+}
+function normalizeMemberRecord(m){
+ if(!m || !m.id) return null;
+ return { ...m, id:String(m.id), name:String(m.name || ""), role:normalizeRole(m.role), pinHash:normalizePinHash(m.pinHash) };
+}
+/* PIN은 그대로 저장하지 않고 해시로만 보관: Web Crypto SHA-256 우선 + 동기 폴백 */
+function fallbackPinHash(input){
+ const s = String(input === null || input === undefined ? "" : input);
+ let h1 = 0x811c9dc5, h2 = 0x1b873593;
+ for(let i = 0; i < s.length; i++){
+  const c = s.charCodeAt(i);
+  h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+  h2 = (Math.imul(h2 ^ c, 0x85ebca6b) + i) >>> 0;
+ }
+ return "fb:" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+}
+async function hashPin(pin, salt){
+ const input = `${salt === undefined || salt === null ? "" : String(salt)}:${String(pin === undefined || pin === null ? "" : pin)}`;
+ try{
+  if(typeof crypto !== "undefined" && crypto && crypto.subtle && typeof crypto.subtle.digest === "function" && typeof TextEncoder !== "undefined"){
+   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+   const bytes = new Uint8Array(buf);
+   let hex = "";
+   for(let i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, "0");
+   return "sha256:" + hex;
+  }
+ }catch(e){ /* 폴백 사용 */ }
+ return fallbackPinHash(input);
+}
+async function verifyPinHash(pin, salt, stored){
+ const target = normalizePinHash(stored);
+ if(!target) return false;
+ const input = `${salt === undefined || salt === null ? "" : String(salt)}:${String(pin === undefined || pin === null ? "" : pin)}`;
+ /* 동기 폴백으로 저장된 해시는 Web Crypto 유무와 상관없이 같은 방식으로 검증 */
+ if(target.indexOf("fb:") === 0) return fallbackPinHash(input) === target;
+ const hashed = await hashPin(pin, salt);
+ return hashed === target;
+}
+function isFourDigitPin(value){ return /^\d{4}$/.test(String(value === undefined || value === null ? "" : value).trim()); }
+
+/* 역할 기반 관리자 판정 */
+function hasAdminRoleMemberIn(doc){
+ return ((doc && doc.members) || []).some(m => m && (normalizeRole(m.role) === "president" || normalizeRole(m.role) === "treasurer"));
+}
+function hasAdminRoleMember(){ return hasAdminRoleMemberIn(data); }
+function myMemberRole(){
+ const me = myIdentityMember();
+ return me ? normalizeRole(me.role) : "member";
+}
+function isRoleAdmin(){
+ const r = myMemberRole();
+ return r === "president" || r === "treasurer";
+}
+/* 회장·총무 역할이 있으면 역할 로그인만 인정, 아직 없으면 기존 앱 관리자 PIN 잠금 해제로 부트스트랩 허용 */
+function isAdmin(){
+ if(hasAdminRoleMember()) return isRoleAdmin();
+ return !!adminUnlocked;
+}
+function adminUIHidden(){ return hasAdminRoleMember() && !isRoleAdmin(); }
+function needsAdminBootstrap(){ return !hasAdminRoleMember(); }
+
+/* ---------- 출석 투표 마감 ---------- */
+function normalizeDeadline(value){
+ const s = String(value === null || value === undefined ? "" : value).trim();
+ const m = s.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})/);
+ if(!m) return "";
+ return `${m[1]}T${m[2]}:${m[3]}`;
+}
+function deadlineMs(deadline){
+ const d = normalizeDeadline(deadline);
+ if(!d) return 0;
+ const t = new Date(d).getTime();
+ return Number.isFinite(t) ? t : 0;
+}
+function formatDeadlineKo(deadline){
+ const d = normalizeDeadline(deadline);
+ if(!d) return "";
+ const parts = d.split("T");
+ return `${formatDateKo(parts[0])} ${parts[1]}`;
+}
+/* 그 날짜 경기들 중 가장 이른 마감 시각 (없으면 "") */
+function matchDeadlineFor(date){
+ const list = matchesOnDate(date)
+  .map(m => normalizeDeadline(m && m.deadline))
+  .filter(Boolean)
+  .sort();
+ return list.length ? list[0] : "";
+}
+function isDeadlinePassed(deadline, nowMs){
+ const t = deadlineMs(deadline);
+ if(!t) return false;
+ const now = (nowMs === undefined) ? Date.now() : Number(nowMs);
+ return now > t;
+}
+function isAttendanceLocked(date){
+ const dl = matchDeadlineFor(date);
+ return !!dl && isDeadlinePassed(dl);
+}
+
+/* ---------- 관리자 작업 이력 (auditLogs) ---------- */
+function normalizeAuditLogs(raw){
+ const arr = Array.isArray(raw) ? raw : [];
+ return arr.filter(l => l && l.id).map(l => ({
+  id:String(l.id),
+  at:String(l.at || ""),
+  actorId:String(l.actorId || ""),
+  actorName:String(l.actorName || ""),
+  actorRole:String(l.actorRole || "member"),
+  action:String(l.action || ""),
+  detail:String(l.detail || "")
+ }));
+}
+function currentActor(){
+ const me = myIdentityMember();
+ if(me) return { actorId:me.id, actorName:me.name, actorRole:normalizeRole(me.role) };
+ if(adminUnlocked) return { actorId:"admin-pin", actorName:"관리자 PIN", actorRole:"admin" };
+ return { actorId:"", actorName:"알 수 없음", actorRole:"member" };
+}
+function pushAudit(d, action, detail, actorOverride){
+ if(!d) return null;
+ if(!Array.isArray(d.auditLogs)) d.auditLogs = [];
+ const actor = actorOverride || currentActor();
+ const rec = {
+  id:uid(),
+  at:new Date().toISOString(),
+  actorId:String(actor.actorId || ""),
+  actorName:String(actor.actorName || ""),
+  actorRole:String(actor.actorRole || "member"),
+  action:String(action || ""),
+  detail:String(detail || "")
+ };
+ d.auditLogs.push(rec);
+ if(d.auditLogs.length > AUDIT_LOG_MAX) d.auditLogs = d.auditLogs.slice(-AUDIT_LOG_MAX);
+ return rec;
 }
 
 function formatDateKo(dateStr){
@@ -1440,105 +1722,295 @@ function myIdentityMember(){
 
 const ATT_STATUS_KO = { attending:"참석", pending:"미정", absent:"불참" };
 
-/* ---------- 첫 방문 '내 이름 설정' 배너 (홈 · 출석) ---------- */
-function myNameSetupHTML(scope){
+/* ---------- 회원 로그인 · 내 계정 (이름 + 4자리 비밀번호) ---------- */
+function selectedLoginMember(){
  const members = data.members || [];
- const mode = members.length ? (myNameSetupMode === "new" ? "new" : "pick") : "new";
- const tabs = `<div class="myname-mode-tabs">
-  <button class="${mode === "pick" ? "primary" : "secondary"} small" data-act="myNameSetupMode" data-arg="pick">기존 명단에서 선택</button>
-  <button class="${mode === "new" ? "primary" : "secondary"} small" data-act="myNameSetupMode" data-arg="new">신규 등록</button>
- </div>`;
- if(mode === "new"){
-  return `<h3>👤 내 이름 설정</h3>
-  <div class="muted">처음 오셨다면 이름만 입력해 주세요. 한 번 설정하면 이 기기에 내 이름이 고정되고, 출석을 1탭으로 체크할 수 있어요.</div>
-  ${tabs}
-  <label class="label">이름</label>
-  <input id="myNameNewName_${scope}" placeholder="이름 (예: 홍길동)" maxlength="20">
-  <button class="primary" data-act="registerMyName" data-arg="${scope}" style="width:100%">등록하고 내 이름으로 설정</button>`;
+ if(!members.length) return null;
+ const sel = $("loginMember");
+ const fromDom = sel ? String(sel.value || "") : "";
+ const id = fromDom || loginSelectedId;
+ return members.find(m => m && m.id === id) || members[0];
+}
+
+function setLoginError(message){
+ loginError = String(message || "");
+ renderMyNameSetup();
+ const box = $("loginError");
+ if(box){
+  box.textContent = loginError;
+  box.classList.toggle("hidden", !loginError);
  }
- const opts = members.map(m => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)}</option>`).join("");
- return `<h3>👤 내 이름 설정</h3>
-  <div class="muted">명단에서 내 이름을 한 번만 고르면 다음부터 기억하고, 출석을 1탭으로 체크할 수 있어요.</div>
-  ${tabs}
-  <label class="label">기존 명단에서 내 이름 선택</label>
-  <select id="myNamePick_${scope}" aria-label="내 이름 선택">${opts}</select>
-  <button class="primary" data-act="saveMyNamePick" data-arg="${scope}" style="width:100%">이 이름이 나예요</button>`;
+}
+
+function onLoginMemberChange(value){
+ const v = String(value || "");
+ if(v) loginSelectedId = v;
+ setLoginError("");
+}
+
+function setAccountMode(mode){
+ accountMode = mode === "signup" ? "signup" : "login";
+ setLoginError("");
+}
+
+/* 기존 함수 이름 호환: pick→login, new→signup */
+function setMyNameSetupMode(mode){
+ setAccountMode(mode === "new" ? "signup" : "login");
+}
+
+function loginFormHTML(){
+ const members = data.members || [];
+ if(accountMode === "signup"){
+  return `<h3>🆕 신규 회원 가입</h3>
+  <div class="muted">이름과 4자리 숫자 비밀번호를 설정하면 바로 로그인됩니다. 가입 후 회장·총무가 팀 운영에서 역할을 지정할 수 있어요.</div>
+  <div class="myname-mode-tabs">
+   <button class="secondary small" data-act="accountMode" data-arg="login">로그인</button>
+   <button class="primary small" data-act="accountMode" data-arg="signup">신규 회원 가입</button>
+  </div>
+  <label class="label">이름</label>
+  <input id="signupName" placeholder="이름 (예: 홍길동)" maxlength="20">
+  <label class="label">4자리 비밀번호</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="signupPin" placeholder="••••" autocomplete="new-password">
+  <label class="label">4자리 비밀번호 확인</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="signupPinConfirm" placeholder="••••" autocomplete="new-password">
+  <div class="pin-err ${loginError ? "" : "hidden"}" id="loginError">${escapeHTML(loginError)}</div>
+  <button class="primary" data-act="signupMember" style="width:100%">가입하고 로그인</button>`;
+ }
+ if(!members.length){
+  return `<h3>🔐 회원 로그인</h3>
+  <div class="muted">아직 등록된 회원이 없습니다. 첫 회원으로 가입해 주세요.</div>
+  <div class="myname-mode-tabs">
+   <button class="secondary small" data-act="accountMode" data-arg="login">로그인</button>
+   <button class="primary small" data-act="accountMode" data-arg="signup">신규 회원 가입</button>
+  </div>
+  <button class="primary" data-act="accountMode" data-arg="signup" style="width:100%">🆕 신규 회원 가입</button>`;
+ }
+ const sel = selectedLoginMember() || members[0];
+ const chosenId = sel ? sel.id : "";
+ const opts = members.map(m => {
+  const r = normalizeRole(m.role);
+  const suffix = r === "president" ? " · 회장" : r === "treasurer" ? " · 총무" : "";
+  return `<option value="${escapeHTML(m.id)}" ${m.id === chosenId ? "selected" : ""}>${escapeHTML(m.name)}${suffix}</option>`;
+ }).join("");
+ const needSet = !!(sel && !sel.pinHash);
+ return `<h3>🔐 회원 로그인</h3>
+  <div class="muted">이름을 고르고 4자리 숫자 비밀번호를 입력하세요. 아직 비밀번호가 없는 회원은 첫 로그인 때 입력한 번호가 새 비밀번호로 설정됩니다.</div>
+  <div class="myname-mode-tabs">
+   <button class="primary small" data-act="accountMode" data-arg="login">로그인</button>
+   <button class="secondary small" data-act="accountMode" data-arg="signup">신규 회원 가입</button>
+  </div>
+  <label class="label">이름 선택</label>
+  <select id="loginMember" aria-label="로그인할 회원 선택">${opts}</select>
+  ${needSet ? `<div class="pin-tip">👋 ${escapeHTML(sel.name)}님은 첫 로그인이에요. 지금 입력하는 4자리 숫자가 새 비밀번호로 설정됩니다.</div>` : ""}
+  <label class="label">${needSet ? "새 4자리 비밀번호" : "4자리 비밀번호"}</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="loginPin" placeholder="••••" autocomplete="off">
+  ${needSet ? `<label class="label">새 4자리 비밀번호 확인</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="loginPinConfirm" placeholder="••••" autocomplete="off">` : ""}
+  <div class="pin-err ${loginError ? "" : "hidden"}" id="loginError">${escapeHTML(loginError)}</div>
+  <button class="primary" data-act="loginMember" style="width:100%">로그인</button>
+  ${needsAdminBootstrap() ? `<div class="muted" style="margin-top:8px">운영진(회장·총무)이 아직 없어요. 첫 운영진은 <b>팀 운영 → 초기 운영진 설정</b>에서 기존 관리자 PIN(초기 0000)으로 지정할 수 있습니다.</div>` : ""}`;
+}
+
+function accountBarHTML(me){
+ const role = normalizeRole(me.role);
+ return `<div class="account-home">
+   <div class="account-main">
+    <span class="account-name">👤 ${escapeHTML(me.name)}</span> ${roleBadgeHTML(role)}
+    <div class="muted">${me.pinHash ? "로그인됨 · 이 브라우저에 계정이 기억됩니다" : "4자리 비밀번호 미설정"}</div>
+   </div>
+   <div class="account-btns">
+    <button class="secondary small" data-act="changeMemberPin">${me.pinHash ? "비밀번호 변경" : "비밀번호 설정"}</button>
+    <button class="secondary small" data-act="logoutMember">로그아웃 / 계정 전환</button>
+   </div>
+  </div>${me.pinHash ? "" : `<div class="pin-tip" style="margin:9px 0 0">⚠️ 아직 4자리 비밀번호가 없어요. 로그아웃하면 다시 로그인할 수 없으니 지금 비밀번호를 설정해 주세요.</div>`}`;
 }
 
 function renderMyNameSetup(){
  const me = myIdentityMember();
- ["home","att"].forEach(scope => {
-  const el = $(scope === "home" ? "myNameSetupHome" : "myNameSetupAttendance");
-  if(!el) return;
+ const home = $("myNameSetupHome");
+ if(home){
+  home.classList.remove("hidden");
+  home.innerHTML = me ? accountBarHTML(me) : loginFormHTML();
+ }
+ const att = $("myNameSetupAttendance");
+ if(att){
   if(me){
-   if(scope === "home"){
-    el.classList.remove("hidden");
-    el.innerHTML = `<div class="my-name-home">
-     <span>👤 내 이름: <b>${escapeHTML(me.name)}</b></span>
-     <span><button class="link-btn" data-act="goTab" data-arg="attendance">내 출석 체크 →</button><button class="link-btn" data-act="resetMyName">변경</button></span>
-    </div>`;
-   }else{
-    el.classList.add("hidden");
-    el.innerHTML = "";
-   }
+   att.classList.add("hidden");
+   att.innerHTML = "";
   }else{
-   el.classList.remove("hidden");
-   el.innerHTML = myNameSetupHTML(scope);
+   att.classList.remove("hidden");
+   att.innerHTML = `<h3>🔐 회원 로그인</h3>
+    <div class="muted">로그인하면 내 출석을 1탭으로 체크할 수 있어요. 홈 화면의 로그인 카드에서 이름과 4자리 비밀번호로 로그인하세요.</div>
+    <button class="primary" data-act="goLogin" style="width:100%">홈에서 로그인하기</button>`;
   }
- });
+ }
 }
 
-function setMyNameSetupMode(mode){
- myNameSetupMode = mode === "new" ? "new" : "pick";
- renderMyNameSetup();
-}
-
-function saveMyNamePick(scope){
- const el = $("myNamePick_" + (scope || "home"));
- const id = el ? String(el.value || "") : "";
- const m = memberById(id);
- if(!m) return alert("명단에서 내 이름을 선택하세요.");
+async function loginMember(){
+ const members = data.members || [];
+ const selByState = selectedLoginMember();
+ const selEl = $("loginMember");
+ const id = selEl && String(selEl.value || "") ? String(selEl.value) : (selByState ? selByState.id : "");
+ const m = members.find(x => x && x.id === id);
+ if(!m){ setLoginError("로그인할 회원을 선택하세요."); return false; }
+ loginSelectedId = m.id;
+ const pinEl = $("loginPin");
+ const pin = String(pinEl && pinEl.value !== undefined ? pinEl.value : "").trim();
+ if(!isFourDigitPin(pin)){ setLoginError("4자리 숫자 비밀번호를 입력하세요."); return false; }
+ if(!m.pinHash){
+  const conEl = $("loginPinConfirm");
+  const con = conEl ? String(conEl.value || "").trim() : pin;
+  if(conEl && pin !== con){ setLoginError("새 비밀번호 확인이 서로 다릅니다."); return false; }
+  const newHash = await hashPin(pin, m.id);
+  let ok = false;
+  await change(d => {
+   const t = (d.members || []).find(x => x && x.id === m.id);
+   if(!t) throw new Error("회원을 찾을 수 없습니다.");
+   if(t.pinHash) throw new Error("이미 비밀번호가 설정된 회원입니다. 다시 로그인해 주세요.");
+   t.pinHash = newHash;
+   ok = true;
+  });
+  if(!ok) return false;
+ }else{
+  const okPin = await verifyPinHash(pin, m.id, m.pinHash);
+  if(!okPin){ setLoginError("비밀번호가 맞지 않습니다. 다시 확인해 주세요."); return false; }
+ }
+ loginError = "";
  saveMyMemberId(m.id);
  wishOwnerId = "";
  peerEvaluatorId = "";
  peerTargetId = "";
  peerDraftKey = "";
- toast(`내 이름이 ${m.name}(으)로 설정되었습니다`);
+ const fresh = memberById(m.id) || m;
+ toast(`👋 ${fresh.name}님 로그인 완료 · ${roleLabel(fresh.role)}`);
  render();
+ return true;
 }
 
-async function registerMyName(scope){
- const nameEl = $("myNameNewName_" + (scope || "home"));
+async function signupMember(){
+ const nameEl = $("signupName");
  const name = nameEl ? String(nameEl.value || "").trim() : "";
- if(!name) return alert("이름을 입력하세요.");
- if((data.members || []).length >= 32) return alert("정회원은 최대 32명까지 등록할 수 있습니다. 기존 명단에서 선택해 주세요.");
- if((data.members || []).some(m => m && String(m.name).trim() === name)) return alert("이미 등록된 이름입니다. 기존 명단에서 선택해 주세요.");
+ const pinEl = $("signupPin");
+ const conEl = $("signupPinConfirm");
+ const pin = String(pinEl && pinEl.value !== undefined ? pinEl.value : "").trim();
+ const con = String(conEl && conEl.value !== undefined ? conEl.value : "").trim();
+ if(!name){ setLoginError("이름을 입력하세요."); return false; }
+ if((data.members || []).length >= 32){ setLoginError("정회원은 최대 32명까지 등록할 수 있습니다."); return false; }
+ if((data.members || []).some(m => m && String(m.name).trim() === name)){ setLoginError("이미 등록된 이름입니다. 기존 명단에서 로그인해 주세요."); return false; }
+ if(!isFourDigitPin(pin)){ setLoginError("4자리 숫자 비밀번호를 입력하세요."); return false; }
+ if(pin !== con){ setLoginError("새 비밀번호 확인이 서로 다릅니다."); return false; }
  const newId = uid();
+ const pinHash = await hashPin(pin, newId);
  let ok = false;
  await change(d => {
   if(!Array.isArray(d.members)) d.members = [];
   if(d.members.length >= 32) throw new Error("정회원은 최대 32명까지 등록할 수 있습니다.");
   if(d.members.some(m => m && String(m.name).trim() === name)) throw new Error("이미 등록된 이름입니다.");
-  d.members.push({ id:newId, name });
+  d.members.push({ id:newId, name, role:"member", pinHash, createdAt:new Date().toISOString() });
   ok = true;
  });
- if(ok){
-  saveMyMemberId(newId);
-  wishOwnerId = "";
-  peerEvaluatorId = "";
-  peerTargetId = "";
-  peerDraftKey = "";
-  toast(`${name} · 내 이름이 설정되었습니다`);
-  render();
- }
+ if(!ok) return false;
+ saveMyMemberId(newId);
+ wishOwnerId = "";
+ peerEvaluatorId = "";
+ peerTargetId = "";
+ peerDraftKey = "";
+ accountMode = "login";
+ loginError = "";
+ toast(`${name}님 가입 완료 · 로그인되었습니다`);
+ render();
+ return true;
 }
 
-function resetMyName(){
+/* 기존 이름 호환 래퍼 (신규 가입과 동일) */
+async function registerMyName(scope){ return signupMember(); }
+
+function logoutMember(){
  storageRemove(MY_MEMBER_KEY);
  myMemberId = "";
- myNameSetupMode = "pick";
- toast("내 이름을 다시 설정해 주세요");
+ wishOwnerId = "";
+ loginError = "";
+ loginSelectedId = "";
+ accountMode = "login";
+ memberPinModalOpen = false;
+ toast("로그아웃되었습니다 · 다른 계정으로 로그인할 수 있어요");
  render();
+}
+
+function resetMyName(){ logoutMember(); }
+
+/* ---------- 내 4자리 비밀번호 설정/변경 모달 ---------- */
+function setMemberPinErrorBox(message){
+ const box = $("memberPinError");
+ if(!box) return;
+ box.textContent = message || "";
+ box.classList.toggle("hidden", !message);
+}
+
+function openMemberPinModal(){
+ const me = myIdentityMember();
+ if(!me){ toast("먼저 로그인해 주세요."); return false; }
+ memberPinModalOpen = true;
+ memberPinSetMode = !me.pinHash;
+ memberPinError = "";
+ const title = $("memberPinTitle");
+ if(title) title.textContent = memberPinSetMode ? "🔑 내 4자리 비밀번호 설정" : "🔑 내 비밀번호 변경";
+ const desc = $("memberPinDesc");
+ if(desc) desc.textContent = memberPinSetMode
+  ? "아직 비밀번호가 없어요. 로그인할 때 쓸 새 4자리 숫자를 설정해 주세요."
+  : `${me.name}님의 새 4자리 숫자 비밀번호를 입력해 주세요.`;
+ const curWrap = $("memberPinCurrentWrap");
+ if(curWrap) curWrap.classList.toggle("hidden", memberPinSetMode);
+ ["memberPinCurrent","memberPinNew","memberPinConfirm"].forEach(id => { const el = $(id); if(el) el.value = ""; });
+ setMemberPinErrorBox("");
+ const modal = $("memberPinModal");
+ if(modal) modal.classList.remove("hidden");
+ const firstId = memberPinSetMode ? "memberPinNew" : "memberPinCurrent";
+ const first = $(firstId);
+ if(first && typeof first.focus === "function") setTimeout(() => { try{ first.focus(); }catch(e){} }, 60);
+ return true;
+}
+
+function closeMemberPinModal(){
+ memberPinModalOpen = false;
+ memberPinError = "";
+ setMemberPinErrorBox("");
+ const modal = $("memberPinModal");
+ if(modal) modal.classList.add("hidden");
+}
+
+async function saveMemberPin(){
+ const me = myIdentityMember();
+ if(!me){ setMemberPinErrorBox("로그인 후 비밀번호를 변경할 수 있습니다."); return false; }
+ const curEl = $("memberPinCurrent"), newEl = $("memberPinNew"), conEl = $("memberPinConfirm");
+ const cur = String(curEl && curEl.value !== undefined ? curEl.value : "").trim();
+ const next = String(newEl && newEl.value !== undefined ? newEl.value : "").trim();
+ const con = String(conEl && conEl.value !== undefined ? conEl.value : "").trim();
+ let msg = "";
+ if(me.pinHash && !(await verifyPinHash(cur, me.id, me.pinHash))) msg = "현재 비밀번호가 맞지 않습니다.";
+ else if(!isFourDigitPin(next)) msg = "새 비밀번호는 숫자 4자리로 입력해 주세요.";
+ else if(next !== con) msg = "새 비밀번호가 서로 다릅니다.";
+ else if(me.pinHash && next === cur) msg = "지금 쓰는 비밀번호와 다른 번호로 바꿔 주세요.";
+ setMemberPinErrorBox(msg);
+ if(msg) return false;
+ const newHash = await hashPin(next, me.id);
+ let ok = false;
+ await change(d => {
+  const t = (d.members || []).find(x => x && x.id === me.id);
+  if(!t) throw new Error("회원을 찾을 수 없습니다.");
+  t.pinHash = newHash;
+  ok = true;
+ });
+ if(!ok) return false;
+ memberPinModalOpen = false;
+ memberPinError = "";
+ setMemberPinErrorBox("");
+ const modal = $("memberPinModal");
+ if(modal) modal.classList.add("hidden");
+ ["memberPinCurrent","memberPinNew","memberPinConfirm"].forEach(id => { const el = $(id); if(el) el.value = ""; });
+ toast(me.pinHash ? "🔑 비밀번호가 변경되었습니다" : "🔑 비밀번호가 설정되었습니다");
+ render();
+ return true;
 }
 
 /* ---------- 출석 탭 상단 '내 출석 바로 체크' ---------- */
@@ -1550,18 +2022,32 @@ function renderMyAttCheck(){
  el.classList.remove("hidden");
  const date = attendanceDate;
  const st = attendanceStatus(date, me.id);
+ const locked = isAttendanceLocked(date);
+ const dl = matchDeadlineFor(date);
+ if(locked && !isAdmin()){
+  el.innerHTML = `<div class="my-att-head">
+    <div>
+     <h3>👤 내 출석 바로 체크</h3>
+     <div class="muted">${escapeHTML(formatDateKo(date))} · <b class="orange">${escapeHTML(me.name)}</b></div>
+    </div>
+    <span class="badge rejected">⏰ 투표 마감</span>
+   </div>
+   <div class="att-locked">⏰ 투표 마감 — ${escapeHTML(formatDeadlineKo(dl))} 마감<br><span style="font-weight:700;color:#fdba74">회장·총무만 출석을 수정할 수 있습니다.</span></div>
+   <div class="my-att-note">내 출석 상태: ${ATT_STATUS_KO[st] || "미정"}</div>`;
+  return;
+ }
  const btns = [ ["attending","✅ 참석"], ["pending","🤔 미정"], ["absent","❌ 불참"] ];
  el.innerHTML = `<div class="my-att-head">
    <div>
     <h3>👤 내 출석 바로 체크</h3>
-    <div class="muted">${escapeHTML(formatDateKo(date))} · <b class="orange">${escapeHTML(me.name)}</b> <button class="link-btn" data-act="resetMyName">이름 변경</button></div>
+    <div class="muted">${escapeHTML(formatDateKo(date))} · <b class="orange">${escapeHTML(me.name)}</b> <button class="link-btn" data-act="changeMemberPin">비밀번호 변경</button></div>
    </div>
    <span class="badge ${st === "attending" ? "ok" : st === "absent" ? "rejected" : ""}">${ATT_STATUS_KO[st] || "미정"}</span>
   </div>
   <div class="my-att-btns">
    ${btns.map(([s, label]) => `<button class="my-att-btn ${s} ${st === s ? "on" : ""}" data-act="quickAtt" data-arg="${s}" aria-pressed="${st === s ? "true" : "false"}">${label}</button>`).join("")}
   </div>
-  <div class="my-att-note">버튼을 누르면 ${escapeHTML(formatDateKo(date))} 출석이 바로 저장됩니다. 아래 전체 명단은 총무·현황 확인용입니다.</div>`;
+  <div class="my-att-note">버튼을 누르면 ${escapeHTML(formatDateKo(date))} 출석이 바로 저장됩니다.${dl ? ` <b class="orange">⏰ 투표 마감: ${escapeHTML(formatDeadlineKo(dl))}</b>` : ""} 아래 전체 명단은 현황 확인용입니다.</div>`;
 }
 
 async function quickAttendance(status){
@@ -1570,6 +2056,10 @@ async function quickAttendance(status){
  if(!me){ toast("먼저 내 이름을 설정해 주세요."); return; }
  const date = attendanceDate;
  if(!date) return alert("날짜를 선택하세요.");
+ if(isAttendanceLocked(date) && !isAdmin()){
+  toast("⏰ 투표 마감 — 회장·총무만 출석을 수정할 수 있습니다.");
+  return;
+ }
  let ok = false;
  await change(d => {
   if(!d.attendance || typeof d.attendance !== "object") d.attendance = {};
@@ -1596,28 +2086,23 @@ function pickPreferredId(list, currentId){
  return "";
 }
 
-/* 세 화면(선호팀·동료 평가·기록 제보)의 '내 이름' 표시 */
+/* 세 화면(선호팀·동료 평가·기록 제보)의 '내 이름' 표시 — 로그인한 계정 기준 */
 function renderMyNameBars(){
- const pairs = [
-  { el:"wishMyName", sel:"wishOwner", id:wishOwnerId },
-  { el:"peerMyName", sel:"peerEvaluator", id:peerEvaluatorId }
- ];
- pairs.forEach(p => {
-  const el = $(p.el);
+ const me = myIdentityMember();
+ ["wishMyName","peerMyName"].forEach(id => {
+  const el = $(id);
   if(!el) return;
-  const m = memberById(p.id);
-  el.innerHTML = m
-   ? `👤 내 이름: <b>${escapeHTML(m.name)}</b><button class="link-btn" data-act="changeMyName" data-arg="${escapeHTML(p.sel)}">변경</button>`
-   : `👤 내 이름: <span class="chip-muted">아직 선택 안 됨 · 아래에서 고르면 기억됩니다</span>`;
+  el.innerHTML = me
+   ? `👤 내 이름: <b>${escapeHTML(me.name)}</b> ${roleBadgeHTML(me.role)}<button class="link-btn" data-act="changeMemberPin">비밀번호 변경</button>`
+   : `👤 내 이름: <span class="chip-muted">로그인 전 · 홈에서 이름과 4자리 비밀번호로 로그인하세요</span>`;
  });
 
  /* 기록 제보는 '내가 기록한 선수'를 고르는 화면이므로 내 이름을 덮어쓰지 않고 기본값으로만 쓴다 */
  const reportEl = $("reportMyName");
  if(reportEl){
-  const me = memberById(myMemberId);
   reportEl.innerHTML = me
    ? `👤 내 이름: <b>${escapeHTML(me.name)}</b> · 선수 선택은 기본으로 내 이름이 선택됩니다.`
-   : "👤 선호팀·동료 평가에서 내 이름을 한 번 고르면 여기 선수 선택의 기본값이 됩니다.";
+   : "👤 로그인하면 여기 선수 선택의 기본값이 내 이름으로 설정됩니다.";
  }
 }
 
@@ -1812,7 +2297,7 @@ function normalizePeerRatings(raw){
 
 /* ---------- 회비 관리 데이터 (기존 문서에 없어도 기본값으로 호환) ---------- */
 function defaultDues(){
- return { monthlyFee:DEFAULT_MONTHLY_FEE, monthlyPaid:{}, annualFee:DEFAULT_ANNUAL_FEE, annualPaid:{}, courtSettlements:{}, ledger:[] };
+ return { monthlyFee:DEFAULT_MONTHLY_FEE, monthlyPaid:{}, annualFee:DEFAULT_ANNUAL_FEE, annualPaid:{}, courtSettlements:{}, ledger:[], ledgerHistory:[] };
 }
 
 function normalizeDues(raw){
@@ -1888,7 +2373,23 @@ function normalizeDues(raw){
    };
   });
 
- return { ...src, monthlyFee, monthlyPaid, annualFee, annualPaid, courtSettlements, ledger };
+ /* 장부 수정·삭제 이력: { action, entryId, before, after, summary } */
+ const ledgerHistory = (Array.isArray(src.ledgerHistory) ? src.ledgerHistory : [])
+  .filter(h => h && h.id)
+  .map(h => ({
+   id:String(h.id),
+   at:String(h.at || ""),
+   actorId:String(h.actorId || ""),
+   actorName:String(h.actorName || ""),
+   actorRole:String(h.actorRole || "member"),
+   action:String(h.action || "edit"),
+   entryId:String(h.entryId || ""),
+   before:(h.before && typeof h.before === "object" && !Array.isArray(h.before)) ? { ...h.before } : null,
+   after:(h.after && typeof h.after === "object" && !Array.isArray(h.after)) ? { ...h.after } : null,
+   summary:String(h.summary || "")
+  }));
+
+ return { ...src, monthlyFee, monthlyPaid, annualFee, annualPaid, courtSettlements, ledger, ledgerHistory };
 }
 
 /* MOM 투표: { [matchId]: { [voterMemberId]: targetMemberId } } — 본인 투표는 무시 */
@@ -1969,7 +2470,7 @@ function normalizeData(raw){
  const src = (raw && typeof raw === "object") ? raw : {};
  return {
   ...src,
-  members: Array.isArray(src.members) ? src.members.filter(m => m && m.id).map(m => ({ ...m })) : [],
+  members: Array.isArray(src.members) ? src.members.map(normalizeMemberRecord).filter(Boolean) : [],
   attendance: (src.attendance && typeof src.attendance === "object") ? src.attendance : {},
   guests: normalizeGuests(src.guests),
   wishes: Array.isArray(src.wishes) ? src.wishes.filter(w => w && w.memberId) : [],
@@ -1982,6 +2483,8 @@ function normalizeData(raw){
   matchFeedback: normalizeMatchFeedback(src.matchFeedback),
   adminPin: normalizeAdminPin(src.adminPin),
   notice: normalizeNotice(src.notice),
+  auditLogs: normalizeAuditLogs(src.auditLogs),
+  adminBootstrap: (src.adminBootstrap && typeof src.adminBootstrap === "object" && !Array.isArray(src.adminBootstrap)) ? { ...src.adminBootstrap } : null,
   dues: normalizeDues(src.dues)
  };
 }
@@ -1993,10 +2496,12 @@ async function change(fn){
    const snap = await tx.get(ref);
    const latest = (snap.exists() && typeof snap.data() === "object") ? snap.data() : {};
    const d = {
-    members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{},
+    members:[], attendance:{}, guests:{}, wishes:[], matches:[], records:[], teamAssignments:[], submissions:[], peerRatings:[], momVotes:{}, auditLogs:[],
     ...latest
    };
    if(!Array.isArray(d.members)) d.members = [];
+   else d.members = d.members.map(normalizeMemberRecord).filter(Boolean);
+   if(!Array.isArray(d.auditLogs)) d.auditLogs = [];
    if(!d.attendance || typeof d.attendance !== "object") d.attendance = {};
    if(!d.guests || typeof d.guests !== "object" || Array.isArray(d.guests)) d.guests = {};
    if(!Array.isArray(d.wishes)) d.wishes = [];
@@ -2170,17 +2675,36 @@ const ADMIN_RETRY = {
  saveCourtSettings: () => saveCourtSettings(false),
  toggleCourtPaid: id => toggleCourtPaid(id),
  addLedgerEntry: () => addLedgerEntry(),
+ editLedgerEntry: id => editLedgerEntry(id),
+ saveLedgerEdit: id => saveLedgerEdit(id),
  deleteLedgerEntry: id => deleteLedgerEntry(id),
  approveSubmission: id => approveSubmission(id),
  rejectSubmission: id => rejectSubmission(id),
  deleteMatchById: (id, msg) => deleteMatchById(id, msg || "이 경기를 삭제하시겠습니까?"),
  deleteMember: id => deleteMember(id),
- editNotice: () => openNoticeEditor()
+ saveMemberRole: id => saveMemberRole(id),
+ addMember: () => addMember(),
+ saveMemberEdit: id => saveMemberEdit(id),
+ addMatch: () => addMatch(),
+ saveCalMatch: () => saveCalMatch(),
+ editMatchScore: id => editMatchScore(id),
+ saveMatchScore: id => saveMatchScoreFromUI(id),
+ addOfficialRecord: () => addOfficialRecord(),
+ editNotice: () => openNoticeEditor(),
+ saveNotice: () => saveNotice(),
+ clearNotice: () => clearNotice(),
+ claimInitialAdmin: () => claimInitialAdmin()
 };
 
-/* 수정 동작의 공통 잠금 검사: 잠겨 있으면 PIN 입력창을 띄우고 false */
+/* 수정 동작의 공통 권한 검사:
+   - 회장/총무 역할이 있으면: 로그인한 회장·총무만 허용 (일반회원은 안내만)
+   - 아직 운영진 역할이 없으면(부트스트랩): 기존 앱 관리자 PIN 잠금 해제로 허용 */
 function requireAdmin(tag, id, arg){
- if(adminUnlocked) return true;
+ if(isAdmin()) return true;
+ if(hasAdminRoleMember()){
+  toast("🔒 회장·총무만 사용할 수 있는 기능입니다");
+  return false;
+ }
  pendingAdminAction = { tag: tag || "", id: id === undefined ? "" : id, arg: arg === undefined ? "" : arg };
  openPinModal();
  return false;
@@ -2240,8 +2764,22 @@ async function savePinChange(){
  return true;
 }
 
-/* 회비 관리 · 팀 운영 상단 총무 인증 배지 */
+/* 회비 관리 · 팀 운영 상단 권한 배지 */
 function adminBarHTML(){
+ if(hasAdminRoleMember()){
+  const me = myIdentityMember();
+  if(!me || !isRoleAdmin()) return "";
+  const r = myMemberRole();
+  const badge = r === "president" ? "👑 회장 인증됨" : "💼 총무 인증됨";
+  return `<div class="admin-bar-in">
+   <span class="admin-badge unlocked">${badge}</span>
+   <span class="muted">${escapeHTML(me.name)} · 회비·장부·회원·경기 관리 가능</span>
+   <div class="admin-bar-btns">
+    <button class="secondary small" data-act="changeMemberPin">내 비밀번호 변경</button>
+   </div>
+  </div>`;
+ }
+ /* 아직 회장/총무 역할이 없는 부트스트랩 단계: 기존 앱 관리자 PIN 잠금 */
  if(adminUnlocked){
   return `<div class="admin-bar-in">
    <span class="admin-badge unlocked">🔓 총무 인증됨</span>
@@ -2262,21 +2800,23 @@ function adminBarHTML(){
 }
 
 function renderAdminBars(){
+ const hidden = adminUIHidden();
  ["duesAdminBar", "membersAdminBar"].forEach(id => {
   const el = $(id);
-  if(el) el.innerHTML = adminBarHTML();
+  if(!el) return;
+  el.classList.toggle("hidden", hidden);
+  el.innerHTML = hidden ? "" : adminBarHTML();
  });
+ const bootstrapLocked = !hasAdminRoleMember() && !adminUnlocked;
  const duesHint = $("duesLockHint");
  if(duesHint){
-  const locked = !adminUnlocked;
-  duesHint.innerHTML = locked ? "🔒 회비 금액·납부·장부 수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능" : "";
-  duesHint.classList.toggle("hidden", !locked);
+  duesHint.innerHTML = bootstrapLocked ? "🔒 회비 금액·납부·장부 수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능" : "";
+  duesHint.classList.toggle("hidden", !bootstrapLocked);
  }
  const membersHint = $("membersLockHint");
  if(membersHint){
-  const locked = !adminUnlocked;
-  membersHint.innerHTML = locked ? "🔒 회원 삭제·수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능" : "";
-  membersHint.classList.toggle("hidden", !locked);
+  membersHint.innerHTML = bootstrapLocked ? "🔒 회원 삭제·수정은 총무 인증 후 가능합니다. 초기 비밀번호: 0000 · 잠금 해제 후 변경 가능" : "";
+  membersHint.classList.toggle("hidden", !bootstrapLocked);
  }
 }
 
@@ -2292,7 +2832,7 @@ function renderHomeNotice(){
  if(!el) return;
  const n = noticeData();
 
- if(noticeEditing && adminUnlocked){
+ if(noticeEditing && isAdmin()){
   el.classList.remove("hidden");
   el.innerHTML = `<div class="notice-head">
     <span class="notice-kicker">📢 팀 공지 편집 <span class="admin-badge unlocked">🔓 총무</span></span>
@@ -2313,14 +2853,14 @@ function renderHomeNotice(){
     <span class="muted">${n.updatedAt ? escapeHTML(formatDateKo(String(n.updatedAt).slice(0,10))) : "총무 공지"}</span>
    </div>
    <div class="notice-text">${escapeHTML(n.text)}</div>
-   ${adminUnlocked ? `<div class="row tight notice-actions">
+   ${isAdmin() ? `<div class="row tight notice-actions">
     <button class="secondary small" data-act="editNotice">공지 수정</button>
     <button class="secondary small" data-act="clearNotice">공지 삭제</button>
    </div>` : ""}`;
   return;
  }
 
- if(adminUnlocked){
+ if(isAdmin()){
   el.classList.remove("hidden");
   el.innerHTML = `<button class="notice-add" data-act="editNotice">＋ 공지 등록 (총무)</button>`;
   return;
@@ -2343,9 +2883,12 @@ async function saveNotice(){
  const ta = $("noticeText");
  const text = String(ta && ta.value !== undefined ? ta.value : "")
   .split("\n").map(l => l.trim()).filter(Boolean).join("\n").slice(0, NOTICE_MAX);
+ const actor = currentActor();
+ const before = noticeData().text;
  let ok = false;
  await change(d => {
   d.notice = { text, updatedAt: text ? new Date().toISOString() : "" };
+  pushAudit(d, "notice_save", text ? `공지 수정: ${text.slice(0, 80)}` : "공지 비움 (기존: " + before.slice(0, 40) + ")", actor);
   ok = true;
  });
  if(!ok) return;
@@ -2357,8 +2900,14 @@ async function saveNotice(){
 async function clearNotice(){
  if(!requireAdmin("editNotice")) return;
  if(!confirm("홈 팀 공지를 삭제하시겠습니까?")) return;
+ const actor = currentActor();
+ const before = noticeData().text;
  let ok = false;
- await change(d => { d.notice = { text:"", updatedAt:"" }; ok = true; });
+ await change(d => {
+  d.notice = { text:"", updatedAt:"" };
+  pushAudit(d, "notice_clear", `공지 삭제: ${before.slice(0, 80) || "(빈 공지)"}`, actor);
+  ok = true;
+ });
  if(!ok) return;
  noticeEditing = false;
  toast("팀 공지를 삭제했습니다");
@@ -2490,10 +3039,11 @@ function renderCalendar(){
   detail.innerHTML = `<div class="empty small-empty">날짜를 탭하면 경기 일정을 확인하고 등록·수정할 수 있습니다.</div>`;
  }else{
   const ms = matchesOnDate(calSelectedDate);
+  const canManageCal = !adminUIHidden();
   detail.innerHTML = `
    <div class="cal-detail-head">
     <div><b>${escapeHTML(formatDateKo(calSelectedDate))}</b> <span class="muted">${ms.length ? `경기 ${ms.length}개` : "일정 없음"}</span></div>
-    <button class="primary small" data-act="calNewMatch" data-arg="${escapeHTML(calSelectedDate)}">＋ 일정 추가</button>
+    ${canManageCal ? `<button class="primary small" data-act="calNewMatch" data-arg="${escapeHTML(calSelectedDate)}">＋ 일정 추가</button>` : ""}
    </div>
    ${ms.length ? ms.map(m => `
     <div class="cal-match">
@@ -2501,13 +3051,14 @@ function renderCalendar(){
       <div class="cal-match-time2">🕕 ${escapeHTML(m.time || "시간 미정")}</div>
       <div class="cal-match-title">${escapeHTML(m.title || "경기")}</div>
       <div class="muted">📍 ${escapeHTML(m.place || "장소 미정")}${matchScoreText(m) ? ` · 결과 ${escapeHTML(matchScoreText(m))}` : ""}</div>
+      ${normalizeDeadline(m.deadline) ? `<div style="margin-top:5px"><span class="deadline-chip ${isDeadlinePassed(m.deadline) ? "" : "open"}">⏰ 투표 마감 ${escapeHTML(formatDeadlineKo(m.deadline))}${isDeadlinePassed(m.deadline) ? " · 마감됨" : ""}</span></div>` : ""}
      </div>
      <div class="cal-match-btns">
       <button class="primary small" data-act="calGoAttendance" data-arg="${escapeHTML(m.date)}">출석 체크</button>
-      <button class="secondary small" data-act="calEditMatch" data-id="${escapeHTML(m.id)}">수정</button>
-      <button class="danger small" data-act="calDeleteMatch" data-id="${escapeHTML(m.id)}">삭제</button>
+      ${canManageCal ? `<button class="secondary small" data-act="calEditMatch" data-id="${escapeHTML(m.id)}">수정</button>
+      <button class="danger small" data-act="calDeleteMatch" data-id="${escapeHTML(m.id)}">삭제</button>` : ""}
      </div>
-    </div>`).join("") : `<div class="empty small-empty">이 날짜에 예정된 경기가 없습니다.<br>총무가 일정을 미리 등록할 수 있습니다.</div>`}
+    </div>`).join("") : `<div class="empty small-empty">이 날짜에 예정된 경기가 없습니다.${canManageCal ? "<br>회장·총무가 일정을 미리 등록할 수 있습니다." : ""}</div>`}
   `;
  }
 
@@ -2518,25 +3069,32 @@ function renderCalendar(){
 }
 
 function openCalForm(date, match){
+ if(adminUIHidden()){ toast("🔒 회장·총무만 일정을 수정할 수 있습니다"); return; }
  calFormOpen = true;
  calEditingId = match ? match.id : "";
  $("calDate").value = match ? (match.date || date) : (date || today());
  $("calTime").value = match ? (match.time || DEFAULT_TIME) : DEFAULT_TIME;
  $("calPlace").value = match ? (match.place || "") : "";
  $("calTitle").value = match ? (match.title || DEFAULT_TITLE) : DEFAULT_TITLE;
+ const dlEl = $("calDeadline");
+ if(dlEl) dlEl.value = match ? normalizeDeadline(match.deadline) : "";
  renderCalendar();
  const form = $("calForm");
  if(form && form.scrollIntoView) form.scrollIntoView({ behavior:"smooth", block:"center" });
 }
 
 async function saveCalMatch(){
+ if(!requireAdmin("saveCalMatch")) return;
  const date = $("calDate").value;
  const time = $("calTime").value.trim() || DEFAULT_TIME;
  const place = $("calPlace").value.trim();
  const title = $("calTitle").value.trim() || DEFAULT_TITLE;
+ const dlEl = $("calDeadline");
+ const deadline = normalizeDeadline(dlEl ? dlEl.value : "");
  if(!date) return alert("날짜를 선택하세요.");
 
  const editingId = calEditingId;
+ const actor = currentActor();
  let ok = false;
  await change(d => {
   if(!Array.isArray(d.matches)) d.matches = [];
@@ -2547,8 +3105,13 @@ async function saveCalMatch(){
    target.time = time;
    target.place = place;
    target.title = title;
+   if(deadline) target.deadline = deadline; else delete target.deadline;
+   pushAudit(d, "match_edit", `${date} ${time} · ${title}${deadline ? " · 마감 " + formatDeadlineKo(deadline) : ""}`, actor);
   }else{
-   d.matches.push({ id:uid(), date, time, title, place, score:"" });
+   const rec = { id:uid(), date, time, title, place, score:"" };
+   if(deadline) rec.deadline = deadline;
+   d.matches.push(rec);
+   pushAudit(d, "match_add", `${date} ${time} · ${title}${deadline ? " · 마감 " + formatDeadlineKo(deadline) : ""}`, actor);
   }
   ok = true;
  });
@@ -2566,10 +3129,15 @@ async function saveCalMatch(){
 async function deleteMatchById(id, confirmMsg){
  if(!requireAdmin("deleteMatchById", id, confirmMsg || "")) return;
  if(!confirm(confirmMsg || "이 경기를 삭제하시겠습니까?")) return;
+ const actor = currentActor();
+ let removedLabel = id;
  const ok = await change(d => {
+  const gone = (d.matches || []).find(m => m && m.id === id);
+  if(gone) removedLabel = `${gone.date || "-"} ${gone.title || "경기"}`;
   d.matches = (d.matches || []).filter(m => m && m.id !== id);
   d.records = (d.records || []).filter(r => r && r.matchId !== id);
   d.submissions = (d.submissions || []).filter(s => s && s.matchId !== id);
+  pushAudit(d, "match_delete", `경기 삭제: ${removedLabel}`, actor);
  });
  if(ok){
   if(calEditingId === id){ calFormOpen = false; calEditingId = ""; }
@@ -2582,13 +3150,17 @@ async function deleteMatchById(id, confirmMsg){
    ========================================================= */
 function renderMembers(){
  $("memberCount").textContent = `${(data.members || []).length} / 32명`;
+ const canAdminUI = !adminUIHidden();
+ const addCard = $("memberAddCard");
+ if(addCard) addCard.classList.toggle("hidden", !canAdminUI);
  const list = $("memberList");
  if(!data.members.length){
   list.innerHTML = `<div class="empty">등록된 회원이 없습니다.<br>위에서 첫 회원을 등록해 보세요.</div>`;
   return;
  }
  list.innerHTML = data.members.map(m => {
-  if(m.id === editingMemberId){
+  const r = normalizeRole(m.role);
+  if(m.id === editingMemberId && canAdminUI){
    return `<div class="member-edit" data-edit-id="${escapeHTML(m.id)}">
     <input class="edit-name" value="${escapeHTML(m.name)}" placeholder="이름" maxlength="20">
     <div class="row tight">
@@ -2597,50 +3169,65 @@ function renderMembers(){
     </div>
    </div>`;
   }
+  const roleCtl = canAdminUI
+   ? `<select class="role-select" id="memberRole_${escapeHTML(m.id)}" aria-label="${escapeHTML(m.name)} 역할">
+      ${ROLE_ORDER.map(x => `<option value="${x}" ${x === r ? "selected" : ""}>${roleLabel(x)}</option>`).join("")}
+     </select>
+     <button class="secondary small" data-act="saveMemberRole" data-id="${escapeHTML(m.id)}">역할</button>`
+   : "";
   return `<div class="member-row">
    <div class="member-info">
-    <div class="member-name">${escapeHTML(m.name)}</div>
+    <div class="member-name">${escapeHTML(m.name)} ${roleBadgeHTML(r)}</div>
    </div>
-   <div class="member-actions">
+   ${canAdminUI ? `<div class="member-actions">
+    ${roleCtl}
     <button class="secondary small" data-act="editMember" data-id="${escapeHTML(m.id)}">수정</button>
     <button class="danger small" data-act="deleteMember" data-id="${escapeHTML(m.id)}">삭제</button>
-   </div>
+   </div>` : ""}
   </div>`;
  }).join("");
 }
 
 async function addMember(){
+ if(!requireAdmin("addMember")) return;
  const name = $("memberName").value.trim();
  if(!name) return alert("이름을 입력하세요.");
  if(data.members.length >= 32) return alert("회원은 최대 32명까지 등록할 수 있습니다.");
  if(data.members.some(m => String(m.name).trim() === name)) return alert("이미 등록된 이름입니다.");
 
+ const actor = currentActor();
  let ok = false;
  await change(d => {
   if(!Array.isArray(d.members)) d.members = [];
   if(d.members.length >= 32) throw new Error("회원은 최대 32명입니다.");
   if(d.members.some(m => m && String(m.name).trim() === name)) throw new Error("이미 등록된 이름입니다.");
-  d.members.push({ id:uid(), name });
+  d.members.push({ id:uid(), name, role:"member", pinHash:"" });
+  pushAudit(d, "member_add", `회원 등록: ${name} (일반회원 · 첫 로그인 때 비밀번호 설정)`, actor);
   ok = true;
  });
  if(ok){
   $("memberName").value = "";
-  toast("회원이 등록되었습니다.");
+  toast("회원이 등록되었습니다. 첫 로그인 때 본인 4자리 비밀번호를 설정합니다.");
  }
 }
 
 async function saveMemberEdit(id){
+ if(!requireAdmin("saveMemberEdit", id)) return;
  const box = [...document.querySelectorAll(".member-edit")].find(el => el.dataset.editId === id);
  if(!box) return;
  const name = box.querySelector(".edit-name").value.trim();
  if(!name) return alert("이름을 입력하세요.");
 
+ const actor = currentActor();
+ let oldName = "";
  let ok = false;
  await change(d => {
   const target = (d.members || []).find(m => m && m.id === id);
   if(!target) throw new Error("회원을 찾을 수 없습니다.");
   if((d.members || []).some(m => m && m.id !== id && String(m.name).trim() === name)) throw new Error("이미 등록된 이름입니다.");
+  oldName = target.name;
   target.name = name;
+  pushAudit(d, "member_edit", `회원 이름 수정: ${oldName} → ${name}`, actor);
   ok = true;
  });
  if(ok){
@@ -2649,12 +3236,122 @@ async function saveMemberEdit(id){
  }
 }
 
+/* 회원 역할 변경 (회장/총무/일반회원) — 회장·총무만 */
+async function saveMemberRole(id){
+ if(!requireAdmin("saveMemberRole", id)) return false;
+ const sel = $("memberRole_" + id);
+ const nextRole = normalizeRole(sel ? sel.value : "");
+ const target = memberById(id);
+ if(!target) return alert("회원을 찾을 수 없습니다.");
+ const beforeRole = normalizeRole(target.role);
+ if(beforeRole === nextRole){ toast("역할 변경 없음"); return true; }
+ if((beforeRole === "president" || beforeRole === "treasurer") && nextRole === "member"){
+  const others = (data.members || []).filter(m => m && m.id !== id && (normalizeRole(m.role) === "president" || normalizeRole(m.role) === "treasurer"));
+  if(!others.length){ alert("최소 한 명의 회장 또는 총무가 있어야 합니다.\n다른 회원을 먼저 운영진으로 지정해 주세요."); return false; }
+ }
+ const actor = currentActor();
+ let ok = false;
+ await change(d => {
+  const t = (d.members || []).find(m => m && m.id === id);
+  if(!t) throw new Error("회원을 찾을 수 없습니다.");
+  const beforeLabel = roleLabel(t.role);
+  t.role = nextRole;
+  pushAudit(d, "member_role", `${t.name}: ${beforeLabel} → ${roleLabel(nextRole)}`, actor);
+  ok = true;
+ });
+ if(ok){
+  toast(`${target.name} 역할이 ${roleLabel(nextRole)}(으)로 변경되었습니다`);
+  render();
+ }
+ return ok;
+}
+
+/* 아직 회장·총무 역할이 없을 때: 기존 앱 관리자 PIN으로 첫 운영진 지정 */
+function setBootstrapError(message){
+ const box = $("bootstrapError");
+ if(!box) return;
+ box.textContent = message || "";
+ box.classList.toggle("hidden", !message);
+}
+
+function renderAdminBootstrap(){
+ const card = $("adminBootstrapCard");
+ if(!card) return;
+ if(!needsAdminBootstrap()){
+  card.classList.add("hidden");
+  card.innerHTML = "";
+  return;
+ }
+ card.classList.remove("hidden");
+ const members = data.members || [];
+ if(!members.length){
+  card.innerHTML = `<h3>🛠 초기 운영진 설정</h3><div class="muted">회원을 먼저 등록하면 첫 회장 또는 총무를 지정할 수 있습니다.</div>`;
+  return;
+ }
+ const opts = members.map(m => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)}</option>`).join("");
+ card.innerHTML = `<h3>🛠 초기 운영진 설정 <span class="badge">최초 1회</span></h3>
+  <div class="muted" style="margin-bottom:10px">아직 회장·총무가 없습니다. 기존 앱 관리자 PIN(초기 0000)을 확인한 뒤 첫 회장 또는 총무를 지정하세요. 지정된 회원은 로그인 후 운영진 기능을 사용할 수 있습니다.</div>
+  <label class="label">운영진으로 지정할 회원</label>
+  <select id="bootstrapMember" aria-label="초기 운영진 회원">${opts}</select>
+  <label class="label">역할</label>
+  <select id="bootstrapRole" aria-label="초기 운영진 역할">
+   <option value="president">👑 회장</option>
+   <option value="treasurer">💼 총무</option>
+  </select>
+  <label class="label">기존 관리자 PIN (초기 0000)</label>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="bootstrapAdminPin" placeholder="••••" autocomplete="off">
+  <div class="pin-err hidden" id="bootstrapError"></div>
+  <button class="primary" data-act="claimInitialAdmin" style="width:100%">초기 운영진 지정</button>`;
+}
+
+async function claimInitialAdmin(){
+ if(!needsAdminBootstrap()) return alert("이미 회장 또는 총무가 있습니다. 역할 변경은 회장·총무가 팀 운영에서 할 수 있습니다.");
+ const members = data.members || [];
+ if(!members.length) return alert("회원을 먼저 등록해 주세요.");
+ const selM = $("bootstrapMember");
+ const chosenId = selM ? String(selM.value || "") : "";
+ const m = members.find(x => x && x.id === chosenId) || members[0];
+ const roleSel = $("bootstrapRole");
+ const role = normalizeRole(roleSel ? roleSel.value : "");
+ const pinEl = $("bootstrapAdminPin");
+ const pin = String(pinEl && pinEl.value !== undefined ? pinEl.value : "").trim();
+ let msg = "";
+ if(!m) msg = "운영진으로 지정할 회원을 선택하세요.";
+ else if(role !== "president" && role !== "treasurer") msg = "회장 또는 총무 역할을 선택하세요.";
+ else if(!isFourDigitPin(pin)) msg = "관리자 PIN 4자리를 입력하세요.";
+ else if(pin !== currentAdminPin()) msg = "관리자 PIN이 맞지 않습니다.";
+ setBootstrapError(msg);
+ if(msg) return false;
+ const actor = { actorId:m.id, actorName:m.name, actorRole:role };
+ let ok = false;
+ await change(d => {
+  if(hasAdminRoleMemberIn(d)) throw new Error("이미 회장 또는 총무가 있습니다.");
+  const t = (d.members || []).find(x => x && x.id === m.id);
+  if(!t) throw new Error("회원을 찾을 수 없습니다.");
+  t.role = role;
+  d.adminBootstrap = { claimedAt:new Date().toISOString(), memberId:m.id, role };
+  pushAudit(d, "admin_claim", `초기 운영진 지정: ${t.name} → ${roleLabel(role)} (앱 관리자 PIN 인증)`, actor);
+  ok = true;
+ });
+ if(!ok) return false;
+ toast(`🛠 초기 운영진 지정 완료 · ${m.name} ${roleLabel(role)}`);
+ if(currentAdminPin() === DEFAULT_ADMIN_PIN){
+  toast("초기 관리자 PIN(0000)을 바로 변경해 주세요");
+  openPinChangeModal();
+ }
+ render();
+ return true;
+}
+
 async function deleteMember(id){
  if(!requireAdmin("deleteMember", id)) return;
  const m = memberById(id);
  if(!confirm(`'${m ? m.name : "회원"}'을(를) 삭제하시겠습니까?\n이 회원의 기록과 선호 정보도 함께 삭제됩니다.`)) return;
+ const actor = currentActor();
+ const removedName = m ? m.name : "회원";
  const ok = await change(d => {
   d.members = (d.members || []).filter(x => x && x.id !== id);
+  pushAudit(d, "member_delete", `회원 삭제: ${removedName} (${id})`, actor);
   d.wishes = (d.wishes || [])
    .filter(w => w && w.memberId !== id)
    .map(w => ({ ...w, preferred: Array.isArray(w.preferred) ? w.preferred.filter(p => p !== id) : [] }));
@@ -2689,6 +3386,10 @@ async function deleteMember(id){
  if(ok){
   if(peerEvaluatorId === id) peerEvaluatorId = "";
   if(peerTargetId === id) peerTargetId = "";
+  if(myMemberId === id){
+   storageRemove(MY_MEMBER_KEY);
+   myMemberId = "";
+  }
   peerDraftKey = "";
   toast("회원이 삭제되었습니다.");
  }
@@ -2748,6 +3449,8 @@ function renderAttendance(){
  const draft = getAttDraft(date);
  const counts = { attending:0, pending:0, absent:0 };
  const list = $("attendanceList");
+ const locked = isAttendanceLocked(date);
+ const canEditAtt = !locked || isAdmin();
 
  if(!data.members.length){
   list.innerHTML = `<div class="empty">아직 등록된 회원이 없습니다.<br><button class="primary" data-act="openMembers" style="width:100%;margin-top:10px">＋ 회원 등록하기</button><div class="muted" style="margin-top:8px">등록한 회원이 출석·팀 편성 대상이 됩니다.</div></div>`;
@@ -2757,16 +3460,22 @@ function renderAttendance(){
    counts[st] = (counts[st] || 0) + 1;
    const meNow = myIdentityMember();
    const isMe = meNow && meNow.id === m.id;
+   const btnsHTML = canEditAtt
+    ? ["attending","pending","absent"].map(s => `<button class="st-btn ${s} ${st === s ? "on" : ""}" data-act="setAtt" data-id="${escapeHTML(m.id)}" data-arg="${s}">${s === "attending" ? "참석" : s === "absent" ? "불참" : "미정"}</button>`).join("")
+    : `<span class="badge pending-badge" style="padding:7px 10px">⏰ 투표 마감</span>`;
    return `<div class="att-row">
     <div class="att-info">
      <div class="att-name">${escapeHTML(m.name)}${isMe ? `<span class="badge ok me-badge">나</span>` : ""}</div>
+     ${canEditAtt ? "" : `<div class="muted">${st === "attending" ? "참석" : st === "absent" ? "불참" : "미정"}</div>`}
     </div>
     <div class="att-btns">
-     ${["attending","pending","absent"].map(s => `<button class="st-btn ${s} ${st === s ? "on" : ""}" data-act="setAtt" data-id="${escapeHTML(m.id)}" data-arg="${s}">${s === "attending" ? "참석" : s === "absent" ? "불참" : "미정"}</button>`).join("")}
+     ${btnsHTML}
     </div>
    </div>`;
   }).join("");
  }
+ const saveBtn = $("saveAttendanceBtn");
+ if(saveBtn) saveBtn.classList.toggle("hidden", !canEditAtt);
 
  $("attSummary").innerHTML = `
   <div class="sum-chip total"><span>정회원</span><b>${data.members.length}</b></div>
@@ -2801,8 +3510,12 @@ function renderAttendance(){
  const info = $("attendanceMatchInfo");
  const chipEl = $("attendanceChip");
  if(chipEl) chipEl.innerHTML = matchChipHTML(date, "goAttendance");
+ const dl = matchDeadlineFor(date);
+ const deadlineHTML = dl
+  ? `<div class="att-match-chip">⏰ 투표 마감: ${escapeHTML(formatDeadlineKo(dl))}${locked ? ` · <b>마감됨</b>${isAdmin() ? " (회장·총무는 수정 가능)" : ""}` : " 까지"}</div>`
+  : "";
  info.innerHTML = ms.length
-  ? ms.map(m => `<div class="att-match-chip">📅 ${escapeHTML(m.time || "시간 미정")} · ${escapeHTML(m.title || "경기")} · ${escapeHTML(m.place || "장소 미정")}</div>`).join("")
+  ? ms.map(m => `<div class="att-match-chip">📅 ${escapeHTML(m.time || "시간 미정")} · ${escapeHTML(m.title || "경기")} · ${escapeHTML(m.place || "장소 미정")}</div>`).join("") + deadlineHTML
   : `<div class="muted" style="margin-top:6px">이 날짜에 등록된 경기 일정이 없습니다. <button class="secondary small" data-act="goCalendar">캘린더에서 일정 등록</button></div>`;
 }
 
@@ -2868,6 +3581,10 @@ async function deleteGuest(date, id){
 
 function setAtt(memberId, status){
  if(!["attending","pending","absent"].includes(status)) return;
+ if(isAttendanceLocked(attendanceDate) && !isAdmin()){
+  toast("⏰ 투표 마감 — 회장·총무만 출석을 수정할 수 있습니다.");
+  return;
+ }
  const draft = getAttDraft(attendanceDate);
  draft[memberId] = status;
  renderAttendance();
@@ -2875,6 +3592,10 @@ function setAtt(memberId, status){
 async function saveAttendance(){
  const date = attendanceDate;
  if(!date) return alert("날짜를 선택하세요.");
+ if(isAttendanceLocked(date) && !isAdmin()){
+  toast("⏰ 투표 마감 — 회장·총무만 출석을 저장할 수 있습니다.");
+  return;
+ }
  const draft = getAttDraft(date);
  const out = {};
  (data.members || []).forEach(m => { out[m.id] = draft[m.id] || attendanceStatus(date, m.id); });
@@ -3200,10 +3921,9 @@ function renderTeams(){
   actionsEl.classList.add("hidden");
  }else{
   actionsEl.classList.remove("hidden");
-  const wish = wishStatsForTeams(generatedTeams);
   const totalPlayers = generatedTeams.reduce((s,t) => s + t.length, 0);
   const guestPlayers = generatedTeams.reduce((s,t) => s + t.filter(id => isGuestPlayer(id)).length, 0);
-  resultEl.innerHTML = `<div class="team-summary">참석 ${totalPlayers}명${guestPlayers ? ` (게스트 ${guestPlayers})` : ""} · ${generatedTeams.length}개 팀 · 선호팀 반영 ${wish.sat}/${wish.total}쌍 <span class="muted">· ${escapeHTML(formatDateKo(generatedDate || teamsDate))}</span></div>` + renderGeneratedTeams();
+  resultEl.innerHTML = `<div class="team-summary">참석 ${totalPlayers}명${guestPlayers ? ` (게스트 ${guestPlayers})` : ""} · ${generatedTeams.length}개 팀 · 선호팀 자동 반영 완료 (내용 비공개) <span class="muted">· ${escapeHTML(formatDateKo(generatedDate || teamsDate))}</span></div>` + renderGeneratedTeams();
  }
 
  renderSavedTeams();
@@ -3718,8 +4438,7 @@ function drawTeamsCanvas(){
  ctx.textBaseline = "middle";
  const totalPlayers = generatedTeams.reduce((s,t) => s + t.length, 0);
  const totalGuests = teamsData.reduce((s,td) => s + td.guests, 0);
- const wishStat = wishStatsForTeams(generatedTeams);
- const footerText = `참석 ${totalPlayers}명${totalGuests ? ` (게스트 ${totalGuests})` : ""} · ${teamsData.length}개 팀 자동 편성 · 선호팀 반영 ${wishStat.sat}/${wishStat.total}쌍 · Our Kickers Forever`;
+ const footerText = `참석 ${totalPlayers}명${totalGuests ? ` (게스트 ${totalGuests})` : ""} · ${teamsData.length}개 팀 자동 편성 · 선호팀 자동 반영 완료 (내용 비공개) · Our Kickers Forever`;
  ctx.fillText(canvasFitText(ctx, footerText, W - pad * 2), pad, H - 30);
 
  return canvas;
@@ -3768,28 +4487,47 @@ async function exportTeamsImage(){
  }
 }
 
-/* ---------- 선호팀 제출 ---------- */
-function renderWishes(){
- const attending = attendingPlayers(teamsDate);
- const ownerSel = $("wishOwner");
+/* ---------- 선호팀 제출 (완전 비밀: 로그인한 본인 것만 표시·수정, 타인·운영진 열람 불가) ---------- */
+function renderMyWishStatus(me, saved, attending){
+ const el = $("wishMyStatus");
+ if(!el) return;
+ if(!me){
+  el.innerHTML = `<div class="empty small-empty">로그인하면 내 선호팀 제출 현황이 표시됩니다.</div>`;
+  return;
+ }
+ const pref = (saved && Array.isArray(saved.preferred)) ? saved.preferred.filter(id => id !== me.id) : [];
+ const names = pref.map(id => {
+  const p = (attending || []).find(x => x && x.id === id) || playerById(id);
+  return p ? `${p.name}${p.isGuest ? "(게스트)" : ""}` : null;
+ }).filter(Boolean);
+ const stateTxt = names.length ? names.map(escapeHTML).join(", ") : (saved ? "선호 없음(제출됨)" : "아직 제출하지 않았습니다");
+ el.innerHTML = `<div class="item"><b>${escapeHTML(me.name)}</b> → <span class="muted">${stateTxt}</span></div>
+  <div class="muted" style="margin-top:6px">내 선호는 나만 볼 수 있고, 팀 자동 편성에만 반영됩니다.</div>`;
+}
 
- if(!attending.length){
-  ownerSel.innerHTML = `<option value="">참석 확정자 없음</option>`;
-  $("wishChoices").innerHTML = `<div class="empty">해당 날짜에 참석 확정된 회원이나 게스트가 없습니다.<br>출석 탭에서 ‘참석’을 체크·저장하거나 게스트를 추가한 뒤 제출할 수 있습니다.</div>`;
+function renderWishes(){
+ const me = myIdentityMember();
+ const attending = attendingPlayers(teamsDate);
+ wishOwnerId = me ? me.id : "";
+
+ if(!me){
+  $("wishChoices").innerHTML = `<div class="empty">🔐 로그인 후 본인의 선호팀을 제출할 수 있습니다.<br>홈 화면의 로그인 카드에서 이름과 4자리 비밀번호로 로그인하세요.</div>`;
   $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명)";
-  $("wishList").innerHTML = `<div class="empty">제출된 선호가 없습니다.</div>`;
+  renderMyWishStatus(null, null, attending);
   return;
  }
 
- if(!attending.some(m => m.id === wishOwnerId)) wishOwnerId = pickPreferredId(attending, "") || attending[0].id;
+ if(!attending.some(m => m.id === me.id)){
+  $("wishChoices").innerHTML = `<div class="empty">${escapeHTML(formatDateKo(teamsDate))}에 참석 확정된 회원만 선호팀을 제출할 수 있습니다.<br>출석 탭에서 ‘참석’을 저장한 뒤 다시 시도해 주세요.</div>`;
+  $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명)";
+  const mineSaved = (data.wishes || []).find(w => w && w.memberId === me.id) || null;
+  renderMyWishStatus(me, mineSaved, attending);
+  return;
+ }
 
- ownerSel.innerHTML = attending.map(m =>
-  `<option value="${escapeHTML(m.id)}" ${m.id === wishOwnerId ? "selected" : ""}>${escapeHTML(m.name)}${m.isGuest ? " · 게스트" : ""}</option>`
- ).join("");
-
- const saved = (data.wishes || []).find(w => w && w.memberId === wishOwnerId);
- const savedPref = (saved && Array.isArray(saved.preferred)) ? saved.preferred.filter(id => id !== wishOwnerId) : [];
- const choices = attending.filter(m => m.id !== wishOwnerId);
+ const saved = (data.wishes || []).find(w => w && w.memberId === me.id);
+ const savedPref = (saved && Array.isArray(saved.preferred)) ? saved.preferred.filter(id => id !== me.id) : [];
+ const choices = attending.filter(m => m.id !== me.id);
 
  $("wishChoices").innerHTML = choices.length
   ? choices.map(m => `<label class="wish-row">
@@ -3800,37 +4538,31 @@ function renderWishes(){
 
  const checkedCount = savedPref.filter(id => choices.some(c => c.id === id)).length;
  $("wishCountLabel").innerHTML = `선호 팀원 선택 (최대 3명) · <b class="orange">${checkedCount}/3</b>`;
-
- const wishList = (data.wishes || []).filter(w => w && w.memberId && attending.some(m => m.id === w.memberId));
- $("wishList").innerHTML = wishList.length
-  ? wishList.map(w => {
-     const owner = attending.find(m => m.id === w.memberId);
-     const names = (Array.isArray(w.preferred) ? w.preferred : [])
-      .map(id => { const mm = attending.find(x => x.id === id); return mm ? `${mm.name}${mm.isGuest ? "(게스트)" : ""}` : null; })
-      .filter(Boolean);
-     return `<div class="item"><b>${escapeHTML(owner ? owner.name : "-")}</b>${owner && owner.isGuest ? ` <span class="badge guest">게스트</span>` : ""} → <span class="muted">${names.length ? names.map(escapeHTML).join(", ") : "선호 없음"}</span></div>`;
-    }).join("")
-  : `<div class="empty">제출된 선호가 없습니다.</div>`;
+ renderMyWishStatus(me, saved, attending);
 }
 
 async function saveWish(){
- const ownerId = wishOwnerId || $("wishOwner").value;
- if(!ownerId) return alert("참석 확정자를 선택하세요.");
- const ownerIsGuest = guestsFor(teamsDate).some(g => g.id === ownerId);
- if(!ownerIsGuest && attendanceStatus(teamsDate, ownerId) !== "attending") return alert("참석 확정자만 선호팀을 제출할 수 있습니다.");
-
- const checked = [...$("wishChoices").querySelectorAll(".wishCheck:checked")].map(x => x.value);
+ const me = myIdentityMember();
+ if(!me) return alert("로그인 후 내 선호팀을 제출할 수 있어요.");
+ if(attendanceStatus(teamsDate, me.id) !== "attending") return alert("참석 확정자만 선호팀을 제출할 수 있습니다.");
+ const choicesEl = $("wishChoices");
+ const checked = choicesEl ? [...choicesEl.querySelectorAll(".wishCheck:checked")].map(x => x.value) : [];
  if(checked.length > 3) return alert("선호 팀원은 최대 3명까지 선택할 수 있습니다.");
- const preferred = checked.slice(0, 3);
+ const preferred = checked.slice(0, 3).filter(id => id !== me.id);
 
  let ok = false;
  await change(d => {
   if(!Array.isArray(d.wishes)) d.wishes = [];
-  d.wishes = d.wishes.filter(w => w && w.memberId !== ownerId);
-  d.wishes.push({ memberId:ownerId, preferred });
+  if(!d.members.some(x => x && x.id === me.id)) throw new Error("내 회원 정보를 찾을 수 없습니다. 다시 로그인해 주세요.");
+  d.wishes = d.wishes.filter(w => w && w.memberId !== me.id);
+  d.wishes.push({ memberId:me.id, preferred, updatedAt:new Date().toISOString() });
   ok = true;
  });
- if(ok) toast("선호팀 제출 완료");
+ if(ok){
+  toast("선호팀 제출 완료 · 내 선호는 비공개로 유지됩니다");
+  renderWishes();
+  renderMyNameBars();
+ }
 }
 
 /* =========================================================
@@ -3945,6 +4677,7 @@ function renderMatches(){
   return;
  }
 
+ const canManageMatch = !adminUIHidden();
  list.innerHTML = matches.map(m => {
   const recs = (data.records || []).filter(r => r && r.matchId === m.id);
   const goalMap = {}, assistMap = {}, recordMoms = [];
@@ -3974,6 +4707,7 @@ function renderMatches(){
     <div>
      <div class="match-title">${escapeHTML(m.title || "경기")}</div>
      <div class="muted">${escapeHTML(formatDateKo(m.date))}${m.time ? " " + escapeHTML(m.time) : ""}${m.place ? " · " + escapeHTML(m.place) : ""}</div>
+     ${normalizeDeadline(m.deadline) ? `<div style="margin-top:4px"><span class="deadline-chip ${isDeadlinePassed(m.deadline) ? "" : "open"}">⏰ 투표 마감 ${escapeHTML(formatDeadlineKo(m.deadline))}${isDeadlinePassed(m.deadline) ? " · 마감됨" : ""}</span></div>` : ""}
     </div>
     <div class="match-top-right">
      <div class="score-pill scrimmage">${scoreDisplayHTML}</div>
@@ -4052,10 +4786,10 @@ function renderMatches(){
      <button class="secondary small" data-act="cancelMatchScore">취소</button>
     </div>
    </div>` : ""}
-   <div class="row match-actions">
+   ${canManageMatch ? `<div class="row match-actions">
     <button class="secondary small" data-act="editMatchScore" data-id="${escapeHTML(m.id)}">${editing ? "결과 수정 중" : "결과 입력"}</button>
     <button class="danger small" data-act="deleteMatch" data-id="${escapeHTML(m.id)}">삭제</button>
-   </div>
+   </div>` : ""}
    <button class="report-btn" data-act="matchReport" data-id="${escapeHTML(m.id)}">📷 결과 리포트 이미지</button>
   </div>`;
  }).join("");
@@ -4447,10 +5181,13 @@ function feedbackGroupHTML(groups, emptyText){
 }
 
 async function addMatch(){
+ if(!requireAdmin("addMatch")) return;
  const date = $("matchDate").value;
  const title = $("matchTitle").value.trim() || DEFAULT_TITLE;
  const time = $("matchTime").value.trim() || DEFAULT_TIME;
  const place = $("matchPlace").value.trim();
+ const dlEl = $("matchDeadline");
+ const deadline = normalizeDeadline(dlEl ? dlEl.value : "");
  if(!date) return alert("날짜를 입력하세요.");
 
  const readNum = id => { const el = $(id); if(!el || String(el.value).trim() === "") return null; const n = Number(el.value); return (Number.isFinite(n) && n >= 0) ? Math.floor(n) : null; };
@@ -4461,23 +5198,28 @@ async function addMatch(){
   if(c !== null) teamScores.C = c;
  }
  const score = teamScores ? formatScrimmageScore(teamScores) : "";
+ const actor = currentActor();
 
  let ok = false;
  await change(d => {
   if(!Array.isArray(d.matches)) d.matches = [];
   const rec = { id:uid(), date, time, title, place, score };
   if(teamScores) rec.teamScores = teamScores;
+  if(deadline) rec.deadline = deadline;
   d.matches.push(rec);
+  pushAudit(d, "match_add", `${date} ${time} · ${title}${deadline ? " · 마감 " + formatDeadlineKo(deadline) : ""}`, actor);
   ok = true;
  });
  if(ok){
   $("matchTitle").value = "";
   ["matchScoreA","matchScoreB","matchScoreC"].forEach(id => { const el = $(id); if(el) el.value = ""; });
+  if(dlEl) dlEl.value = "";
   toast(teamScores ? "경기가 등록되었습니다 · 자체전 스코어 저장" : "경기가 등록되었습니다.");
  }
 }
 
 function editMatchScore(id){
+ if(!requireAdmin("editMatchScore", id)) return;
  const m = matchById(id);
  if(!m) return;
  scoreEditId = (scoreEditId === id) ? "" : id;
@@ -4487,6 +5229,7 @@ function editMatchScore(id){
 /* 자체전 팀별 스코어 저장: { A:6, B:4 } 또는 3팀 { A:6, B:4, C:2 }.
    기존 match.score 문자열은 새 표기로 갱신하되, 다른 필드는 그대로 보존한다. */
 async function saveMatchScore(id, scores){
+ if(!requireAdmin("saveMatchScore", id)) return;
  const m = matchById(id);
  if(!m) return alert("경기를 찾을 수 없습니다.");
  const src = scores || {};
@@ -4522,6 +5265,7 @@ async function saveMatchScoreFromUI(id){
 }
 
 async function addOfficialRecord(){
+ if(!requireAdmin("addOfficialRecord")) return;
  const memberId = $("officialMember").value;
  const matchId = $("officialMatch").value;
  const goals = Math.max(0, Math.floor(Number($("officialGoals").value) || 0));
@@ -4529,11 +5273,13 @@ async function addOfficialRecord(){
  const mom = $("officialMom").checked;
  if(!memberId || !matchId) return alert("회원과 경기를 선택하세요.");
  if(!goals && !assists && !mom) return alert("득점·도움·MOM 중 하나 이상 입력하세요.");
+ const actor = currentActor();
 
  let ok = false;
  await change(d => {
   if(!Array.isArray(d.records)) d.records = [];
   d.records.push({ id:uid(), memberId, matchId, goals, assists, mom, mvp:mom });
+  pushAudit(d, "record_add", `공식 기록: ${memberName(memberId)} · ${matchLabel(matchId)} · ⚽${goals} 🅰${assists}${mom ? " 🏆MOM" : ""}`, actor);
   ok = true;
  });
  if(ok){
@@ -4579,6 +5325,7 @@ async function approveSubmission(id){
  const msg = `${memberName(s.memberId)} · ⚽ ${Number(s.goals) || 0} · 🅰 ${Number(s.assists) || 0}${isMomRecord(s) ? " · 🏆 MOM" : ""}\n이 제보를 승인하여 공식 기록에 반영할까요?`;
  if(!confirm(msg)) return;
 
+ const actor = currentActor();
  let ok = false;
  await change(d => {
   const t = (d.submissions || []).find(x => x && x.id === id);
@@ -4595,6 +5342,7 @@ async function approveSubmission(id){
   t.status = "approved";
   t.approvedAt = new Date().toISOString();
   t.recordId = recordId;
+  pushAudit(d, "submission_approve", `제보 승인: ${memberName(t.memberId)} · ⚽${Number(t.goals) || 0} 🅰${Number(t.assists) || 0}${mom ? " 🏆MOM" : ""} · ${matchLabel(t.matchId)}`, actor);
   ok = true;
  });
  if(ok) toast("승인 완료 · 공식 기록에 반영되었습니다.");
@@ -4606,12 +5354,14 @@ async function rejectSubmission(id){
  if(!s || s.status !== "pending") return alert("이미 처리된 제보입니다.");
  if(!confirm("이 제보를 반려하시겠습니까?")) return;
 
+ const actor = currentActor();
  let ok = false;
  await change(d => {
   const t = (d.submissions || []).find(x => x && x.id === id);
   if(!t || t.status !== "pending") throw new Error("이미 처리된 제보입니다.");
   t.status = "rejected";
   t.rejectedAt = new Date().toISOString();
+  pushAudit(d, "submission_reject", `제보 반려: ${memberName(t.memberId)} · ${matchLabel(t.matchId)}`, actor);
   ok = true;
  });
  if(ok) toast("제보를 반려했습니다.");
@@ -4626,6 +5376,7 @@ function renderReports(){
 
  $("pendingCount").textContent = String(pending.length);
 
+ const canApprove = !adminUIHidden();
  $("pendingList").innerHTML = pending.length
   ? pending.map(s => `<div class="report-card">
      <div class="report-head">
@@ -4635,10 +5386,10 @@ function renderReports(){
      <div class="muted">${escapeHTML(matchLabel(s.matchId))}</div>
      <div class="report-stats">⚽ ${Number(s.goals) || 0}골 · 🅰 ${Number(s.assists) || 0}도움${isMomRecord(s) ? " · 🏆 MOM" : ""}</div>
      ${s.note ? `<div class="report-note">“${escapeHTML(s.note)}”</div>` : ""}
-     <div class="row tight">
+     ${canApprove ? `<div class="row tight">
       <button class="primary small" data-act="approveSubmission" data-id="${escapeHTML(s.id)}">승인</button>
       <button class="danger small" data-act="rejectSubmission" data-id="${escapeHTML(s.id)}">반려</button>
-     </div>
+     </div>` : `<div class="muted">🔒 회장·총무만 승인·반려할 수 있습니다.</div>`}
     </div>`).join("")
   : `<div class="empty">확인 대기 중인 제보가 없습니다.</div>`;
 
@@ -4981,6 +5732,63 @@ function renderRanking(){
 }
 
 /* =========================================================
+   📋 관리자 작업 이력 (auditLogs)
+   ========================================================= */
+const AUDIT_ACTION_LABELS = {
+ admin_claim:"초기 운영진 지정",
+ member_add:"회원 등록", member_edit:"회원 이름 수정", member_role:"회원 역할 변경", member_delete:"회원 삭제",
+ match_add:"경기 등록", match_edit:"경기 수정", match_delete:"경기 삭제",
+ notice_save:"공지 등록·수정", notice_clear:"공지 삭제",
+ dues_annual_fee:"연 회비 금액 변경", dues_annual_paid:"연회비 납부 변경", dues_annual_detail:"연회비 금액·메모",
+ dues_court_settings:"구장비 정산 설정", dues_court_paid:"구장비 납부 변경",
+ ledger_add:"장부 추가", ledger_edit:"장부 수정", ledger_delete:"장부 삭제",
+ submission_approve:"제보 승인", submission_reject:"제보 반려",
+ record_add:"공식 기록 추가"
+};
+function auditActionLabel(action){ return AUDIT_ACTION_LABELS[action] || action || "작업"; }
+function actorRoleLabel(role){
+ const r = String(role || "");
+ if(r === "president") return "회장";
+ if(r === "treasurer") return "총무";
+ if(r === "admin") return "관리자 PIN";
+ return "일반회원";
+}
+function formatAuditTime(at){
+ const d = new Date(String(at || ""));
+ if(isNaN(d.getTime())) return String(at || "-");
+ const p = n => String(n).padStart(2, "0");
+ return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function renderAuditLogs(){
+ const card = $("auditLogCard");
+ if(!card) return;
+ const listEl = $("auditLogList");
+ const countEl = $("auditLogCount");
+ const show = isAdmin();
+ card.classList.toggle("hidden", !show);
+ if(!show){
+  if(listEl) listEl.innerHTML = "";
+  if(countEl) countEl.textContent = "0";
+  return;
+ }
+ const logs = (data.auditLogs || []).slice().sort((a,b) =>
+  String(b.at || "").localeCompare(String(a.at || "")) || String(b.id || "").localeCompare(String(a.id || ""))
+ );
+ if(countEl) countEl.textContent = String(logs.length);
+ if(!listEl) return;
+ listEl.innerHTML = logs.length
+  ? logs.slice(0, 100).map(l => `<div class="audit-item">
+     <div class="audit-top">
+      <span class="audit-action">${escapeHTML(auditActionLabel(l.action))}</span>
+      <span class="audit-meta">${escapeHTML(formatAuditTime(l.at))}</span>
+     </div>
+     <div class="audit-detail">${escapeHTML(l.detail || "")}</div>
+     <div class="audit-meta">${escapeHTML(l.actorName || "알 수 없음")} · ${escapeHTML(actorRoleLabel(l.actorRole))}${l.actorId ? ` (${escapeHTML(l.actorId)})` : ""}</div>
+    </div>`).join("")
+  : `<div class="empty small-empty">아직 관리자 작업 이력이 없습니다.</div>`;
+}
+
+/* =========================================================
    DUES (회비 관리: 연 회비 · 구장비·게스트 정산 · 팀 공금 장부)
    ========================================================= */
 function formatWon(n){
@@ -5052,6 +5860,120 @@ function ledgerBalance(ledger){
   if(e.type === "expense") expense += amt; else income += amt;
  });
  return { income, expense, balance:income - expense };
+}
+
+/* ---------- 장부 항목 요약 · 수정/삭제 이력 · 월별/연간 집계 ---------- */
+function ledgerEntrySummary(e){
+ if(!e) return "";
+ const sign = e.type === "expense" ? "지출" : "수입";
+ return `${e.date || "-"} · ${sign} · ${e.category || ""} · ${e.title || ""} · ${formatWon(e.amount)}${e.memo ? " · " + e.memo : ""}`;
+}
+function ledgerChangeSummary(before, after){
+ if(!before && after) return `추가: ${ledgerEntrySummary(after)}`;
+ if(before && !after) return `삭제: ${ledgerEntrySummary(before)}`;
+ const diffs = [];
+ const typeLabel = t => (t === "expense" ? "지출" : "수입");
+ if(String(before.date || "") !== String(after.date || "")) diffs.push(`날짜 ${before.date || "-"}→${after.date || "-"}`);
+ if(String(before.type || "") !== String(after.type || "")) diffs.push(`구분 ${typeLabel(before.type)}→${typeLabel(after.type)}`);
+ if(String(before.category || "") !== String(after.category || "")) diffs.push(`카테고리 ${before.category || "-"}→${after.category || "-"}`);
+ if(String(before.title || "") !== String(after.title || "")) diffs.push(`이름 ${before.title || "-"}→${after.title || "-"}`);
+ if(Math.floor(Number(before.amount) || 0) !== Math.floor(Number(after.amount) || 0)) diffs.push(`금액 ${formatWon(before.amount)}→${formatWon(after.amount)}`);
+ if(String(before.memo || "") !== String(after.memo || "")) diffs.push(`메모 ${before.memo || "없음"}→${after.memo || "없음"}`);
+ return diffs.length ? diffs.join(", ") : "변경 없음";
+}
+function recordLedgerHistory(d, action, entryId, before, after, summary, actorOverride){
+ if(!d.dues || typeof d.dues !== "object" || Array.isArray(d.dues)) d.dues = defaultDues();
+ if(!Array.isArray(d.dues.ledgerHistory)) d.dues.ledgerHistory = [];
+ const actor = actorOverride || currentActor();
+ const rec = {
+  id:uid(),
+  at:new Date().toISOString(),
+  actorId:String(actor.actorId || ""),
+  actorName:String(actor.actorName || ""),
+  actorRole:String(actor.actorRole || "member"),
+  action:(action === "delete" || action === "add") ? action : "edit",
+  entryId:String(entryId || ""),
+  before:before ? { ...before } : null,
+  after:after ? { ...after } : null,
+  summary:String(summary || "")
+ };
+ d.dues.ledgerHistory.push(rec);
+ if(d.dues.ledgerHistory.length > LEDGER_HISTORY_MAX) d.dues.ledgerHistory = d.dues.ledgerHistory.slice(-LEDGER_HISTORY_MAX);
+ return rec;
+}
+/* 월별 수입·지출 집계: [{ month:"YYYY-MM", income, expense, net }] (최신월 우선) */
+function ledgerMonthlySummary(ledger){
+ const arr = Array.isArray(ledger) ? ledger : (duesData().ledger || []);
+ const map = {};
+ arr.forEach(e => {
+  if(!e) return;
+  const date = String(e.date || "");
+  const key = /^\d{4}-\d{2}/.test(date) ? date.slice(0, 7) : "미지정";
+  if(!map[key]) map[key] = { month:key, income:0, expense:0, net:0 };
+  const amt = Math.max(0, Math.floor(Number(e.amount) || 0));
+  if(e.type === "expense") map[key].expense += amt; else map[key].income += amt;
+ });
+ return Object.keys(map).map(k => {
+  const x = map[k];
+  x.net = x.income - x.expense;
+  return x;
+ }).sort((a,b) => String(b.month).localeCompare(String(a.month)));
+}
+/* 연간 회계 현황: [{ year, income, expense, net, annualIncome, totalIncome, netTotal }] (최신연도 우선) */
+function ledgerYearlySummary(ledger){
+ const arr = Array.isArray(ledger) ? ledger : (duesData().ledger || []);
+ const map = {};
+ const ensure = y => { if(!map[y]) map[y] = { year:y, income:0, expense:0, net:0, annualIncome:0, totalIncome:0, netTotal:0 }; return map[y]; };
+ arr.forEach(e => {
+  if(!e) return;
+  const m = String(e.date || "").match(/^(\d{4})/);
+  const key = m ? m[1] : "미지정";
+  const rec = ensure(key);
+  const amt = Math.max(0, Math.floor(Number(e.amount) || 0));
+  if(e.type === "expense") rec.expense += amt; else rec.income += amt;
+ });
+ const ap = duesData().annualPaid || {};
+ Object.keys(ap).forEach(y => {
+  const bucket = ap[y];
+  if(!bucket || typeof bucket !== "object" || Array.isArray(bucket)) return;
+  let sum = 0;
+  Object.keys(bucket).forEach(id => {
+   const r = bucket[id];
+   if(r && r.paid) sum += Math.max(0, Math.floor(Number(r.amount) || 0));
+  });
+  if(sum > 0 || map[y]) ensure(y).annualIncome = sum;
+ });
+ return Object.keys(map).map(k => {
+  const x = map[k];
+  x.net = x.income - x.expense;
+  x.totalIncome = x.income + x.annualIncome;
+  x.netTotal = x.totalIncome - x.expense;
+  return x;
+ }).sort((a,b) => String(b.year).localeCompare(String(a.year)));
+}
+function ledgerEditFormHTML(e){
+ const type = e.type === "expense" ? "expense" : "income";
+ const cat = String(e.category || "").trim() || defaultLedgerCategory(type);
+ const opt = (list, label) => `<optgroup label="${label}">${list.map(c => `<option value="${escapeHTML(c)}" ${c === cat ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</optgroup>`;
+ const id = escapeHTML(e.id);
+ return `<div class="ledger-edit" data-edit-id="${id}">
+   <div class="row">
+    <div><label class="label">날짜</label><input type="date" id="ledgerEditDate_${id}" value="${escapeHTML(e.date || "")}"></div>
+    <div><label class="label">구분</label><select id="ledgerEditType_${id}"><option value="income" ${type === "income" ? "selected" : ""}>수입</option><option value="expense" ${type === "expense" ? "selected" : ""}>지출</option></select></div>
+   </div>
+   <label class="label">카테고리</label>
+   <select id="ledgerEditCategory_${id}">${opt(LEDGER_INCOME_CATEGORIES, "수입")}${opt(LEDGER_EXPENSE_CATEGORIES, "지출")}</select>
+   <label class="label">항목 이름</label>
+   <input id="ledgerEditTitle_${id}" value="${escapeHTML(e.title || "")}" maxlength="40">
+   <div class="row">
+    <div><label class="label">금액</label><input type="number" min="0" inputmode="numeric" id="ledgerEditAmount_${id}" value="${Math.floor(Number(e.amount) || 0)}"></div>
+    <div><label class="label">메모 (선택)</label><input id="ledgerEditMemo_${id}" value="${escapeHTML(e.memo || "")}" maxlength="60"></div>
+   </div>
+   <div class="row tight">
+    <button class="primary small" data-act="saveLedgerEdit" data-id="${id}">저장</button>
+    <button class="secondary small" data-act="cancelLedgerEdit">취소</button>
+   </div>
+  </div>`;
 }
 
 /* 팀 공금 잔액 = 연회비 입금(전체 연도) + 기타 수입(장부) − 지출(장부) */
@@ -5208,13 +6130,16 @@ async function toggleAnnualPaid(memberId){
  if(!requireAdmin("toggleAnnualPaid", memberId)) return;
  const year = currentDuesYear();
  if(!memberById(memberId)) return;
- let ok = false, nowPaid = false;
+ const actor = currentActor();
+ let ok = false, nowPaid = false, whoName = memberName(memberId);
  await change(d => {
   if(!d.dues.annualPaid || typeof d.dues.annualPaid !== "object" || Array.isArray(d.dues.annualPaid)) d.dues.annualPaid = {};
   if(!d.dues.annualPaid[year] || typeof d.dues.annualPaid[year] !== "object") d.dues.annualPaid[year] = {};
   const bucket = d.dues.annualPaid[year];
   const cur = bucket[memberId];
   const fee = Math.max(0, Math.floor(Number(d.dues.annualFee) || 0));
+  const who = (d.members || []).find(x => x && x.id === memberId);
+  if(who) whoName = who.name;
   if(cur && cur.paid){
    const amt = Math.max(0, Math.floor(Number(cur.amount) || 0));
    const note = String(cur.note || "");
@@ -5227,6 +6152,7 @@ async function toggleAnnualPaid(memberId){
    nowPaid = true;
   }
   if(!Object.keys(bucket).length) delete d.dues.annualPaid[year];
+  pushAudit(d, "dues_annual_paid", `${whoName} · ${year}년 연회비 ${nowPaid ? "납부 완료" : "미납으로 변경"}`, actor);
   ok = true;
  });
  if(ok) toast(nowPaid ? `${memberName(memberId)} 연회비 납부 완료` : `${memberName(memberId)} 연회비 미납으로 변경`);
@@ -5239,8 +6165,15 @@ async function saveAnnualFee(){
  if(raw === "") return alert("연 회비 금액을 입력하세요.");
  const fee = Math.floor(Number(raw));
  if(!Number.isFinite(fee) || fee < 0) return alert("연 회비는 0 이상의 숫자로 입력하세요.");
+ const beforeFee = Math.max(0, Math.floor(Number(duesData().annualFee) || 0));
+ const actor = currentActor();
  let ok = false;
- await change(d => { d.dues.annualFee = fee; ok = true; });
+ await change(d => {
+  const prev = Math.max(0, Math.floor(Number(d.dues.annualFee) || 0));
+  d.dues.annualFee = fee;
+  pushAudit(d, "dues_annual_fee", `기본 연 회비 ${formatWon(prev)} → ${formatWon(fee)}`, actor);
+  ok = true;
+ });
  if(ok) toast(`기본 연 회비가 ${formatWon(fee)}로 저장되었습니다.`);
 }
 
@@ -5261,6 +6194,8 @@ async function saveAnnualDetail(memberId){
  const amount = rawAmt === "" ? feeDefault : Math.floor(Number(rawAmt));
  if(!Number.isFinite(amount) || amount < 0) return alert("연회비 금액은 0 이상의 숫자로 입력하세요.");
  const note = noteEl ? noteEl.value.trim() : "";
+ const actor = currentActor();
+ let whoName = memberName(memberId);
  let ok = false;
  await change(d => {
   if(!d.dues.annualPaid || typeof d.dues.annualPaid !== "object" || Array.isArray(d.dues.annualPaid)) d.dues.annualPaid = {};
@@ -5268,9 +6203,12 @@ async function saveAnnualDetail(memberId){
   const bucket = d.dues.annualPaid[year];
   const cur = bucket[memberId];
   const paid = cur ? !!cur.paid : false;
+  const who = (d.members || []).find(x => x && x.id === memberId);
+  if(who) whoName = who.name;
   if(!paid && amount === feeDefault && !note) delete bucket[memberId];
   else bucket[memberId] = { paid, amount, note };
   if(!Object.keys(bucket).length) delete d.dues.annualPaid[year];
+  pushAudit(d, "dues_annual_detail", `${whoName} · ${year}년 · ${formatWon(amount)}${note ? " · " + note : ""}`, actor);
   ok = true;
  });
  if(ok){
@@ -5290,10 +6228,11 @@ function ensureCourtDraft(){
 }
 
 async function saveCourtSettings(silent){
- /* 자동 저장(입력 변경)도 총무 인증이 필요하다 */
- if(!adminUnlocked && !requireAdmin("saveCourtSettings")) return;
+ /* 자동 저장(입력 변경)도 권한 확인 필요 */
+ if(!requireAdmin("saveCourtSettings")) return;
  const date = duesCourtDate || nearestUpcomingDate() || today();
  const draft = ensureCourtDraft();
+ const actor = currentActor();
  let ok = false;
  await change(d => {
   if(!d.dues.courtSettlements || typeof d.dues.courtSettlements !== "object") d.dues.courtSettlements = {};
@@ -5302,6 +6241,7 @@ async function saveCourtSettings(silent){
   s.totalFee = Math.max(0, Math.floor(Number(draft.totalFee) || 0));
   s.includeGuests = !!draft.includeGuests;
   if(!s.paid || typeof s.paid !== "object") s.paid = {};
+  pushAudit(d, "dues_court_settings", `${date} 구장비 정산 설정: ${formatWon(s.totalFee)} · 게스트 ${s.includeGuests ? "포함" : "제외"}`, actor);
   ok = true;
  });
  if(ok && !silent) toast("구장비 정산 금액이 저장되었습니다.");
@@ -5311,6 +6251,7 @@ async function toggleCourtPaid(playerId){
  if(!requireAdmin("toggleCourtPaid", playerId)) return;
  const date = duesCourtDate || nearestUpcomingDate() || today();
  const draft = ensureCourtDraft();
+ const actor = currentActor();
  let ok = false, nowPaid = false;
  await change(d => {
   if(!d.dues.courtSettlements || typeof d.dues.courtSettlements !== "object") d.dues.courtSettlements = {};
@@ -5326,6 +6267,7 @@ async function toggleCourtPaid(playerId){
    s.paid[playerId] = true;
    nowPaid = true;
   }
+  pushAudit(d, "dues_court_paid", `${date} 구장비 ${memberName(playerId)} ${nowPaid ? "납부 완료" : "미납으로 변경"}`, actor);
   ok = true;
  });
  if(ok) toast(nowPaid ? "납부 완료로 표시했습니다." : "미납으로 변경했습니다.");
@@ -5349,11 +6291,16 @@ async function addLedgerEntry(){
  const memo = $("ledgerMemo") ? $("ledgerMemo").value.trim() : "";
  if(!title) return alert("항목 이름을 입력하세요.");
  if(rawAmount === "" || !Number.isFinite(amount) || amount <= 0) return alert("금액을 1원 이상의 숫자로 입력하세요.");
+ const actor = currentActor();
 
  let ok = false;
  await change(d => {
   if(!Array.isArray(d.dues.ledger)) d.dues.ledger = [];
-  d.dues.ledger.push({ id:uid(), date, type, category, title, amount, memo });
+  const entry = { id:uid(), date, type, category, title, amount, memo };
+  d.dues.ledger.push(entry);
+  const summary = ledgerChangeSummary(null, entry);
+  recordLedgerHistory(d, "add", entry.id, null, entry, summary, actor);
+  pushAudit(d, "ledger_add", summary, actor);
   ok = true;
  });
  if(ok){
@@ -5375,15 +6322,82 @@ function setLedgerCategory(category, type){
  renderDuesLedger();
 }
 
+function editLedgerEntry(id){
+ if(!requireAdmin("editLedgerEntry", id)) return;
+ ledgerEditId = ledgerEditId === id ? "" : id;
+ renderDuesLedger();
+}
+
+function cancelLedgerEdit(){
+ ledgerEditId = "";
+ renderDuesLedger();
+}
+
+async function saveLedgerEdit(id){
+ if(!requireAdmin("saveLedgerEdit", id)) return;
+ const entry = (duesData().ledger || []).find(e => e && e.id === id);
+ if(!entry) return alert("장부 항목을 찾을 수 없습니다.");
+ const valOf = (idKey, fallback) => {
+  const el = $(idKey);
+  const v = el && el.value !== undefined ? String(el.value).trim() : "";
+  return v === "" ? fallback : v;
+ };
+ const date = valOf("ledgerEditDate_" + id, entry.date || today());
+ const rawType = valOf("ledgerEditType_" + id, entry.type === "expense" ? "expense" : "income");
+ const type = rawType === "expense" ? "expense" : "income";
+ let category = valOf("ledgerEditCategory_" + id, entry.category || "");
+ if(!ledgerCategoriesForType(type).includes(category)) category = defaultLedgerCategory(type);
+ const title = valOf("ledgerEditTitle_" + id, "");
+ const rawAmount = valOf("ledgerEditAmount_" + id, "");
+ const amount = Math.floor(Number(rawAmount));
+ const memo = valOf("ledgerEditMemo_" + id, "");
+ if(!title) return alert("항목 이름을 입력하세요.");
+ if(rawAmount === "" || !Number.isFinite(amount) || amount <= 0) return alert("금액을 1원 이상의 숫자로 입력하세요.");
+ const actor = currentActor();
+
+ let ok = false;
+ let summary = "";
+ await change(d => {
+  if(!Array.isArray(d.dues.ledger)) d.dues.ledger = [];
+  const t = d.dues.ledger.find(e => e && e.id === id);
+  if(!t) throw new Error("장부 항목을 찾을 수 없습니다.");
+  const before = { id:t.id, date:t.date, type:t.type, category:t.category, title:t.title, amount:t.amount, memo:t.memo };
+  t.date = date; t.type = type; t.category = category; t.title = title; t.amount = amount; t.memo = memo;
+  const after = { id:t.id, date:t.date, type:t.type, category:t.category, title:t.title, amount:t.amount, memo:t.memo };
+  summary = ledgerChangeSummary(before, after);
+  recordLedgerHistory(d, "edit", id, before, after, summary, actor);
+  pushAudit(d, "ledger_edit", summary, actor);
+  ok = true;
+ });
+ if(ok){
+  ledgerEditId = "";
+  renderDuesLedger();
+  toast("장부 항목이 수정되었습니다.");
+ }
+ return ok;
+}
+
 async function deleteLedgerEntry(id){
  if(!requireAdmin("deleteLedgerEntry", id)) return;
  if(!confirm("이 장부 항목을 삭제하시겠습니까?")) return;
+ const actor = currentActor();
  let ok = false;
  await change(d => {
+  const target = (d.dues.ledger || []).find(e => e && e.id === id) || null;
+  const before = target ? { id:target.id, date:target.date, type:target.type, category:target.category, title:target.title, amount:target.amount, memo:target.memo } : null;
   d.dues.ledger = (d.dues.ledger || []).filter(e => e && e.id !== id);
+  const summary = ledgerChangeSummary(before, null);
+  if(before){
+   recordLedgerHistory(d, "delete", id, before, null, summary, actor);
+   pushAudit(d, "ledger_delete", summary, actor);
+  }
   ok = true;
  });
- if(ok) toast("장부 항목이 삭제되었습니다.");
+ if(ok){
+  if(ledgerEditId === id) ledgerEditId = "";
+  renderDuesLedger();
+  toast("장부 항목이 삭제되었습니다.");
+ }
 }
 
 /* ---------- 회비 관리 렌더 ---------- */
@@ -5391,6 +6405,7 @@ function renderDuesAnnual(){
  const year = currentDuesYear();
  const stats = annualPaidStats(year);
  const fee = stats.fee;
+ const canAdminUI = !adminUIHidden();
  const badge = $("duesPaidBadge");
  if(badge) badge.textContent = `${stats.paidCount} / ${stats.total}`;
 
@@ -5427,7 +6442,7 @@ function renderDuesAnnual(){
   const paid = rec.paid;
   const raw = bucket[m.id];
   const custom = !!(raw && (Math.floor(Number(raw.amount) || 0) !== fee || raw.note));
-  const editing = editingAnnualId === m.id;
+  const editing = editingAnnualId === m.id && canAdminUI;
   const statusLine = paid
    ? `✅ ${escapeHTML(formatWon(rec.amount))} 납부${rec.note ? " · " + escapeHTML(rec.note) : ""}`
    : `미납${rec.amount !== fee ? ` · 예정 ${escapeHTML(formatWon(rec.amount))}` : ""}${rec.note ? " · " + escapeHTML(rec.note) : ""}`;
@@ -5437,8 +6452,10 @@ function renderDuesAnnual(){
      <div class="muted">${statusLine}</div>
     </div>
     <div class="due-row-actions">
-     <button class="due-toggle ${paid ? "paid" : "unpaid"}" data-act="toggleAnnualPaid" data-id="${escapeHTML(m.id)}">${paid ? "✅ 납부 완료" : "미납"}</button>
-     <button class="secondary small" data-act="editAnnualDetail" data-id="${escapeHTML(m.id)}">${editing ? "닫기" : "금액·메모"}</button>
+     ${canAdminUI
+      ? `<button class="due-toggle ${paid ? "paid" : "unpaid"}" data-act="toggleAnnualPaid" data-id="${escapeHTML(m.id)}">${paid ? "✅ 납부 완료" : "미납"}</button>
+     <button class="secondary small" data-act="editAnnualDetail" data-id="${escapeHTML(m.id)}">${editing ? "닫기" : "금액·메모"}</button>`
+      : `<span class="badge ${paid ? "ok" : ""}">${paid ? "✅ 납부 완료" : "미납"}</span>`}
     </div>
    </div>
    ${editing ? `<div class="annual-row-edit">
@@ -5456,6 +6473,7 @@ function updateCourtCalc(){
  const split = calculateCourtSplit(duesCourtDate, draft.totalFee, draft.includeGuests);
  const settle = courtSettlementFor(duesCourtDate);
  const paidIds = settle.paid || {};
+ const canAdminUI = !adminUIHidden();
  const calcEl = $("duesCourtCalc");
  if(calcEl){
   calcEl.innerHTML = split.count
@@ -5473,7 +6491,9 @@ function updateCourtCalc(){
         <div class="due-name">${escapeHTML(p.name)} ${p.isGuest ? `<span class="badge guest">게스트</span>` : ""}</div>
         <div class="muted">${escapeHTML(formatWon(split.perPerson))}${paid ? " · 납부 완료" : " · 미납"}</div>
        </div>
-       <button class="due-toggle ${paid ? "paid" : "unpaid"}" data-act="toggleCourtPaid" data-id="${escapeHTML(p.id)}">${paid ? "✅ 납부 완료" : "미납"}</button>
+       ${canAdminUI
+        ? `<button class="due-toggle ${paid ? "paid" : "unpaid"}" data-act="toggleCourtPaid" data-id="${escapeHTML(p.id)}">${paid ? "✅ 납부 완료" : "미납"}</button>`
+        : `<span class="badge ${paid ? "ok" : ""}">${paid ? "✅ 납부 완료" : "미납"}</span>`}
       </div>`;
      }).join("")
    : `<div class="empty small-empty">참석 확정자가 없습니다.<br>출석 탭에서 참석을 저장하거나 게스트를 추가하세요.</div>`;
@@ -5495,12 +6515,12 @@ function renderDuesCourt(){
  const feeInput = $("duesCourtFee");
  if(feeInput){
   feeInput.value = draft.totalFee ? String(draft.totalFee) : "";
-  feeInput.disabled = !adminUnlocked;   // 구장비 정산 수정은 총무 인증 후
+  feeInput.disabled = !isAdmin();   // 구장비 정산 수정은 회장·총무만
  }
  const chk = $("duesCourtIncludeGuests");
  if(chk){
   chk.checked = !!draft.includeGuests;
-  chk.disabled = !adminUnlocked;
+  chk.disabled = !isAdmin();
  }
  updateCourtCalc();
 }
@@ -5520,6 +6540,9 @@ function renderDuesLedger(){
  const ledger = duesData().ledger || [];
  const b = ledgerBalance(ledger);
  const p = pooledBalance(ledger);
+ const canAdminUI = !adminUIHidden();
+ const addCard = $("ledgerAddCard");
+ if(addCard) addCard.classList.toggle("hidden", !canAdminUI);
  const balEl = $("duesLedgerBalance");
  if(balEl){
   balEl.innerHTML = `<span>현재 팀 잔액 · 연회비 입금 + 기타 수입 − 지출</span><b class="${p.balance < 0 ? "red-text" : (p.balance > 0 ? "green-text" : "")}">${escapeHTML(formatWon(p.balance))}</b>`;
@@ -5554,34 +6577,80 @@ function renderDuesLedger(){
  }
 
  const list = $("duesLedgerList");
- if(!list) return;
- const sorted = [...ledger].sort((a,b2) => String(b2.date || "").localeCompare(String(a.date || "")) || String(b2.id || "").localeCompare(String(a.id || "")));
- list.innerHTML = sorted.length
-  ? sorted.map(e => {
-     const cat = String(e.category || "").trim() || defaultLedgerCategory(e.type);
-     return `<div class="ledger-row">
-     <div class="ledger-info">
-      <div><span class="badge ${e.type === "expense" ? "rejected" : "ok"}">${e.type === "expense" ? "지출" : "수입"}</span> <span class="badge cat-badge">${escapeHTML(cat)}</span> <b>${escapeHTML(e.title)}</b></div>
-      <div class="muted">${escapeHTML(formatDateKo(e.date))}${e.memo ? " · " + escapeHTML(e.memo) : ""}</div>
-     </div>
-     <div class="ledger-right">
-      <b class="${e.type === "expense" ? "red-text" : "green-text"}">${e.type === "expense" ? "-" : "+"}${escapeHTML(formatWon(e.amount))}</b>
-      <button class="danger small" data-act="deleteLedgerEntry" data-id="${escapeHTML(e.id)}">삭제</button>
-     </div>
-    </div>`;
-    }).join("")
-  : `<div class="empty">장부 항목이 없습니다.<br>위에서 수입·지출을 추가해 보세요.</div>`;
+ if(list){
+  const sorted = [...ledger].sort((a,b2) => String(b2.date || "").localeCompare(String(a.date || "")) || String(b2.id || "").localeCompare(String(a.id || "")));
+  list.innerHTML = sorted.length
+   ? sorted.map(e => {
+      const cat = String(e.category || "").trim() || defaultLedgerCategory(e.type);
+      const editing = ledgerEditId === e.id && canAdminUI;
+      return `<div class="ledger-row">
+      <div class="ledger-info">
+       <div><span class="badge ${e.type === "expense" ? "rejected" : "ok"}">${e.type === "expense" ? "지출" : "수입"}</span> <span class="badge cat-badge">${escapeHTML(cat)}</span> <b>${escapeHTML(e.title)}</b></div>
+       <div class="muted">${escapeHTML(formatDateKo(e.date))}${e.memo ? " · " + escapeHTML(e.memo) : ""}</div>
+      </div>
+      <div class="ledger-right">
+       <b class="${e.type === "expense" ? "red-text" : "green-text"}">${e.type === "expense" ? "-" : "+"}${escapeHTML(formatWon(e.amount))}</b>
+       ${canAdminUI ? `<button class="secondary small" data-act="editLedgerEntry" data-id="${escapeHTML(e.id)}">✏️ 수정</button>
+       <button class="danger small" data-act="deleteLedgerEntry" data-id="${escapeHTML(e.id)}">삭제</button>` : ""}
+      </div>
+     </div>${editing ? ledgerEditFormHTML(e) : ""}`;
+     }).join("")
+   : `<div class="empty">장부 항목이 없습니다.${canAdminUI ? "<br>위에서 수입·지출을 추가해 보세요." : ""}</div>`;
+ }
+
+ /* 월별 수입·지출 집계 */
+ const monthlyEl = $("duesLedgerMonthly");
+ if(monthlyEl){
+  const months = ledgerMonthlySummary(ledger);
+  monthlyEl.innerHTML = months.length
+   ? months.map(m => `<div class="ledger-month-row">
+      <span class="ledger-month-name">${escapeHTML(m.month)}</span>
+      <span class="ledger-month-nums">수입 <b class="green-text">+${escapeHTML(formatWon(m.income))}</b> · 지출 <b class="red-text">-${escapeHTML(formatWon(m.expense))}</b><br>순변동 <b class="${m.net < 0 ? "red-text" : m.net > 0 ? "green-text" : ""}">${m.net > 0 ? "+" : m.net < 0 ? "-" : ""}${escapeHTML(formatWon(Math.abs(m.net)))}</b></span>
+     </div>`).join("")
+   : `<div class="empty small-empty">집계할 장부 항목이 없습니다.</div>`;
+ }
+
+ /* 연간 회계 현황 (장부 + 연회비 입금) */
+ const yearlyEl = $("duesLedgerYearly");
+ if(yearlyEl){
+  const years = ledgerYearlySummary(ledger);
+  yearlyEl.innerHTML = years.length
+   ? years.map(y => `<div class="ledger-month-row">
+      <span class="ledger-month-name">${escapeHTML(y.year)}${/^\d{4}$/.test(String(y.year)) ? "년" : ""}</span>
+      <span class="ledger-month-nums">수입 <b class="green-text">${escapeHTML(formatWon(y.income))}</b> <span class="muted">(연회비 ${escapeHTML(formatWon(y.annualIncome))})</span> · 지출 <b class="red-text">${escapeHTML(formatWon(y.expense))}</b><br>총수입 <b>${escapeHTML(formatWon(y.totalIncome))}</b> · 순변동 <b class="${y.netTotal < 0 ? "red-text" : y.netTotal > 0 ? "green-text" : ""}">${y.netTotal > 0 ? "+" : y.netTotal < 0 ? "-" : ""}${escapeHTML(formatWon(Math.abs(y.netTotal)))}</b></span>
+     </div>`).join("")
+   : `<div class="empty small-empty">집계할 회계 자료가 없습니다.</div>`;
+ }
+
+ /* 장부 수정·삭제 이력 */
+ const histEl = $("duesLedgerHistory");
+ if(histEl){
+  const hist = (duesData().ledgerHistory || []).slice().sort((a,b) => String(b.at || "").localeCompare(String(a.at || "")) || String(b.id || "").localeCompare(String(a.id || "")));
+  histEl.innerHTML = hist.length
+   ? hist.slice(0, 60).map(h => `<div class="ledger-history-item">
+      <b>${h.action === "delete" ? "삭제" : h.action === "add" ? "추가" : "수정"}</b> · ${escapeHTML(formatAuditTime(h.at))} · ${escapeHTML(h.actorName || "알 수 없음")}
+      <div>${escapeHTML(h.summary || "")}</div>
+      ${h.before ? `<div class="muted">이전: ${escapeHTML(ledgerEntrySummary(h.before))}</div>` : ""}
+      ${h.after ? `<div class="muted">이후: ${escapeHTML(ledgerEntrySummary(h.after))}</div>` : ""}
+     </div>`).join("")
+   : `<div class="empty small-empty">장부 수정·삭제 이력이 없습니다.</div>`;
+ }
 }
 
 function renderDues(){
  if(!duesYear) duesYear = today().slice(0,4);
  if(!duesCourtDateChosen) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
  if(!duesCourtDate) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
+ const hiddenAdmin = adminUIHidden();
  const feeInput = $("duesAnnualFee");
  if(feeInput){
   feeInput.value = String(Number(duesData().annualFee) || 0);
-  feeInput.disabled = !adminUnlocked;   // 금액 변경은 총무 인증 후
+  feeInput.disabled = !isAdmin();   // 금액 변경은 회장·총무만
  }
+ const feeRow = $("duesAnnualFeeRow");
+ if(feeRow) feeRow.classList.toggle("hidden", hiddenAdmin);
+ const courtSaveBtn = $("duesCourtSaveBtn");
+ if(courtSaveBtn) courtSaveBtn.classList.toggle("hidden", hiddenAdmin);
  renderDuesAnnual();
  renderDuesCourt();
  renderDuesLedger();
@@ -5620,6 +6689,115 @@ async function onCourtIncludeGuestsChange(checked){
 }
 
 /* =========================================================
+   출석 통계 (월별 · 연간 · 출석왕 랭킹)
+   ========================================================= */
+function currentAttStatsYear(){
+ const y = String(attStatsYear || "").trim();
+ if(/^\d{4}$/.test(y)) return y;
+ return today().slice(0, 4);
+}
+function attendanceStatYearOptions(){
+ const years = new Set();
+ const base = Number(today().slice(0,4));
+ [base - 1, base, base + 1].forEach(y => years.add(String(y)));
+ const cur = currentAttStatsYear();
+ years.add(cur);
+ (data.matches || []).forEach(m => { const mm = String((m && m.date) || "").match(/^(\d{4})/); if(mm) years.add(mm[1]); });
+ Object.keys(data.attendance || {}).forEach(d => { const mm = String(d).match(/^(\d{4})/); if(mm) years.add(mm[1]); });
+ return [...years].sort((a,b) => Number(b) - Number(a));
+}
+/* 선택한 연도(+월)의 경기 날짜 ∪ 출석 기록이 있는 날짜 */
+function attendancePeriodDates(year, month){
+ const y = String(year || currentAttStatsYear());
+ const mRaw = String(month === undefined ? attStatsMonth : month);
+ const prefix = (mRaw && mRaw !== "all") ? `${y}-${String(Number(mRaw)).padStart(2, "0")}` : y;
+ const set = new Set();
+ (data.matches || []).forEach(x => { if(x && x.date && String(x.date).startsWith(prefix)) set.add(String(x.date)); });
+ const att = data.attendance || {};
+ Object.keys(att).forEach(d => {
+  const day = att[d];
+  if(!day || typeof day !== "object" || !Object.keys(day).length) return;
+  if(String(d).startsWith(prefix)) set.add(String(d));
+ });
+ return [...set].sort();
+}
+function attendancePeriodStats(year, month){
+ const y = String(year || currentAttStatsYear());
+ const mRaw = String(month === undefined ? attStatsMonth : month);
+ const m = (mRaw && mRaw !== "all") ? String(Number(mRaw)) : "all";
+ const dates = attendancePeriodDates(y, m);
+ const rows = (data.members || []).map(mem => {
+  let attending = 0;
+  dates.forEach(d => { if(attendanceStatus(d, mem.id) === "attending") attending++; });
+  const total = dates.length;
+  const rate = total ? (attending / total * 100) : 0;
+  return { memberId:mem.id, name:mem.name, attending, total, rate };
+ });
+ const ranking = rows.slice().sort((a,b) =>
+  b.attending - a.attending || b.rate - a.rate || String(a.name).localeCompare(String(b.name), "ko")
+ );
+ return { year:y, month:m, dates, rows, ranking };
+}
+function onAttStatsYearChange(value){
+ if(/^\d{4}$/.test(String(value || ""))) attStatsYear = String(value);
+ renderAttendanceStats();
+}
+function onAttStatsMonthChange(value){
+ const v = String(value || "all");
+ attStatsMonth = (v === "all" || (Number(v) >= 1 && Number(v) <= 12)) ? v : "all";
+ renderAttendanceStats();
+}
+function renderAttendanceStats(){
+ const yearSel = $("attStatsYear");
+ const monthSel = $("attStatsMonth");
+ const summary = $("attStatsSummary");
+ const listEl = $("attStatsList");
+ const rankEl = $("attStatsRanking");
+ if(!yearSel || !monthSel || !summary || !listEl || !rankEl) return;
+ const year = currentAttStatsYear();
+ attStatsYear = year;
+ yearSel.innerHTML = attendanceStatYearOptions().map(y => `<option value="${y}" ${y === year ? "selected" : ""}>${y}년</option>`).join("");
+ if(yearSel.value !== year) yearSel.value = year;
+ const monthNow = (attStatsMonth === "all") ? "all" : String(Math.min(12, Math.max(1, Number(attStatsMonth) || 1)));
+ attStatsMonth = monthNow;
+ const monthOpts = [["all", "연간 전체"]].concat(Array.from({ length:12 }, (_, i) => [String(i + 1), `${i + 1}월`]));
+ monthSel.innerHTML = monthOpts.map(([v, label]) => `<option value="${v}" ${v === monthNow ? "selected" : ""}>${label}</option>`).join("");
+ if(monthSel.value !== monthNow) monthSel.value = monthNow;
+
+ const stats = attendancePeriodStats(year, attStatsMonth);
+ const label = attStatsMonth === "all" ? `${year}년 전체` : `${year}년 ${attStatsMonth}월`;
+ const totalAttend = stats.rows.reduce((sum, r) => sum + r.attending, 0);
+ summary.innerHTML = `<div class="dues-summary" style="margin-bottom:4px">
+   <div class="dues-stat"><span>기간</span><b>${escapeHTML(label)}</b></div>
+   <div class="dues-stat"><span>경기·출석 기록</span><b>${stats.dates.length}회</b></div>
+   <div class="dues-stat"><span>총 참석</span><b class="green-text">${totalAttend}명</b></div>
+  </div>
+  <div class="muted">${escapeHTML(label)}에 등록된 경기 날짜와 출석 기록이 있는 날짜(정회원 ${stats.rows.length}명) 기준입니다. 게스트는 제외됩니다.</div>`;
+
+ const ranked = stats.ranking.filter(r => r.attending > 0);
+ rankEl.innerHTML = ranked.length
+  ? ranked.map((r, i) => `<div class="att-stat-row">
+     <div class="att-rank-num ${i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : ""}">${i + 1}</div>
+     <div class="att-stat-main">
+      <div class="att-stat-name">${escapeHTML(r.name)}${i === 0 ? ` <span class="badge ok">👑 출석왕</span>` : ""}</div>
+      <div class="att-bar"><i style="width:${r.rate.toFixed(1)}%"></i></div>
+     </div>
+     <div class="att-stat-val">${r.attending}/${r.total}회<small>${r.total ? r.rate.toFixed(1) : "0.0"}%</small></div>
+    </div>`).join("")
+  : `<div class="empty small-empty">${escapeHTML(label)}에 출석 기록이 없습니다.</div>`;
+
+ listEl.innerHTML = stats.rows.length
+  ? stats.rows.slice().sort((a,b) => String(a.name).localeCompare(String(b.name), "ko")).map(r => `<div class="att-stat-row">
+     <div class="att-stat-main">
+      <div class="att-stat-name">${escapeHTML(r.name)}</div>
+      <div class="att-bar"><i style="width:${r.rate.toFixed(1)}%"></i></div>
+     </div>
+     <div class="att-stat-val">${r.attending}/${r.total}회<small>${r.total ? r.rate.toFixed(1) : "0.0"}%</small></div>
+    </div>`).join("")
+  : `<div class="empty small-empty">출석 통계를 계산할 회원이 없습니다.</div>`;
+}
+
+/* =========================================================
    RENDER ALL
    ========================================================= */
 function syncTabsUI(){
@@ -5637,6 +6815,7 @@ function syncTabsUI(){
  $("statsPersonalPane").classList.toggle("hidden", statsSubTab !== "personal");
  $("statsRankingPane").classList.toggle("hidden", statsSubTab !== "ranking");
  $("statsPeerPane").classList.toggle("hidden", statsSubTab !== "peer");
+ $("statsAttendancePane").classList.toggle("hidden", statsSubTab !== "attendance");
  const duesKey = (duesSubTab === "court" || duesSubTab === "ledger") ? duesSubTab : "annual";
  document.querySelectorAll('[data-act="duesSub"]').forEach(b => b.classList.toggle("active", b.dataset.arg === duesKey));
  $("duesAnnualPane").classList.toggle("hidden", duesKey !== "annual");
@@ -5649,13 +6828,21 @@ function render(){
  renderHomeNotice();
  renderCalendar();
  renderMembers();
+ renderAdminBootstrap();
+ renderAuditLogs();
  renderAttendance();
  renderTeams();
  renderWishes();
  renderRecordOptions();
  renderMatches();
+ const hiddenAdmin = adminUIHidden();
+ const matchAddCard = $("matchAddCard");
+ if(matchAddCard) matchAddCard.classList.toggle("hidden", hiddenAdmin);
+ const officialRecordCard = $("officialRecordCard");
+ if(officialRecordCard) officialRecordCard.classList.toggle("hidden", hiddenAdmin);
  renderReports();
  renderStats();
+ renderAttendanceStats();
  renderDues();
  renderMyNameBars();
  renderMyNameSetup();
@@ -6013,6 +7200,50 @@ document.addEventListener("click", async e => {
    await clearNotice();
    break;
 
+  /* 회원 로그인 · 내 계정 */
+  case "accountMode":
+   setAccountMode(arg);
+   break;
+  case "loginMember":
+   await loginMember();
+   break;
+  case "signupMember":
+   await signupMember();
+   break;
+  case "logoutMember":
+   logoutMember();
+   break;
+  case "goLogin":
+   setTab("home");
+   setTimeout(() => { const el = $("myNameSetupHome"); if(el && el.scrollIntoView) el.scrollIntoView({ behavior:"smooth", block:"center" }); }, 60);
+   break;
+  case "changeMemberPin":
+   openMemberPinModal();
+   break;
+  case "closeMemberPin":
+   closeMemberPinModal();
+   break;
+  case "saveMemberPin":
+   await saveMemberPin();
+   break;
+
+  /* 회원 역할 · 초기 운영진 · 장부 수정 */
+  case "saveMemberRole":
+   await saveMemberRole(id);
+   break;
+  case "claimInitialAdmin":
+   await claimInitialAdmin();
+   break;
+  case "editLedgerEntry":
+   editLedgerEntry(id);
+   break;
+  case "cancelLedgerEdit":
+   cancelLedgerEdit();
+   break;
+  case "saveLedgerEdit":
+   await saveLedgerEdit(id);
+   break;
+
   /* 팀 주장 지정 */
   case "setCaptain":
    setTeamCaptain(Number(arg), id);
@@ -6053,17 +7284,15 @@ function onTeamsDateChange(value){
 
 /* '내 이름'을 고르면 이 브라우저에 기억하고 세 화면이 함께 따라간다 */
 function onWishOwnerChange(value){
- const v = String(value || "");
- saveMyMemberId(v);
- wishOwnerId = v;
+ /* 선호팀 제출자는 항상 로그인한 본인 — 다른 이름으로 바꿀 수 없다 */
  renderWishes();
  renderMyNameBars();
 }
 
 function onPeerEvaluatorChange(value){
+ /* 동료 평가 평가자 선택은 로그인 계정(내 이름)을 바꾸지 않는다 */
  const v = String(value || "");
- saveMyMemberId(v);
- peerEvaluatorId = v;
+ if(v && memberById(v)) peerEvaluatorId = v;
  if(peerTargetId === peerEvaluatorId) peerTargetId = "";
  peerDraftKey = "";
  renderPeerPane();
@@ -6081,8 +7310,6 @@ $("teamsDate").addEventListener("change", e => onTeamsDateChange(e.target.value)
 
 /* 경기 운영 멘트 입력 */
 $("teamRuleNote").addEventListener("input", e => { teamsRuleNote = normalizeRuleNote(e && e.target ? e.target.value : ""); });
-
-$("wishOwner").addEventListener("change", e => onWishOwnerChange(e.target.value));
 
 $("reportMember").addEventListener("change", e => onReportMemberChange(e.target.value));
 
@@ -6121,6 +7348,26 @@ $("duesCourtDate").addEventListener("change", e => onDuesCourtDateChange(e.targe
 $("duesCourtFee").addEventListener("input", e => onCourtFeeInput(e.target.value));
 $("duesCourtFee").addEventListener("change", e => onCourtFeeChange(e.target.value));
 $("duesCourtIncludeGuests").addEventListener("change", e => onCourtIncludeGuestsChange(e.target.checked));
+
+/* 출석 통계 연도·월 선택 */
+$("attStatsYear").addEventListener("change", e => onAttStatsYearChange(e.target.value));
+$("attStatsMonth").addEventListener("change", e => onAttStatsMonthChange(e.target.value));
+
+/* 로그인 명단 선택이 바뀌면 첫 로그인(비밀번호 설정) 안내를 다시 그림 */
+document.addEventListener("change", e => {
+ const t = e && e.target;
+ if(t && t.id === "loginMember") onLoginMemberChange(t.value);
+});
+
+/* 내 비밀번호 입력에서 Enter로 바로 저장 */
+["memberPinCurrent", "memberPinNew", "memberPinConfirm"].forEach(id => {
+ const el = $(id);
+ if(!el) return;
+ el.addEventListener("keydown", e => {
+  if(!e || e.key !== "Enter") return;
+  saveMemberPin();
+ });
+});
 
 /* 총무 PIN 입력에서 Enter로 바로 확인 */
 ["pinInput", "pinCurrent", "pinNew", "pinConfirm"].forEach(id => {
