@@ -23,6 +23,7 @@ body{
 }
 button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:800;transition:transform .05s ease,opacity .15s ease}
 button:active{transform:scale(.98)}
+button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
 input,select,textarea{font-family:inherit}
 h1,h2,h3,h4{margin:0}
 .hidden{display:none!important}
@@ -554,6 +555,8 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
 .deadline-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.38);color:#fca5a5;font-size:11px;font-weight:900;white-space:nowrap}
 .deadline-chip.open{background:rgba(255,139,53,.12);border-color:rgba(255,139,53,.34);color:#fdba74}
 .wish-secret-note{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.36);color:#bbf7d0;border-radius:12px;padding:11px 12px;font-size:12.5px;font-weight:800;line-height:1.55;margin-bottom:12px}
+.wish-att-badge{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:12px;font-weight:800;line-height:1.4}
+.wish-gate-note{background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.35);color:#fde68a;border-radius:12px;padding:12px;font-size:13px;font-weight:800;line-height:1.6}
 .admin-bootstrap{border-color:rgba(255,139,53,.45);background:linear-gradient(160deg,rgba(255,139,53,.12),#1b293d 65%)}
 .admin-bootstrap .row{margin-bottom:8px}
 
@@ -814,11 +817,12 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <div class="card">
    <h3>선호팀 제출 <span class="badge">완전 비밀</span></h3>
    <div class="wish-secret-note">🔒 선호팀은 회장·총무를 포함해 그 누구에게도 공개되지 않는 완전 비밀입니다. 자동 팀 편성에만 반영됩니다.</div>
-   <div class="lock-note">원하는 팀원(최대 3명)을 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 참석 확정자는 로그인 후 본인의 선호팀만 제출·수정할 수 있습니다.</div>
+   <div class="lock-note">원하는 팀원(최대 3명)을 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 참석 확정자는 로그인 후 본인의 선호팀만 제출·수정할 수 있습니다. 선호 팀원은 해당 날짜 참석 확정자 중에서만 선택할 수 있습니다.</div>
+   <div class="wish-att-badge" id="wishAttBadge"></div>
    <div class="my-name-bar" id="wishMyName"></div>
    <div class="label" id="wishCountLabel">선호 팀원 선택 (최대 3명) · 0/3</div>
    <div id="wishChoices"></div>
-   <button class="primary" data-act="saveWish" style="width:100%;margin-top:10px">선호팀 제출</button>
+   <button class="primary" id="wishSubmitBtn" data-act="saveWish" style="width:100%;margin-top:10px">선호팀 제출</button>
    <button class="secondary" data-act="teamsSub" data-arg="build" style="width:100%;margin-top:8px">다음: 팀 편성으로 이동 →</button>
   </div>
   <div class="card">
@@ -3610,6 +3614,26 @@ async function saveAttendance(){
 /* =========================================================
    TEAM BUILDING + WISHES
    ========================================================= */
+/* 해당 날짜 '참석' 확정자(정회원 + 그 날짜 게스트)만 선호 팀원으로 인정한다 */
+function attendingPlayerIdSet(date){
+ return new Set(attendingPlayers(date).map(p => p.id));
+}
+function filterWishTargetsForDate(date, preferred, selfId){
+ const valid = attendingPlayerIdSet(date);
+ const self = String(selfId || "");
+ const out = [];
+ (Array.isArray(preferred) ? preferred : []).forEach(id => {
+  const pid = String(id || "");
+  if(!pid || pid === self || !valid.has(pid) || out.indexOf(pid) >= 0) return;
+  out.push(pid);
+ });
+ return out;
+}
+function wishPairsForDate(date, ids){
+ const allowed = attendingPlayerIdSet(date);
+ const pool = Array.isArray(ids) ? ids.filter(id => allowed.has(id)) : [...allowed];
+ return wishPairsFor(pool);
+}
 function wishPairsFor(ids){
  const set = new Set(ids || []);
  const pairs = [];
@@ -3637,11 +3661,12 @@ function shuffle(arr){
 }
 
 /* 팀 편성 대상(참석 확정 정회원 + 해당 날짜 게스트)을 인원 균형 + 정회원/게스트 균형 + 선호 팀원(양방향)으로 최적화 */
-function generateBalancedTeams(ids, count){
+function generateBalancedTeams(ids, count, date){
  const playerMap = {};
  (ids || []).forEach(id => { const p = playerById(id); if(p) playerMap[id] = p; });
  const isGuest = id => { const p = playerMap[id]; return !!(p && p.isGuest); };
- const pairs = wishPairsFor(ids);
+ /* 날짜가 주어지면 그 날짜 참석 확정자(정회원+게스트)만 선호 쌍에 반영 — 이후 불참·미정으로 바뀐 대상은 자동 제외 */
+ const pairs = date ? wishPairsForDate(date, ids) : wishPairsFor(ids);
  const n = ids.length;
  const teamN = Math.max(1, Number(count) || 1);
  if(teamN < 2) return [shuffle(ids || [])];
@@ -3749,7 +3774,7 @@ function makeTeams(){
   return alert(`참석 확정자·게스트가 ${ids.length}명뿐이라 ${count}개 팀을 만들 수 없습니다.\n출석 탭에서 참석을 체크하고 저장하거나 게스트를 추가하세요.`);
  }
  guestSnapshot = [];
- generatedTeams = generateBalancedTeams(ids, count);
+ generatedTeams = generateBalancedTeams(ids, count, teamsDate);
  generatedCaptains = [];   // 주장은 자동 선정(정회원 우선)으로 초기화
  generatedDate = teamsDate;
  lastAssignmentId = "";
@@ -4492,9 +4517,12 @@ function renderMyWishStatus(me, saved, attending){
   return;
  }
  const pref = (saved && Array.isArray(saved.preferred)) ? saved.preferred.filter(id => id !== me.id) : [];
+ const attendingIdsNow = new Set((attending || []).filter(x => x && x.id).map(x => x.id));
  const names = pref.map(id => {
   const p = (attending || []).find(x => x && x.id === id) || playerById(id);
-  return p ? `${p.name}${p.isGuest ? "(게스트)" : ""}` : null;
+  if(!p) return null;
+  const notAttending = !attendingIdsNow.has(id);
+  return `${p.name}${p.isGuest ? "(게스트)" : ""}${notAttending ? " (이 날짜 미참석)" : ""}`;
  }).filter(Boolean);
  const stateTxt = names.length ? names.map(escapeHTML).join(", ") : (saved ? "선호 없음(제출됨)" : "아직 제출하지 않았습니다");
  el.innerHTML = `<div class="item"><b>${escapeHTML(me.name)}</b> → <span class="muted">${stateTxt}</span></div>
@@ -4504,7 +4532,21 @@ function renderMyWishStatus(me, saved, attending){
 function renderWishes(){
  const me = myIdentityMember();
  const attending = attendingPlayers(teamsDate);
+ const regularAttending = attendingMembers(teamsDate).length;
+ const guestAttending = attending.filter(p => p.isGuest).length;
  wishOwnerId = me ? me.id : "";
+
+ /* 선택한 날짜의 참석 확정 인원 배지 (정회원 + 해당 날짜 게스트) */
+ const badgeEl = $("wishAttBadge");
+ if(badgeEl){
+  badgeEl.innerHTML = `<span class="badge ok">참석 확정 ${attending.length}명</span>`
+   + (guestAttending ? ` <span class="muted">정회원 ${regularAttending} + 게스트 ${guestAttending}</span>` : "")
+   + ` <span class="muted">· ${escapeHTML(formatDateKo(teamsDate))} 기준</span>`;
+ }
+
+ const isAttending = !!(me && attending.some(m => m.id === me.id));
+ const submitBtn = $("wishSubmitBtn");
+ if(submitBtn) submitBtn.disabled = !isAttending;   // 참석 확정자만 제출 가능
 
  if(!me){
   $("wishChoices").innerHTML = `<div class="empty">🔐 로그인 후 본인의 선호팀을 제출할 수 있습니다.<br>홈 화면의 로그인 카드에서 이름과 4자리 비밀번호로 로그인하세요.</div>`;
@@ -4513,8 +4555,8 @@ function renderWishes(){
   return;
  }
 
- if(!attending.some(m => m.id === me.id)){
-  $("wishChoices").innerHTML = `<div class="empty">${escapeHTML(formatDateKo(teamsDate))}에 참석 확정된 회원만 선호팀을 제출할 수 있습니다.<br>출석 탭에서 ‘참석’을 저장한 뒤 다시 시도해 주세요.</div>`;
+ if(!isAttending){
+  $("wishChoices").innerHTML = `<div class="wish-gate-note">출석 탭에서 먼저 '참석'을 체크하면 선호팀을 제출할 수 있어요.<br><span class="muted">${escapeHTML(formatDateKo(teamsDate))}에 내 출석이 '참석'으로 저장되면 명단이 열립니다.</span></div>`;
   $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명)";
   const mineSaved = (data.wishes || []).find(w => w && w.memberId === me.id) || null;
   renderMyWishStatus(me, mineSaved, attending);
@@ -4522,15 +4564,20 @@ function renderWishes(){
  }
 
  const saved = (data.wishes || []).find(w => w && w.memberId === me.id);
- const savedPref = (saved && Array.isArray(saved.preferred)) ? saved.preferred.filter(id => id !== me.id) : [];
+ const savedPref = filterWishTargetsForDate(teamsDate, saved && Array.isArray(saved.preferred) ? saved.preferred : [], me.id);
  const choices = attending.filter(m => m.id !== me.id);
 
- $("wishChoices").innerHTML = choices.length
-  ? choices.map(m => `<label class="wish-row">
+ if(!choices.length){
+  $("wishChoices").innerHTML = `<div class="wish-gate-note">아직 참석 확정 인원이 모이지 않았어요. 명단 확보 후 선택할 수 있습니다.</div>`;
+  $("wishCountLabel").textContent = "선호 팀원 선택 (최대 3명)";
+  renderMyWishStatus(me, saved, attending);
+  return;
+ }
+
+ $("wishChoices").innerHTML = choices.map(m => `<label class="wish-row">
      <span class="wish-name">${escapeHTML(m.name)} ${m.isGuest ? `<span class="badge guest">게스트</span>` : ""}</span>
      <input type="checkbox" class="wishCheck" value="${escapeHTML(m.id)}" ${savedPref.includes(m.id) ? "checked" : ""}>
-    </label>`).join("")
-  : `<div class="empty">함께 선택할 수 있는 다른 참석자가 없습니다.</div>`;
+    </label>`).join("");
 
  const checkedCount = savedPref.filter(id => choices.some(c => c.id === id)).length;
  $("wishCountLabel").innerHTML = `선호 팀원 선택 (최대 3명) · <b class="orange">${checkedCount}/3</b>`;
@@ -4544,7 +4591,8 @@ async function saveWish(){
  const choicesEl = $("wishChoices");
  const checked = choicesEl ? [...choicesEl.querySelectorAll(".wishCheck:checked")].map(x => x.value) : [];
  if(checked.length > 3) return alert("선호 팀원은 최대 3명까지 선택할 수 있습니다.");
- const preferred = checked.slice(0, 3).filter(id => id !== me.id);
+ /* 저장 시점에 해당 날짜 참석 확정자만 남긴다 (그 사이 불참·미정으로 바뀐 대상 자동 제외) */
+ const preferred = filterWishTargetsForDate(teamsDate, checked, me.id).slice(0, 3);
 
  let ok = false;
  await change(d => {
