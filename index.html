@@ -343,7 +343,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
     <h1 class="brand-title">Our Kickers Forever</h1>
     <span class="club-pill">FUTSAL CLUB</span>
    </div>
-   <div class="brand-sub">매주 토요일 06:00 - 08:00 · 모란구장 · 정회원 32명</div>
+   <div class="brand-sub">매주 토요일 06:00 - 08:00 · 정회원 32명</div>
   </div>
  </div>
  <div class="header-pills">
@@ -389,7 +389,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
     </div>
     <div>
      <label class="label">장소</label>
-     <input id="calPlace" value="모란구장" placeholder="예: 모란구장">
+     <input id="calPlace" value="" placeholder="예: 모란구장, 탄천구장 (매주 변경)">
     </div>
    </div>
    <label class="label">경기명</label>
@@ -479,11 +479,11 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
  </div>
 
  <div class="seg-tabs">
-  <button data-act="teamsSub" data-arg="build" class="active">팀 편성</button>
-  <button data-act="teamsSub" data-arg="wish">선호팀 제출</button>
+  <button data-act="teamsSub" data-arg="wish" class="active">선호팀 제출</button>
+  <button data-act="teamsSub" data-arg="build">팀 편성</button>
  </div>
 
- <div id="teamsBuildPane">
+ <div id="teamsBuildPane" class="hidden">
   <div class="card">
    <h3>최종 팀 자동 편성</h3>
    <div class="muted" style="margin-bottom:10px">참석 확정자만 배정됩니다. 실력(상 3 · 중 2 · 하 1), 포지션 분포, 선호 팀원(양방향)을 함께 고려해 밸런스를 맞춥니다.</div>
@@ -512,7 +512,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
   </div>
  </div>
 
- <div id="teamsWishPane" class="hidden">
+ <div id="teamsWishPane">
   <div class="card">
    <h3>선호팀 제출 <span class="badge">비공개</span></h3>
    <div class="lock-note">🔒 원하는 팀원(최대 3명)을 선택하면 다음 팀 편성 때 자동으로 고려됩니다. 참석 확정자만 제출할 수 있습니다.</div>
@@ -521,6 +521,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
    <div class="label" id="wishCountLabel">선호 팀원 선택 (최대 3명) · 0/3</div>
    <div id="wishChoices"></div>
    <button class="primary" data-act="saveWish" style="width:100%;margin-top:10px">선호팀 제출</button>
+   <button class="secondary" data-act="teamsSub" data-arg="build" style="width:100%;margin-top:8px">다음: 팀 편성으로 이동 →</button>
   </div>
   <div class="card">
    <h3>제출된 선호</h3>
@@ -549,7 +550,7 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
    <input id="matchTitle" placeholder="경기명 (예: 정기 풋살)">
    <div class="row">
     <input id="matchTime" value="06:00 - 08:00" placeholder="시간">
-    <input id="matchPlace" value="모란구장" placeholder="장소">
+    <input id="matchPlace" value="" placeholder="예: 모란구장, 탄천구장 (매주 변경)">
    </div>
    <button class="primary" data-act="addMatch" style="width:100%">경기 등록</button>
   </div>
@@ -737,7 +738,6 @@ const TEAM_STYLES = [
 ];
 const DOW_KO = ["일","월","화","수","목","금","토"];
 const DEFAULT_TIME = "06:00 - 08:00";
-const DEFAULT_PLACE = "모란구장";
 const DEFAULT_TITLE = "정기 풋살";
 
 /* ---------- 상태 ---------- */
@@ -752,7 +752,7 @@ let attDraft = null;
 let attDraftDate = null;
 
 let teamsDate = today();
-let teamsSubTab = "build";          // build | wish
+let teamsSubTab = "wish";           // wish | build (선호팀 제출 → 팀 편성 순서)
 let wishOwnerId = "";
 let generatedTeams = [];            // [[memberId...], ...]
 let generatedDate = "";
@@ -1110,7 +1110,7 @@ function openCalForm(date, match){
  calEditingId = match ? match.id : "";
  $("calDate").value = match ? (match.date || date) : (date || today());
  $("calTime").value = match ? (match.time || DEFAULT_TIME) : DEFAULT_TIME;
- $("calPlace").value = match ? (match.place || DEFAULT_PLACE) : DEFAULT_PLACE;
+ $("calPlace").value = match ? (match.place || "") : "";
  $("calTitle").value = match ? (match.title || DEFAULT_TITLE) : DEFAULT_TITLE;
  renderCalendar();
  const form = $("calForm");
@@ -1120,7 +1120,7 @@ function openCalForm(date, match){
 async function saveCalMatch(){
  const date = $("calDate").value;
  const time = $("calTime").value.trim() || DEFAULT_TIME;
- const place = $("calPlace").value.trim() || DEFAULT_PLACE;
+ const place = $("calPlace").value.trim();
  const title = $("calTitle").value.trim() || DEFAULT_TITLE;
  if(!date) return alert("날짜를 선택하세요.");
 
@@ -2031,7 +2031,7 @@ async function addMatch(){
  const date = $("matchDate").value;
  const title = $("matchTitle").value.trim() || DEFAULT_TITLE;
  const time = $("matchTime").value.trim() || DEFAULT_TIME;
- const place = $("matchPlace").value.trim() || DEFAULT_PLACE;
+ const place = $("matchPlace").value.trim();
  if(!date) return alert("날짜를 입력하세요.");
 
  let ok = false;
