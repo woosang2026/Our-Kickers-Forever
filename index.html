@@ -87,7 +87,7 @@ hr{border:0;border-top:1px solid #2a3a50;margin:12px 0}
 .danger{background:#4a2831;color:#fca5a5;border:1px solid #6b3540}
 .small{padding:8px 11px;font-size:12px;border-radius:9px}
 input,select,textarea{
- width:100%;padding:12px;margin:0 0 10px;
+ width:100%;max-width:100%;min-width:0;padding:12px;margin:0 0 10px;
  border-radius:11px;border:1px solid #3a4c66;
  background:#0f1a2b;color:#f8fafc;font-size:16px;outline:none;
 }
@@ -95,6 +95,16 @@ input:focus,select:focus,textarea:focus{border-color:#ff963f;box-shadow:0 0 0 3p
 textarea{min-height:68px;resize:vertical}
 input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#ff8b35;flex:none}
 .check-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#cbd5e1;margin:2px 0 12px;font-weight:600}
+
+/* ---------- 선호 포지션 선택 칸 (우측 설명 라벨 · 모바일 칸 맞춤) ---------- */
+.position-select-row{min-width:0;width:100%;max-width:100%;overflow:hidden}
+.position-select-row>*{min-width:0;max-width:100%}
+select.position-select{display:block;min-width:0;width:100%;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-edit select.position-select{margin-bottom:10px}
+@media (max-width:400px){
+ .position-select-row{gap:6px}
+ select.position-select{padding-left:10px;padding-right:10px}
+}
 .badge{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px;border-radius:999px;background:#2c3e56;color:#dbeafe;font-size:11px;font-weight:700;white-space:nowrap}
 .badge.ok{background:rgba(34,197,94,.18);color:#4ade80}
 .badge.pending-badge{background:rgba(234,179,8,.16);color:#facc15}
@@ -688,15 +698,15 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <h3>👥 게스트 추가 <span class="badge guest">해당 날짜</span></h3>
   <div class="muted" id="guestDateLabel" style="margin-bottom:9px">-</div>
   <input id="guestName" placeholder="게스트 이름" maxlength="20">
-  <div class="row">
+  <div class="row position-select-row">
    <div>
     <label class="label">선호 포지션</label>
-    <select id="guestPosition" aria-label="게스트 선호 포지션">
-     <option value="피보">피보 (Pivo)</option>
-     <option value="아라">아라 (Ala)</option>
-     <option value="픽소">픽소 (Fixo)</option>
-     <option value="골레이로">골레이로 (Goleiro)</option>
-     <option value="올라운드" selected>올라운드 (All)</option>
+    <select id="guestPosition" class="position-select" aria-label="게스트 선호 포지션">
+     <option value="피보">피보 · 최전방 공격</option>
+     <option value="아라">아라 · 측면/윙어</option>
+     <option value="픽소">픽소 · 후방 수비</option>
+     <option value="골레이로">골레이로 · 골키퍼</option>
+     <option value="올라운드" selected>올라운드 · 전 포지션</option>
     </select>
    </div>
   </div>
@@ -930,12 +940,12 @@ button.mini.cap-on{background:#ff8b35;border-color:#ff8b35;color:#1a1206}
   <h3>회원 등록</h3>
   <input id="memberName" placeholder="이름" maxlength="20">
   <label class="label">선호 포지션</label>
-  <select id="memberPosition" aria-label="선호 포지션">
-   <option value="피보">피보 (Pivo)</option>
-   <option value="아라">아라 (Ala)</option>
-   <option value="픽소">픽소 (Fixo)</option>
-   <option value="골레이로">골레이로 (Goleiro)</option>
-   <option value="올라운드" selected>올라운드 (All)</option>
+  <select id="memberPosition" class="position-select" aria-label="선호 포지션">
+   <option value="피보">피보 · 최전방 공격</option>
+   <option value="아라">아라 · 측면/윙어</option>
+   <option value="픽소">픽소 · 후방 수비</option>
+   <option value="골레이로">골레이로 · 골키퍼</option>
+   <option value="올라운드" selected>올라운드 · 전 포지션</option>
   </select>
   <button class="primary" data-act="addMember" style="width:100%">회원 등록</button>
   <div class="muted" style="margin-top:8px">최대 32명까지 등록할 수 있습니다. 선호 포지션은 팀 자동 편성에 반영됩니다.</div>
@@ -1125,6 +1135,9 @@ const ref = doc(db, "appData", "main");
 const POSITIONS = ["피보","아라","픽소","골레이로","올라운드"];
 const POSITION_ORDER = ["골레이로","픽소","피보","아라","올라운드"];
 const POSITION_EN = { 피보:"Pivo", 아라:"Ala", 픽소:"Fixo", 골레이로:"Goleiro", 올라운드:"All" };
+/* 선택 칸에는 이름 옆에 쉬운 역할 설명을 붙인다 (저장값 value 는 한글 이름 그대로 유지) */
+const POSITION_LABEL = { 피보:"피보 · 최전방 공격", 아라:"아라 · 측면/윙어", 픽소:"픽소 · 후방 수비", 골레이로:"골레이로 · 골키퍼", 올라운드:"올라운드 · 전 포지션" };
+const positionLabel = p => POSITION_LABEL[p] || p;
 const LEGACY_POSITION_MAP = { FW:"피보", MF:"아라", DF:"픽소", GK:"골레이로", ALL:"올라운드",
  PIVO:"피보", ALA:"아라", FIXO:"픽소", GOLEIRO:"골레이로" };
 const POSITION_INFO = {
@@ -1438,14 +1451,14 @@ function myNameSetupHTML(scope){
   <button class="${mode === "new" ? "primary" : "secondary"} small" data-act="myNameSetupMode" data-arg="new">신규 등록</button>
  </div>`;
  if(mode === "new"){
-  const opts = POSITIONS.map(p => `<option value="${p}" ${p === "올라운드" ? "selected" : ""}>${p} (${POSITION_EN[p]})</option>`).join("");
+  const opts = POSITIONS.map(p => `<option value="${p}" ${p === "올라운드" ? "selected" : ""}>${positionLabel(p)}</option>`).join("");
   return `<h3>👤 내 이름 설정</h3>
   <div class="muted">처음 오셨다면 이름과 선호 포지션을 등록해 주세요. 한 번 설정하면 이 기기에 내 이름이 고정되고, 출석을 1탭으로 체크할 수 있어요.</div>
   ${tabs}
   <label class="label">이름</label>
   <input id="myNameNewName_${scope}" placeholder="이름 (예: 홍길동)" maxlength="20">
   <label class="label">선호 포지션</label>
-  <select id="myNameNewPosition_${scope}" aria-label="선호 포지션">${opts}</select>
+  <select id="myNameNewPosition_${scope}" class="position-select" aria-label="선호 포지션">${opts}</select>
   <button class="primary" data-act="registerMyName" data-arg="${scope}" style="width:100%">등록하고 내 이름으로 설정</button>`;
  }
  const opts = members.map(m => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)} · ${escapeHTML(normPosition(m.position))}</option>`).join("");
@@ -2566,7 +2579,7 @@ function renderMembers(){
    return `<div class="member-edit" data-edit-id="${escapeHTML(m.id)}">
     <input class="edit-name" value="${escapeHTML(m.name)}" placeholder="이름" maxlength="20">
     <label class="label">선호 포지션</label>
-    <select class="edit-position">${POSITIONS.map(p => `<option value="${p}" ${p === pos ? "selected" : ""}>${p} (${POSITION_EN[p]})</option>`).join("")}</select>
+    <select class="edit-position position-select">${POSITIONS.map(p => `<option value="${p}" ${p === pos ? "selected" : ""}>${positionLabel(p)}</option>`).join("")}</select>
     <div class="row tight">
      <button class="primary small" data-act="saveMemberEdit" data-id="${escapeHTML(m.id)}">저장</button>
      <button class="secondary small" data-act="cancelMemberEdit">취소</button>
