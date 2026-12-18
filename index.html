@@ -3104,11 +3104,24 @@ function makeTeams(){
  if(guestCount) toast(`게스트 ${guestCount}명 포함 · ${ids.length}명 팀 편성 완료`);
 }
 
-function teamMemberList(teamIds){
- return (teamIds || []).map(id => {
+/* 팀 선수 정렬: 주장(captainId)은 항상 맨 위, 나머지는 포지션 순(골레이로→…→올라운드) → 이름 가나다순 */
+function sortTeamPlayers(players, captainId){
+ const cap = captainId ? String(captainId) : "";
+ return (players || []).slice().sort((a,b) => {
+  const ac = cap && a && a.id === cap ? 0 : 1;
+  const bc = cap && b && b.id === cap ? 0 : 1;
+  if(ac !== bc) return ac - bc;
+  return positionRank(a.position) - positionRank(b.position) ||
+   String(a.name).localeCompare(String(b.name), "ko");
+ });
+}
+
+function teamMemberList(teamIds, captainId){
+ const list = (teamIds || []).map(id => {
   const p = playerById(id);
   return p ? p : { id, name:"탈퇴 회원", position:"-", missing:true };
  });
+ return captainId ? sortTeamPlayers(list, captainId) : list;
 }
 
 /* ---------- 👑 팀 주장 (캡틴) ----------
@@ -3206,12 +3219,10 @@ function wishStatsForTeams(teams){
 function renderGeneratedTeams(){
  return generatedTeams.map((team, i) => {
   const st = teamStyle(i);
-  const players = teamMemberList(team).sort((a,b) =>
-   positionRank(a.position) - positionRank(b.position) ||
-   String(a.name).localeCompare(String(b.name), "ko")
-  );
-  const guestN = players.filter(p => p.isGuest).length;
   const captainId = teamCaptainId(i);
+  /* 주장은 항상 팀 선수 목록 맨 위 */
+  const players = sortTeamPlayers(teamMemberList(team), captainId);
+  const guestN = players.filter(p => p.isGuest).length;
   const captainName = captainId ? playerNameById(captainId) : "미정";
   const others = generatedTeams.map((_, j) => j).filter(j => j !== i);
   return `<div class="team-card ${st.cls}">
@@ -3227,9 +3238,8 @@ function renderGeneratedTeams(){
    <div class="team-players">
     ${players.length ? players.map(p => `<div class="team-player">
      <div class="p-main">
-      <span class="p-name">${escapeHTML(p.name)}</span>
+      <span class="p-name">${escapeHTML(p.name)}</span>${p.id === captainId ? `<span class="cap-badge cap-crown" title="주장" aria-label="${escapeHTML(p.name)} 주장">👑</span>` : ""}
       ${p.isGuest ? `<span class="badge guest">게스트</span>` : ""}
-      ${p.id === captainId ? `<span class="cap-badge">👑 주장</span>` : ""}
       ${p.missing ? `<span class="badge">${escapeHTML(p.position || "-")}</span>` : positionBadgeHTML(p.position)}
      </div>
      <div class="p-move">
@@ -3420,58 +3430,163 @@ function canvasRoundRect(ctx, x, y, w, h, r){
  ctx.closePath();
 }
 
-function canvasPill(ctx, x, yMid, text, bgColor, fgColor, fontSize, fontWeight){
+function canvasPill(ctx, x, yMid, text, bgColor, fgColor, fontSize, fontWeight, padX, pillHeight){
  ctx.font = `${fontWeight || 700} ${fontSize || 16}px -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
+ const pad = padX === undefined ? 10 : padX;
+ const h = pillHeight || 28;
  const textW = Math.ceil(ctx.measureText(text).width);
- const w = textW + 20, h = 28;
- canvasRoundRect(ctx, x, yMid - h / 2, w, h, 14);
+ const w = textW + pad * 2;
+ canvasRoundRect(ctx, x, yMid - h / 2, w, h, h / 2);
  ctx.fillStyle = bgColor;
  ctx.fill();
  ctx.fillStyle = fgColor;
  ctx.textAlign = "left";
  ctx.textBaseline = "middle";
- ctx.fillText(text, x + 10, yMid + 1);
+ ctx.fillText(text, x + pad, yMid + 1);
  return w;
+}
+
+/* 위쪽 모서리만 둥근 사각형 (팀 카드 상단 조끼 색 띠) */
+function canvasTopRoundRect(ctx, x, y, w, h, r){
+ const radius = Math.max(0, Math.min(r, w / 2, h));
+ ctx.beginPath();
+ ctx.moveTo(x, y + h);
+ ctx.lineTo(x, y + radius);
+ ctx.quadraticCurveTo(x, y, x + radius, y);
+ ctx.lineTo(x + w - radius, y);
+ ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+ ctx.lineTo(x + w, y + h);
+ ctx.closePath();
+}
+
+/* maxWidth 안에 들어가도록 글자 끝을 … 로 줄인다 */
+function canvasFitText(ctx, text, maxWidth){
+ const s = String(text == null ? "" : text);
+ if(maxWidth <= 0) return "";
+ if(ctx.measureText(s).width <= maxWidth) return s;
+ let out = s;
+ while(out.length > 1 && ctx.measureText(out + "…").width > maxWidth) out = out.slice(0, -1);
+ return out + "…";
 }
 
 function drawTeamsCanvas(){
  const scale = 2;
- const W = 760;
  const pad = 40;
- const teamGap = 22;
- const teamColors = TEAM_STYLES.map(st => ({
-  main: st.main, accent: st.accent, fg: st.fg, label: st.name, short: st.short
- }));
+ const teamGap = 20;
  const FONT = '-apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
  const dateStr = formatDateKo(generatedDate || teamsDate);
 
+ /* 팀별 데이터: 주장(captainId)은 항상 맨 위, 나머지는 포지션 순 → 이름 가나다순 */
  const teamsData = generatedTeams.map((t, i) => {
-  const st = teamColors[i] || teamColors[0];
-  const players = teamMemberList(t)
-   .map(p => ({ id:p.id, name:p.name, position:normPosition(p.position), isGuest:!!p.isGuest }))
-   .sort((a,b) => positionRank(a.position) - positionRank(b.position) || String(a.name).localeCompare(String(b.name), "ko"));
+  const st = teamStyle(i);
   const captainId = teamCaptainId(i);
+  const players = sortTeamPlayers(teamMemberList(t).map(p => ({
+   id:p.id, name:p.name, position:normPosition(p.position), isGuest:!!p.isGuest
+  })), captainId);
+  const guests = players.filter(p => p.isGuest).length;
+  const counts = teamPositionCounts(t);
+  const posTokens = POSITION_ORDER.filter(k => counts[k]).map(k => `${k} ${counts[k]}`);
+  if(guests) posTokens.push(`게스트 ${guests}`);
   return {
-   st, players, posText: teamPositionText(t), guests: players.filter(p => p.isGuest).length,
-   captainId, captainName: captainId ? playerNameById(captainId) : "미정"
+   st, players, guests, posTokens, captainId,
+   captainName: captainId ? playerNameById(captainId) : "미정"
   };
  });
 
+ /* 좌우 나란히 배치 — 2팀: 410px 컬럼 × 2 (총 920px) / 3팀: 340px 컬럼 × 3 (총 1140px) */
+ const teamN = Math.max(1, teamsData.length);
+ const colW = teamN >= 3 ? 340 : 410;
+ const W = pad * 2 + colW * teamN + teamGap * (teamN - 1);
+
  const headerH = 150;
- const teamHeadH = 104;
- const rowH = 46;
- const teamPad = 16;
- let bodyH = 0;
- teamsData.forEach(td => {
-  bodyH += teamPad * 2 + teamHeadH + Math.max(1, td.players.length) * rowH + teamGap;
- });
  const footerH = 64;
- const H = headerH + bodyH + footerH;
+ const cardY = headerH - 16;
+ const accentH = 12;
+ const colPad = 16;
+ const innerW = colW - colPad * 2;
+ const badgeTop = 24;
+ const badgeH = 38;
+ const badgeFont = 22;
+ const countFont = 26;
+ const capFont = 18;
+ const capLineY = badgeTop + badgeH + 22;
+ const headDividerY = capLineY + 20;
+ const rowsTop = headDividerY + 8;
+ const rowH = 46;
+ const rowHWrap = 74;
+ const nameFont = 20;
+ const crownFont = 15;
+ const pillFont = 14;
+ const pillH = 26;
+ const pillPad = 9;
+ const summaryLabelFont = 13;
+ const summaryLineFont = 14;
+ const summaryLineH = 22;
+ const summaryGap = 10;
 
  const canvas = document.createElement("canvas");
  canvas.width = W * scale;
- canvas.height = H * scale;
+ canvas.height = 100 * scale;
  const ctx = canvas.getContext("2d");
+ ctx.scale(scale, scale);
+ ctx.textBaseline = "middle";
+
+ const tagWidth = (text, size, weight) => {
+  ctx.font = `${weight} ${size}px ${FONT}`;
+  return Math.ceil(ctx.measureText(text).width) + pillPad * 2;
+ };
+ const wrapTokens = (tokens, maxW) => {
+  ctx.font = `700 ${summaryLineFont}px ${FONT}`;
+  const lines = [];
+  let line = "";
+  tokens.forEach(tok => {
+   const cand = line ? line + " · " + tok : tok;
+   if(line && ctx.measureText(cand).width > maxW){ lines.push(line); line = tok; }
+   else line = cand;
+  });
+  if(line) lines.push(line);
+  return lines.length ? lines : ["구성 없음"];
+ };
+
+ /* ── 1) 선수 줄 레이아웃 미리 계산 (겹침·잘림 방지) ── */
+ let anyWrap = false;
+ teamsData.forEach(td => {
+  td.rows = td.players.map(p => {
+   const isCap = !!td.captainId && p.id === td.captainId;
+   const cw = isCap ? tagWidth("👑", crownFont, 900) : 0;
+   ctx.font = `800 ${nameFont}px ${FONT}`;
+   const nameMax = Math.max(40, innerW - (isCap ? cw + 4 : 0));
+   const name = canvasFitText(ctx, p.name, nameMax);
+   ctx.font = `800 ${nameFont}px ${FONT}`;
+   const nameW = Math.ceil(ctx.measureText(name).width);
+   const segs = [{ kind:"name", text:name, w:nameW, gap:0 }];
+   if(isCap) segs.push({ kind:"pill", text:"👑", bg:"rgba(255,139,53,.94)", fg:"#1a1206", font:crownFont, weight:900, w:cw, gap:4 });
+   let firstBadge = true;
+   if(p.isGuest){
+    segs.push({ kind:"pill", text:"게스트", bg:"rgba(255,190,90,.96)", fg:"#1a1206", font:pillFont, weight:800, w:tagWidth("게스트", pillFont, 800), gap: isCap ? 6 : 8 });
+    firstBadge = false;
+   }
+   const pinfo = positionInfo(p.position);
+   segs.push({ kind:"pill", text:p.position, bg:pinfo.bg, fg:pinfo.fg, font:pillFont, weight:800, w:tagWidth(p.position, pillFont, 800), gap: firstBadge ? (isCap ? 6 : 8) : 4 });
+   const total = segs.reduce((s, g) => s + g.gap + g.w, 0);
+   const wrapped = total > innerW;
+   if(wrapped) anyWrap = true;
+   return { p, isCap, segs, wrapped };
+  });
+  td.lines = wrapTokens(td.posTokens, innerW);
+ });
+
+ const maxRows = Math.max(1, ...teamsData.map(td => td.players.length));
+ const rowStep = anyWrap ? rowHWrap : rowH;
+ const maxSummaryLines = Math.max(1, ...teamsData.map(td => td.lines.length));
+ const rowsEnd = rowsTop + maxRows * rowStep;
+ const summaryDividerY = rowsEnd + summaryGap;
+ const summaryLabelY = summaryDividerY + 20;
+ const summaryLinesTop = summaryLabelY + 22;
+ const cardH = summaryLinesTop + (maxSummaryLines - 1) * summaryLineH + 22;
+ const H = cardY + cardH + footerH;
+
+ canvas.height = H * scale;
  ctx.scale(scale, scale);
  ctx.textBaseline = "middle";
 
@@ -3485,6 +3600,7 @@ function drawTeamsCanvas(){
  ctx.fillStyle = "#ff8b35";
  ctx.fillRect(0, 0, W, 6);
 
+ /* ── 2) 헤더 ── */
  ctx.textAlign = "left";
  ctx.fillStyle = "#ff8b35";
  ctx.font = `900 32px ${FONT}`;
@@ -3507,93 +3623,118 @@ function drawTeamsCanvas(){
  ctx.lineTo(W - pad, 108);
  ctx.stroke();
 
- let y = headerH - 16;
- teamsData.forEach(td => {
-  const blockH = teamPad * 2 + teamHeadH + Math.max(1, td.players.length) * rowH;
+ const drawSegs = (segs, xStart, centerY) => {
+  let cx = xStart;
+  segs.forEach((g, k) => {
+   cx += k === 0 ? 0 : g.gap;
+   if(g.kind === "name"){
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `800 ${nameFont}px ${FONT}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(g.text, cx, centerY);
+   }else{
+    canvasPill(ctx, cx, centerY, g.text, g.bg, g.fg, g.font, g.weight, pillPad, pillH);
+   }
+   cx += g.w;
+  });
+ };
 
-  canvasRoundRect(ctx, pad, y, W - pad * 2, blockH, 20);
+ /* ── 3) 팀 컬럼 (좌우 나란히) ── */
+ teamsData.forEach((td, i) => {
+  const colX = pad + i * (colW + teamGap);
+  const y = cardY;
+
+  canvasRoundRect(ctx, colX, y, colW, cardH, 20);
   ctx.fillStyle = "#1b293d";
   ctx.fill();
   ctx.strokeStyle = td.st.main;
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  /* 조끼 색상 띠 (형광 #c8f900 · 하양 #f8fafc · 주황 #ff8b35) */
-  canvasRoundRect(ctx, pad, y, 10, blockH, 4);
+  /* 상단 조끼 색 띠 */
+  canvasTopRoundRect(ctx, colX + 2, y + 2, colW - 4, accentH, 18);
   ctx.fillStyle = td.st.main;
   ctx.fill();
 
-  /* 팀 이름 = 조끼 색 배지 (하양팀은 흰 배지 + 어두운 글씨) */
-  ctx.textAlign = "left";
-  ctx.font = `900 26px ${FONT}`;
-  const nameW = Math.ceil(ctx.measureText(td.st.label).width);
-  const pillW = nameW + 36, pillH = 40;
-  const pillX = pad + 28, pillY = y + teamPad + 2;
-  canvasRoundRect(ctx, pillX, pillY, pillW, pillH, 20);
+  /* 팀 이름 = 조끼 색 배지 (하양팀은 흰 배지 + 어두운 글씨) + N명 */
+  ctx.font = `900 ${badgeFont}px ${FONT}`;
+  const badgeTextW = Math.ceil(ctx.measureText(td.st.name).width);
+  const pillW = badgeTextW + 32;
+  const pillX = colX + colPad, pillY = y + badgeTop;
+  canvasRoundRect(ctx, pillX, pillY, pillW, badgeH, badgeH / 2);
   ctx.fillStyle = td.st.main;
   ctx.fill();
   ctx.fillStyle = td.st.fg;
-  ctx.fillText(td.st.label, pillX + 18, pillY + pillH / 2 + 1);
+  ctx.textAlign = "left";
+  ctx.fillText(td.st.name, pillX + 16, pillY + badgeH / 2 + 1);
 
   ctx.textAlign = "right";
   ctx.fillStyle = td.st.main;
-  ctx.font = `900 30px ${FONT}`;
-  ctx.fillText(`${td.players.length}명`, W - pad - 24, pillY + pillH / 2 + 1);
+  ctx.font = `900 ${countFont}px ${FONT}`;
+  ctx.fillText(`${td.players.length}명`, colX + colW - colPad, pillY + badgeH / 2 + 1);
   ctx.textAlign = "left";
 
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = `600 15px ${FONT}`;
-  ctx.fillText(`선호 포지션 구성 — ${td.posText}${td.guests ? ` · 게스트 ${td.guests}` : ""}`, pad + 28, y + teamPad + 56);
-
-  /* 👑 주장 강조 (작은 (C) 대신 이름까지 크게) */
+  /* 👑 주장 */
   ctx.fillStyle = "#ff8b35";
-  ctx.font = `900 20px ${FONT}`;
-  ctx.fillText(`👑 주장: ${td.captainName}`, pad + 28, y + teamPad + 82);
+  ctx.font = `900 ${capFont}px ${FONT}`;
+  ctx.fillText(canvasFitText(ctx, `👑 주장: ${td.captainName}`, innerW), colX + colPad, y + capLineY);
 
-  let py = y + teamPad + teamHeadH;
-  if(!td.players.length){
+  ctx.strokeStyle = "#2a3a50";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(colX + colPad, y + headDividerY);
+  ctx.lineTo(colX + colW - colPad, y + headDividerY);
+  ctx.stroke();
+
+  /* 선수 줄 — 모든 컬럼 같은 줄 높이(rowStep), 최다 인원 기준이라 컬럼 아래 끝이 맞는다 */
+  if(!td.rows.length){
    ctx.fillStyle = "#94a3b8";
-   ctx.font = `600 20px ${FONT}`;
-   ctx.fillText("배정된 선수가 없습니다.", pad + 28, py + rowH / 2);
-   py += rowH;
+   ctx.font = `600 16px ${FONT}`;
+   ctx.fillText(canvasFitText(ctx, "배정된 선수가 없습니다.", innerW), colX + colPad, y + rowsTop + rowStep / 2);
   }
-  td.players.forEach((p, idx) => {
+  td.rows.forEach((row, idx) => {
+   const rowTop = y + rowsTop + idx * rowStep;
    if(idx > 0){
     ctx.strokeStyle = "#2a3a50";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(pad + 28, py);
-    ctx.lineTo(W - pad - 24, py);
+    ctx.moveTo(colX + colPad, rowTop);
+    ctx.lineTo(colX + colW - colPad, rowTop);
     ctx.stroke();
    }
-   const midY = py + rowH / 2;
-   ctx.fillStyle = "#f8fafc";
-   ctx.font = `700 23px ${FONT}`;
-   ctx.textAlign = "left";
-   ctx.textBaseline = "middle";
-   ctx.fillText(p.name, pad + 28, midY);
-   let cx = pad + 28 + ctx.measureText(p.name).width + 12;
-
-   if(td.captainId && p.id === td.captainId){
-    const cw = canvasPill(ctx, cx, midY, "👑 주장", "rgba(255,139,53,.9)", "#1a1206", 16, 900);
-    cx += cw + 6;
+   if(!row.wrapped){
+    drawSegs(row.segs, colX + colPad, rowTop + rowStep / 2);
+   }else{
+    /* 이름(+👑)은 첫 줄, 배지는 다음 줄 */
+    const nameSegs = row.segs.filter((g, k) => k === 0 || (row.isCap && g.text === "👑"));
+    const badgeSegs = row.segs.filter((g, k) => !(k === 0 || (row.isCap && g.text === "👑")));
+    drawSegs(nameSegs, colX + colPad, rowTop + 22);
+    drawSegs(badgeSegs, colX + colPad, rowTop + rowStep - 22);
    }
-
-   if(p.isGuest){
-    const gw = canvasPill(ctx, cx, midY, "게스트", "rgba(255,139,53,.24)", "#ffb27a", 16, 800);
-    cx += gw + 6;
-   }
-
-   const pinfo = positionInfo(p.position);
-   const w1 = canvasPill(ctx, cx, midY, p.position, pinfo.bg, pinfo.fg, 16, 800);
-   cx += w1 + 6;
-
-   py += rowH;
   });
 
-  y += blockH + teamGap;
+  /* 선호 포지션 요약 (컬럼 하단) */
+  ctx.strokeStyle = "#2a3a50";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(colX + colPad, y + summaryDividerY);
+  ctx.lineTo(colX + colW - colPad, y + summaryDividerY);
+  ctx.stroke();
+
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = `800 ${summaryLabelFont}px ${FONT}`;
+  ctx.textAlign = "left";
+  ctx.fillText("선호 포지션 구성", colX + colPad, y + summaryLabelY);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = `700 ${summaryLineFont}px ${FONT}`;
+  td.lines.forEach((line, k) => {
+   ctx.fillText(line, colX + colPad, y + summaryLinesTop + k * summaryLineH);
+  });
  });
 
+ /* ── 4) 푸터 (전체 폭) ── */
  ctx.fillStyle = "#64748b";
  ctx.font = `600 14px ${FONT}`;
  ctx.textAlign = "left";
@@ -3601,7 +3742,8 @@ function drawTeamsCanvas(){
  const totalPlayers = generatedTeams.reduce((s,t) => s + t.length, 0);
  const totalGuests = teamsData.reduce((s,td) => s + td.guests, 0);
  const wishStat = wishStatsForTeams(generatedTeams);
- ctx.fillText(`참석 ${totalPlayers}명${totalGuests ? ` (게스트 ${totalGuests})` : ""} · ${teamsData.length}개 팀 자동 편성 · 선호팀 반영 ${wishStat.sat}/${wishStat.total}쌍 · Our Kickers Forever`, pad, H - 30);
+ const footerText = `참석 ${totalPlayers}명${totalGuests ? ` (게스트 ${totalGuests})` : ""} · ${teamsData.length}개 팀 자동 편성 · 선호팀 반영 ${wishStat.sat}/${wishStat.total}쌍 · Our Kickers Forever`;
+ ctx.fillText(canvasFitText(ctx, footerText, W - pad * 2), pad, H - 30);
 
  return canvas;
 }
