@@ -1039,6 +1039,7 @@ let scoreEditId = "";
 let duesSubTab = "monthly";          // monthly | court | ledger
 let duesMonth = "";                   // YYYY-MM
 let duesCourtDate = "";               // YYYY-MM-DD
+let duesCourtDateChosen = false;      // 사용자가 직접 고른 날짜면 자동 기본값으로 덮지 않음
 let courtDraft = null;                // { date, totalFee, includeGuests }
 
 /* ---------- 유틸 ---------- */
@@ -1583,6 +1584,7 @@ onSnapshot(ref, snap => {
  attDraftDate = null;
  courtDraft = null;
  autoPickDate();
+ if(!duesCourtDateChosen) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
  setSyncUI(true, "");
  render();
 }, error => {
@@ -3782,6 +3784,7 @@ function renderDuesLedger(){
 
 function renderDues(){
  if(!duesMonth) duesMonth = currentMonth();
+ if(!duesCourtDateChosen) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
  if(!duesCourtDate) duesCourtDate = nearestUpcomingDate() || attendanceDate || today();
  const monthInput = $("duesMonth");
  if(monthInput && monthInput.value !== duesMonth) monthInput.value = duesMonth;
@@ -3800,6 +3803,7 @@ function onDuesMonthChange(value){
 
 function onDuesCourtDateChange(value){
  duesCourtDate = value || nearestUpcomingDate() || today();
+ duesCourtDateChosen = true;
  courtDraft = null;
  render();
 }
@@ -4112,6 +4116,7 @@ document.addEventListener("click", async e => {
    break;
   case "goDuesCourtDate":
    duesCourtDate = arg || nearestUpcomingDate() || today();
+   duesCourtDateChosen = true;
    courtDraft = null;
    duesSubTab = "court";
    setTab("dues");
