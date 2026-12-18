@@ -300,12 +300,6 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .attendee-head h3{margin:0;font-size:16px}
 .attendee-counts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .attendee-breakdown{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(255,139,53,.15);border:1px solid rgba(255,139,53,.38);color:#fdba74;font-size:11px;font-weight:900;white-space:nowrap}
-.home-attendees-card{padding:13px 14px}
-.home-attendees-card .attendee-head{margin-bottom:8px}
-.home-attendees-card .attendee-head h3{font-size:14px}
-.home-attendee-meta{font-size:11px;font-weight:800;color:#94a3b8;white-space:nowrap}
-.home-attendees-card .attendee-chip{padding:5px 9px;font-size:12px}
-.home-attendees-card .attendee-empty{font-size:12px;padding:7px 9px}
 .attendee-chips{display:flex;flex-wrap:wrap;gap:6px}
 .attendee-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:6px 10px;border-radius:999px;background:#142238;border:1px solid #33465e;color:#f8fafc;font-size:13px;font-weight:800;line-height:1.25}
 .attendee-chip .attendee-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -321,10 +315,6 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .att-status-pill.pending .st-num{color:#e2e8f0}
 .att-status-pill.absent .st-num{color:#f87171}
 .att-status-pill.unvoted .st-num{color:#facc15}
-.home-attendees-card .att-status-bar{gap:5px;margin-bottom:9px}
-.home-attendees-card .att-status-pill{padding:6px 1px;border-radius:10px}
-.home-attendees-card .att-status-pill .st-label{font-size:10px}
-.home-attendees-card .att-status-pill .st-num{font-size:15px}
 .attendees-card .nonvoter-box{margin-top:11px;padding:10px 11px;background:rgba(15,26,43,.55)}
 .attendees-card .nonvoter-head{margin-bottom:6px;font-size:12px;flex-wrap:wrap}
 .nonvoter-head .share-nonvoters-btn{padding:7px 10px;font-size:11px}
@@ -468,10 +458,11 @@ input[type="checkbox"]{width:22px;height:22px;margin:0;padding:0;accent-color:#f
 .peer-attr-name small{color:#94a3b8;font-weight:700;margin-left:5px;font-size:11px}
 .peer-attr-val{font-size:12px;font-weight:800;color:#ffb27a;white-space:nowrap}
 .rate-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.rate-btn{background:#0f1a2b;border:1px solid #3a4c66;color:#64748b;padding:8px 0 6px;border-radius:9px;font-size:16px;font-weight:900;box-shadow:none;line-height:1.1}
-.rate-btn small{display:block;font-size:9px;font-weight:800;color:#94a3b8;margin-top:1px}
-.rate-btn.on{background:rgba(255,139,53,.18);border-color:#ff8b35;color:#ff8b35}
-.rate-btn.on small{color:#ffb27a}
+.rate-btn{background:#0f1a2b;border:1px solid #3a4c66;color:#94a3b8;padding:7px 1px 6px;border-radius:9px;font-size:15px;font-weight:900;box-shadow:none;line-height:1.1;min-width:0}
+.rate-btn .rate-emoji{display:block;font-size:15px;line-height:1.15}
+.rate-btn small{display:block;font-size:8.5px;font-weight:800;color:#94a3b8;margin-top:2px;white-space:nowrap;letter-spacing:-.35px}
+.rate-btn.on{background:rgba(255,139,53,.22);border-color:#ff8b35;color:#ffb27a;box-shadow:0 0 0 1px rgba(255,139,53,.25)}
+.rate-btn.on small{color:#ffd7b0}
 
 /* ---------- Toast & Bottom Nav ---------- */
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#e2e8f0;color:#0f172a;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:all .22s ease;z-index:60;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -729,6 +720,13 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
  .st-btn{padding:6px 6px;font-size:10px}
  .progress-ring{width:70px;height:70px}
 }
+
+/* 정보 다이어트 · 접기 토글 */
+.section-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1b293d;border:1px solid #2c3b50;border-radius:14px;padding:12px 14px;margin-bottom:13px;color:#e2e8f0;font-size:13.5px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.12);text-align:left}
+.section-toggle .toggle-caret{flex:none;color:#ff963f;font-size:14px;font-weight:900}
+.section-toggle[aria-expanded="true"]{border-color:rgba(255,139,53,.45)}
+.section-toggle.in-card{margin:0 0 10px;background:#142238;border-color:#33465e;border-radius:11px;padding:10px 12px;box-shadow:none;font-size:13px}
+.peer-scale-note{background:#0f1a2b;border:1px solid #24344a;border-radius:10px;padding:8px 10px;margin:0 0 11px;font-size:11.5px;font-weight:800;color:#cbd5e1;line-height:1.55;text-align:center}
 </style>
 </head>
 
@@ -789,14 +787,54 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
 
 <!-- ================= HOME ================= -->
 <section id="page-home" class="page">
+ <div class="card myname-card hidden" id="myNameSetupHome"></div>
  <div class="notice-card hidden" id="homeNotice"></div>
  <div class="sync-banner hidden" id="syncErrorBanner" role="alert"></div>
 
- <div class="card myname-card hidden" id="myNameSetupHome"></div>
+ <div class="card hero-card" id="upcomingCard"></div>
 
- <div class="card attendees-card home-attendees-card hidden" id="homeAttendingPreview" aria-live="polite"></div>
+ <div class="card" id="seasonCard">
+  <div class="season-head">
+   <div class="season-title">자체전 시즌 요약</div>
+   <div class="muted" id="homeSeasonLabel">-</div>
+  </div>
+  <div class="ring-row">
+   <div class="ring ring-stat played"><div class="ring-disc"><b id="homeMatches">0</b></div><span>총 경기</span></div>
+   <div class="ring ring-stat goals"><div class="ring-disc"><b id="homeGoals">0</b></div><span>총 득점</span></div>
+   <div class="ring ring-stat assists"><div class="ring-disc"><b id="homeAssists">0</b></div><span>총 도움</span></div>
+   <div class="ring ring-stat members"><div class="ring-disc"><b id="homeMembers">0</b></div><span>정회원</span></div>
+  </div>
+  <div class="recent-scrimmage" id="homeRecentScrimmage"></div>
+ </div>
 
- <div class="card" id="calendarCard">
+ <div class="quick-grid">
+  <button class="quick-btn" data-act="goTab" data-arg="attendance">
+   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg></span>
+   출석관리
+  </button>
+  <button class="quick-btn" data-act="goTab" data-arg="teams">
+   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg></span>
+   팀 배정
+  </button>
+  <button class="quick-btn" data-act="goTab" data-arg="records">
+   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v3H9z"/><path d="M9 12h6M9 16h4"/></svg></span>
+   경기기록
+  </button>
+  <button class="quick-btn" data-act="goTab" data-arg="stats">
+   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M11 20V5M17 20v-9M3 20h18"/></svg></span>
+   통계
+  </button>
+  <button class="quick-btn" data-act="openDues">
+   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M2.5 10h19"/><circle cx="17" cy="14.5" r="1.2"/></svg></span>
+   회비 관리
+  </button>
+ </div>
+
+ <button class="section-toggle" id="homeCalendarToggle" data-act="toggleHomeCalendar" aria-expanded="false" aria-controls="calendarCard">
+  <span>📅 전체 경기 일정 · 등록</span>
+  <span class="toggle-caret" id="homeCalendarCaret" aria-hidden="true">▾</span>
+ </button>
+ <div class="card hidden" id="calendarCard">
   <div class="cal-head">
    <div class="cal-title-wrap">
     <h3>📅 경기 일정 캘린더</h3>
@@ -839,45 +877,6 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
   </div>
  </div>
 
- <div class="card hero-card" id="upcomingCard"></div>
-
- <div class="quick-grid">
-  <button class="quick-btn" data-act="goTab" data-arg="attendance">
-   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg></span>
-   출석관리
-  </button>
-  <button class="quick-btn" data-act="goTab" data-arg="teams">
-   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg></span>
-   팀 배정
-  </button>
-  <button class="quick-btn" data-act="goTab" data-arg="records">
-   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v3H9z"/><path d="M9 12h6M9 16h4"/></svg></span>
-   경기기록
-  </button>
-  <button class="quick-btn" data-act="goTab" data-arg="stats">
-   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M11 20V5M17 20v-9M3 20h18"/></svg></span>
-   통계
-  </button>
-  <button class="quick-btn" data-act="openDues">
-   <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M2.5 10h19"/><circle cx="17" cy="14.5" r="1.2"/></svg></span>
-   회비 관리
-  </button>
- </div>
-
- <div class="card" id="seasonCard">
-  <div class="season-head">
-   <div class="season-title">자체전 시즌 요약</div>
-   <div class="muted" id="homeSeasonLabel">-</div>
-  </div>
-  <div class="ring-row">
-   <div class="ring ring-stat played"><div class="ring-disc"><b id="homeMatches">0</b></div><span>총 경기</span></div>
-   <div class="ring ring-stat goals"><div class="ring-disc"><b id="homeGoals">0</b></div><span>총 득점</span></div>
-   <div class="ring ring-stat assists"><div class="ring-disc"><b id="homeAssists">0</b></div><span>총 도움</span></div>
-   <div class="ring ring-stat members"><div class="ring-disc"><b id="homeMembers">0</b></div><span>정회원</span></div>
-  </div>
-  <div class="recent-scrimmage" id="homeRecentScrimmage"></div>
- </div>
-
  <div class="card onboarding hidden" id="homeOnboarding"></div>
 
  <button class="members-link" data-act="openMembers">
@@ -909,10 +908,16 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
  <div class="card" id="guestCard">
   <h3>👥 게스트 추가 <span class="badge guest">해당 날짜</span></h3>
   <div class="muted" id="guestDateLabel" style="margin-bottom:9px">-</div>
-  <input id="guestName" placeholder="게스트 이름" maxlength="20">
-  <button class="primary" data-act="addGuest" style="width:100%">게스트 추가</button>
+  <button class="section-toggle in-card" id="guestFormToggle" data-act="toggleGuestForm" aria-expanded="false" aria-controls="guestForm">
+   <span>＋ 게스트 추가</span>
+   <span class="toggle-caret" id="guestFormCaret" aria-hidden="true">▾</span>
+  </button>
+  <div id="guestForm" class="hidden">
+   <input id="guestName" placeholder="게스트 이름" maxlength="20">
+   <button class="primary" data-act="addGuest" style="width:100%">게스트 추가</button>
+   <div class="muted" style="margin-top:8px">정회원 명단·통계 제외 · 이 날짜 팀 편성에만 반영</div>
+  </div>
   <div id="guestList" style="margin-top:10px"></div>
-  <div class="muted" style="margin-top:8px">정회원 명단·통계 제외 · 이 날짜 팀 편성에만 반영</div>
  </div>
 </section>
 
@@ -1006,7 +1011,11 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
  </div>
 
  <div id="recordsMatchesPane">
-  <div class="card" id="matchAddCard">
+  <button class="section-toggle" id="matchFormToggle" data-act="toggleMatchForm" aria-expanded="false" aria-controls="matchAddCard">
+   <span>＋ 새 경기 등록</span>
+   <span class="toggle-caret" id="matchFormCaret" aria-hidden="true">▾</span>
+  </button>
+  <div class="card hidden" id="matchAddCard">
    <h3>경기 등록</h3>
    <input type="date" id="matchDate">
    <input id="matchTitle" placeholder="경기명 (예: 정기 풋살)">
@@ -1025,7 +1034,11 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
    <button class="primary" data-act="addMatch" style="width:100%">경기 등록</button>
   </div>
 
-  <div class="card" id="officialRecordCard">
+  <button class="section-toggle" id="officialFormToggle" data-act="toggleOfficialForm" aria-expanded="false" aria-controls="officialRecordCard">
+   <span>＋ 공식 기록 추가</span>
+   <span class="toggle-caret" id="officialFormCaret" aria-hidden="true">▾</span>
+  </button>
+  <div class="card hidden" id="officialRecordCard">
    <h3>공식 기록 추가</h3>
    <div class="muted" style="margin-bottom:10px">관리자가 경기별 득점·도움·MOM(Man of the Match)을 직접 기록합니다.</div>
    <div class="row">
@@ -1085,8 +1098,8 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
  <div class="seg-tabs">
   <button data-act="statsSub" data-arg="personal" class="active">개인 통계</button>
   <button data-act="statsSub" data-arg="ranking">시즌 랭킹</button>
-  <button data-act="statsSub" data-arg="peer">동료 평가</button>
   <button data-act="statsSub" data-arg="attendance">출석 통계</button>
+  <button data-act="statsSub" data-arg="peer">동료 칭찬</button>
  </div>
 
  <div id="statsPersonalPane">
@@ -1094,9 +1107,6 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
    <label class="label">선수 선택</label>
    <select id="statsMember"></select>
    <div id="personalSummary"></div>
-  </div>
-  <div class="card">
-   <div id="radarCard"></div>
   </div>
   <div class="card">
    <h3>경기별 기록</h3>
@@ -1118,17 +1128,16 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
 
  <div id="statsPeerPane" class="hidden">
   <div class="card">
-   <h3>⭐ 동료 평가 <span class="badge">긍정 지표</span></h3>
-   <div class="muted" style="margin-bottom:10px">같은 팀원의 강점을 5가지 긍정 지표(슈팅·연계·돌파·수비·활동량)로 1~5점 평가해 주세요. 여러 명이 평가하면 평균이 오각형 레이더 차트로 표시됩니다. 본인은 평가할 수 없습니다.</div>
-   <label class="label">내 이름 (평가자)</label>
-   <select id="peerEvaluator"></select>
+   <h3>🌟 동료 장점 칭찬 (본인 제외 · 강점만 칭찬해요)</h3>
+   <div class="muted" style="margin-bottom:10px">같은 팀원의 강점을 5가지 긍정 지표(슈팅·연계·돌파·수비·활동량)로 칭찬해 주세요. 단점 평가는 없어요. 본인은 칭찬 대상에서 제외됩니다.</div>
+   <div class="peer-scale-note">1: 👍 좋음 · 2: 👏 잘함 · 3: ⭐ 뛰어남 · 4: ⚡ 에이스 · 5: 🔥 팀 최고!</div>
    <div class="my-name-bar" id="peerMyName"></div>
-   <label class="label">평가할 팀원 (대상 · 본인 제외)</label>
+   <label class="label">칭찬할 팀원 (본인 제외)</label>
    <select id="peerTarget"></select>
    <div id="peerForm"></div>
-   <button class="primary" data-act="savePeerRating" style="width:100%;margin-top:4px">동료 평가 저장</button>
+   <button class="primary" id="peerSaveBtn" data-act="savePeerRating" style="width:100%;margin-top:4px">동료 칭찬 저장</button>
   </div>
-  <div class="card">
+  <div class="card" id="peerSummaryCard">
    <div id="peerTargetSummary"></div>
   </div>
  </div>
@@ -1169,7 +1178,11 @@ input[type="checkbox"].wishCheck:checked{background-color:#ff8b35;border-color:#
   <span>💰 회비 관리 · 연 회비 / 구장비·게스트 정산 / 팀 공금 장부</span>
   <span>→</span>
  </button>
- <div class="card" id="memberAddCard">
+ <button class="section-toggle hidden" id="memberFormToggle" data-act="toggleMemberForm" aria-expanded="false" aria-controls="memberAddCard">
+  <span>＋ 회원 등록</span>
+  <span class="toggle-caret" id="memberFormCaret" aria-hidden="true">▾</span>
+ </button>
+ <div class="card hidden" id="memberAddCard">
   <h3>회원 등록</h3>
   <input id="memberName" placeholder="이름" maxlength="20">
   <button class="primary" data-act="addMember" style="width:100%">회원 등록</button>
@@ -1401,6 +1414,16 @@ const PEER_ATTRIBUTES = [
  { key:"defense", label:"수비", sub:"수비·압박" },
  { key:"stamina", label:"활동량", sub:"활동량·투지" }
 ];
+/* 동료 장점 칭찬 — 오직 긍정 척도만 (부정/단점 프레임 없음) */
+const PEER_SCALE = [
+ { n:1, emoji:"👍", label:"좋음" },
+ { n:2, emoji:"👏", label:"잘함" },
+ { n:3, emoji:"⭐", label:"뛰어남" },
+ { n:4, emoji:"⚡", label:"에이스" },
+ { n:5, emoji:"🔥", label:"팀 최고!" }
+];
+function peerScaleFor(n){ const v = Number(n); return PEER_SCALE.find(s => s.n === v) || null; }
+function peerScaleLabel(n){ const s = peerScaleFor(n); return s ? `${s.emoji} ${s.label}` : ""; }
 /* 클럽 조끼 색깔 고정: 2팀 = 형광·하양 / 3팀 = 형광·하양·주황 */
 const TEAM_STYLES = [
  { name:"형광팀", short:"형광", color:"형광", main:"#c8f900", accent:"#a3e635", fg:"#1a1206", cls:"t0", letter:"형광", badge:"vest-neon" },
@@ -1477,6 +1500,13 @@ let calMonth = new Date().getMonth();
 let calSelectedDate = "";
 let calFormOpen = false;
 let calEditingId = "";
+
+/* 정보 다이어트: 홈 캘린더·보조 생성 폼은 기본 접힘 */
+let homeCalendarOpen = false;   // 홈 '전체 경기 일정 · 등록' 펼침 여부
+let guestFormOpen = false;      // 출석 탭 게스트 추가 폼
+let matchFormOpen = false;      // 기록 탭 새 경기 등록 폼
+let officialFormOpen = false;   // 기록 탭 공식 기록 추가 폼
+let memberFormOpen = false;     // 팀 운영 회원 등록 폼 (회원 0명일 땐 항상 펼침)
 
 /* 자체전 결과 입력 · 회비 관리 */
 let scoreEditId = "";
@@ -2290,7 +2320,7 @@ function pickPreferredId(list, currentId){
  return "";
 }
 
-/* 세 화면(선호팀·동료 평가·기록 제보)의 '내 이름' 표시 — 로그인한 계정 기준 */
+/* 세 화면(선호팀·동료 칭찬·기록 제보)의 '내 이름' 표시 — 로그인한 계정 기준 */
 function renderMyNameBars(){
  const me = myIdentityMember();
  ["wishMyName","peerMyName"].forEach(id => {
@@ -2534,7 +2564,7 @@ function normalizePeerRatings(raw){
  const byKey = new Map();
  arr.forEach(r => {
   if(!r || !r.targetId || !r.evaluatorId) return;
-  if(String(r.targetId) === String(r.evaluatorId)) return; // 본인 평가는 무시
+  if(String(r.targetId) === String(r.evaluatorId)) return; // 본인 칭찬은 데이터에서도 무시
   const rec = { targetId:String(r.targetId), evaluatorId:String(r.evaluatorId), updatedAt:String(r.updatedAt || "") };
   for(const a of PEER_ATTRIBUTES){
    const v = ratingValue(r[a.key]);
@@ -2762,6 +2792,7 @@ async function change(fn){
    if(!Array.isArray(d.teamAssignments)) d.teamAssignments = [];
    if(!Array.isArray(d.submissions)) d.submissions = [];
    if(!Array.isArray(d.peerRatings)) d.peerRatings = [];
+   else d.peerRatings = normalizePeerRatings(d.peerRatings); // 본인 칭찬(evaluator===target)은 저장 전에도 제거
    if(!d.momVotes || typeof d.momVotes !== "object" || Array.isArray(d.momVotes)) d.momVotes = {};
    else d.momVotes = normalizeMomVotes(d.momVotes);
    d.matchFeedback = normalizeMatchFeedback(d.matchFeedback);
@@ -2820,6 +2851,13 @@ onSnapshot(ref, snap => {
 /* ---------- 탭 이동 ---------- */
 function setTab(tab){
  activeTab = tab;
+ /* 다른 탭에 들어올 땐 보조 폼·홈 캘린더를 기본 접힘 상태로 되돌려 화면을 깔끔하게
+    (깊은 링크 goCalendar/goGuests 는 setTab 뒤에 필요한 폼만 다시 펼침) */
+ homeCalendarOpen = false;
+ guestFormOpen = false;
+ matchFormOpen = false;
+ officialFormOpen = false;
+ memberFormOpen = false;
  document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== "page-" + tab));
  window.scrollTo(0, 0);
  render();
@@ -3249,8 +3287,6 @@ function renderHome(){
    <div class="up-empty">등록된 예정 경기가 없습니다.</div>
    <button class="cta" data-act="goAttendance" data-arg="${todayStr}">출석 체크하기</button>`;
  }
-
- renderHomeAttendingPreview();
 }
 
 /* =========================================================
@@ -3409,8 +3445,7 @@ async function deleteMatchById(id, confirmMsg){
 function renderMembers(){
  $("memberCount").textContent = `${(data.members || []).length} / 32명`;
  const canAdminUI = !adminUIHidden();
- const addCard = $("memberAddCard");
- if(addCard) addCard.classList.toggle("hidden", !canAdminUI);
+ syncMemberFormUI();
  const list = $("memberList");
  if(!data.members.length){
   list.innerHTML = `<div class="empty">등록된 회원이 없습니다.<br>위에서 첫 회원을 등록해 보세요.</div>`;
@@ -3796,29 +3831,8 @@ function renderAttendingSummary(date, draft, extra){
   ${nvBox}`;
 }
 
-/* 홈: 다음 경기 4상태 요약 + 현재 참석자 미리보기 */
-function renderHomeAttendingPreview(){
- const el = $("homeAttendingPreview");
- if(!el) return;
- const upcoming = nearestUpcomingMatch();
- if(!upcoming){
-  el.classList.add("hidden");
-  el.innerHTML = "";
-  return;
- }
- const info = attendingSummaryPlayers(upcoming.date);
- const c = attendanceStatusSummary(upcoming.date);
- const breakdown = info.guests.length
-  ? `<span class="attendee-breakdown">정회원 ${info.members.length} · 게스트 ${info.guests.length}</span>`
-  : "";
- const body = info.total
-  ? attendeeChipsHTML(info)
-  : `<div class="attendee-empty">아직 참석자가 없습니다</div>`;
- el.classList.remove("hidden");
- el.innerHTML = `${attStatusBarHTML(c)}
-  <div class="attendee-head"><h3>✅ 현재 참석자 (${info.total}명)</h3><div class="attendee-counts">${breakdown}<span class="home-attendee-meta">다음 경기 · ${escapeHTML(chipDateLabel(upcoming.date))}</span></div></div>
-  ${body}`;
-}
+/* 홈에는 참석자 명단 미리보기를 두지 않는다 — 명단은 출석 탭 상단이 유일한 자리,
+   홈은 다음 경기 카드의 4상태 카운트만 보여준다 (정보 다이어트) */
 
 function renderAttendance(){
  const date = attendanceDate;
@@ -3883,6 +3897,50 @@ function renderAttendance(){
  renderRosterConfirmCard(date);
 }
 
+/* ---------- 정보 다이어트: 1줄 토글로 접기/펼치기 ---------- */
+function setCollapseState(btnId, caretId, open){
+ const btn = $(btnId);
+ if(btn && btn.setAttribute) btn.setAttribute("aria-expanded", open ? "true" : "false");
+ const caret = $(caretId);
+ if(caret) caret.textContent = open ? "▴" : "▾";
+}
+function syncGuestFormUI(){
+ const form = $("guestForm");
+ if(form) form.classList.toggle("hidden", !guestFormOpen);
+ setCollapseState("guestFormToggle", "guestFormCaret", guestFormOpen);
+}
+function syncMemberFormUI(){
+ const canAdminUI = !adminUIHidden();
+ const count = (data.members || []).length;
+ const open = count === 0 || memberFormOpen; // 회원 0명 땐 첫 등록을 위해 펼쳐 둠
+ const addCard = $("memberAddCard");
+ if(addCard) addCard.classList.toggle("hidden", !canAdminUI || !open);
+ const toggle = $("memberFormToggle");
+ if(toggle) toggle.classList.toggle("hidden", !canAdminUI || count === 0);
+ setCollapseState("memberFormToggle", "memberFormCaret", open);
+}
+function syncCollapseUI(){
+ const hiddenAdmin = adminUIHidden();
+ const calCard = $("calendarCard");
+ if(calCard) calCard.classList.toggle("hidden", !homeCalendarOpen);
+ setCollapseState("homeCalendarToggle", "homeCalendarCaret", homeCalendarOpen);
+
+ const matchCard = $("matchAddCard");
+ if(matchCard) matchCard.classList.toggle("hidden", hiddenAdmin || !matchFormOpen);
+ const matchToggle = $("matchFormToggle");
+ if(matchToggle) matchToggle.classList.toggle("hidden", hiddenAdmin);
+ setCollapseState("matchFormToggle", "matchFormCaret", matchFormOpen);
+
+ const officialCard = $("officialRecordCard");
+ if(officialCard) officialCard.classList.toggle("hidden", hiddenAdmin || !officialFormOpen);
+ const officialToggle = $("officialFormToggle");
+ if(officialToggle) officialToggle.classList.toggle("hidden", hiddenAdmin);
+ setCollapseState("officialFormToggle", "officialFormCaret", officialFormOpen);
+
+ syncGuestFormUI();
+ syncMemberFormUI();
+}
+
 /* ---------- 해당 날짜 게스트 목록 UI ---------- */
 function renderGuests(date){
  const guests = guestsFor(date);
@@ -3890,6 +3948,7 @@ function renderGuests(date){
  if(label){
   label.innerHTML = `<b>${escapeHTML(formatDateKo(date))}</b> · 게스트 <b class="orange">${guests.length}명</b>`;
  }
+ syncGuestFormUI();
  const list = $("guestList");
  if(!list) return;
  list.innerHTML = guests.length
@@ -5885,7 +5944,6 @@ function renderStats(){
  if(!data.members.length){
   sel.innerHTML = `<option value="">회원 없음</option>`;
   $("personalSummary").innerHTML = `<div class="empty">회원을 먼저 등록하세요.</div>`;
-  $("radarCard").innerHTML = `<div class="empty">회원을 등록하면 동료 평가 오각형이 표시됩니다.</div>`;
   $("personalMatches").innerHTML = `<div class="empty">등록된 회원이 없습니다.</div>`;
  }else{
   if(!data.members.some(m => m.id === statsMemberId)) statsMemberId = data.members[0].id;
@@ -5918,7 +5976,6 @@ function renderPersonalStats(){
  const m = (data.members || []).find(x => x.id === statsMemberId);
  if(!m){
   $("personalSummary").innerHTML = `<div class="empty">회원을 선택하세요.</div>`;
-  $("radarCard").innerHTML = `<div class="empty">회원을 선택하면 동료 평가 오각형이 표시됩니다.</div>`;
   $("personalMatches").innerHTML = `<div class="empty">기록이 없습니다.</div>`;
   return;
  }
@@ -5954,7 +6011,7 @@ function renderPersonalStats(){
    <div class="stat-mini"><span>공격 포인트</span><b>${st.attack}<small>P</small></b><em>골+도움</em></div>
   </div>`;
 
- renderRadarSection($("radarCard"), m, { title:"⭐ 동료 평가 오각형", showRateButton:true });
+ /* 개인 통계는 SVG 진행률 링 + 개인 스탯 + 경기별 기록만 — 동료 칭찬 오각형은 '동료 칭찬' 탭으로 분리 */
 
  const recs = (data.records || [])
   .filter(r => r && r.memberId === m.id)
@@ -5976,7 +6033,7 @@ function renderPersonalStats(){
   : `<div class="empty">경기 기록이 없습니다.</div>`;
 }
 
-/* ---------- 동료 평가 & 오각형 레이더 ---------- */
+/* ---------- 동료 장점 칭찬 & 오각형 레이더 ---------- */
 function peerRatingsFor(targetId){
  return (data.peerRatings || []).filter(r => r && r.targetId === targetId && r.evaluatorId !== targetId);
 }
@@ -6006,7 +6063,7 @@ function buildRadarSvg(avg){
  const W = 340, H = 300, cx = 170, cy = 150, R = 92, n = PEER_ATTRIBUTES.length;
  const angleAt = i => (-Math.PI / 2) + i * (2 * Math.PI / n);
  const pt = (i, ratio) => [cx + Math.cos(angleAt(i)) * R * ratio, cy + Math.sin(angleAt(i)) * R * ratio];
- let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="동료 평가 오각형 레이더 차트" xmlns="http://www.w3.org/2000/svg">`;
+ let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="동료 장점 오각형 레이더 차트" xmlns="http://www.w3.org/2000/svg">`;
  for(let lvl = 5; lvl >= 1; lvl--){
   const pts = Array.from({ length:n }, (_, i) => pt(i, lvl / 5).map(v => v.toFixed(1)).join(",")).join(" ");
   out += `<polygon points="${pts}" fill="${lvl === 5 ? "rgba(15,26,43,.55)" : "none"}" stroke="${lvl === 5 ? "#3a4c66" : "#26364a"}" stroke-width="${lvl === 5 ? 1.4 : 1}"/>`;
@@ -6047,25 +6104,25 @@ function renderRadarSection(el, member, opts){
  if(!el) return;
  const o = opts || {};
  if(!member){
-  el.innerHTML = `<div class="empty">회원을 선택하면 동료 평가 오각형이 표시됩니다.</div>`;
+  el.innerHTML = `<div class="empty">회원을 선택하면 동료 장점 오각형이 표시됩니다.</div>`;
   return;
  }
  const avg = peerAverageFor(member.id);
- const title = o.title || "⭐ 동료 평가 오각형";
+ const title = o.title || "⭐ 동료 장점 오각형";
  const attrsHtml = PEER_ATTRIBUTES.map(a =>
   `<div class="radar-attr"><b>${avg.count ? (avg.avgs[a.key] || 0).toFixed(1) : "-"}</b><span>${escapeHTML(a.label)}</span></div>`
  ).join("");
  el.innerHTML = `
   <div class="radar-head">
    <h3 style="margin:0">${escapeHTML(title)}</h3>
-   ${avg.count ? `<span class="radar-badge">${avg.count}명 참여 평균</span>` : `<span class="badge">평가 대기</span>`}
+   ${avg.count ? `<span class="radar-badge">${avg.count}명 참여 평균</span>` : `<span class="badge">칭찬 대기</span>`}
   </div>
   <div class="radar-wrap">${buildRadarSvg(avg)}</div>
   ${avg.count
    ? `<div class="radar-attrs">${attrsHtml}</div>
       <div class="muted" style="text-align:center;margin-top:8px">${escapeHTML(member.name)} 선수 · 종합 평균 <b class="orange">${avg.overall.toFixed(1)}</b> / 5.0 · ${avg.count}명 참여 평균</div>`
-   : `<div class="radar-empty-txt">아직 ${escapeHTML(member.name)} 선수에 대한 동료 평가가 없습니다.<br>팀원의 강점을 평가해 첫 오각형을 채워 주세요.</div>`}
-  ${o.showRateButton === false ? "" : `<button class="${avg.count ? "secondary" : "primary"}" data-act="goPeerRate" data-arg="${escapeHTML(member.id)}" style="width:100%;margin-top:10px">⭐ ${escapeHTML(member.name)} 선수 평가하기</button>`}`;
+   : `<div class="radar-empty-txt">아직 ${escapeHTML(member.name)} 선수에 대한 동료 칭찬이 없습니다.<br>팀원의 강점을 칭찬해 첫 오각형을 채워 주세요.</div>`}
+  ${o.showRateButton === false ? "" : `<button class="${avg.count ? "secondary" : "primary"}" data-act="goPeerRate" data-arg="${escapeHTML(member.id)}" style="width:100%;margin-top:10px">⭐ ${escapeHTML(member.name)} 선수 칭찬하기</button>`}`;
 }
 
 function peerDraftForPair(evaluatorId, targetId){
@@ -6084,33 +6141,49 @@ function ensurePeerDraft(){
  return peerDraft;
 }
 
+/* 동료 장점 칭찬(본인 제외 · 강점만) — 평가자는 항상 로그인한 본인(myMemberId) */
 function renderPeerPane(){
  const members = data.members || [];
- const evSel = $("peerEvaluator");
  const tgSel = $("peerTarget");
  const form = $("peerForm");
  const sum = $("peerTargetSummary");
- if(!evSel || !tgSel || !form || !sum) return;
+ const sumCard = $("peerSummaryCard");
+ const saveBtn = $("peerSaveBtn");
+ if(!tgSel || !form || !sum) return;
+
+ const me = myIdentityMember();
+ peerEvaluatorId = me ? me.id : ""; // 평가자는 로그인 계정 고정 — 다른 이름으로 바꿀 수 없음
 
  if(!members.length){
-  evSel.innerHTML = `<option value="">회원 없음</option>`;
+  peerTargetId = "";
   tgSel.innerHTML = `<option value="">회원 없음</option>`;
-  form.innerHTML = `<div class="empty">동료 평가를 하려면 먼저 회원을 등록하세요.</div>`;
+  form.innerHTML = `<div class="empty">동료 장점 칭찬을 하려면 먼저 회원을 등록하세요.</div>`;
+  if(saveBtn) saveBtn.classList.add("hidden");
+  if(sumCard) sumCard.classList.add("hidden");
   sum.innerHTML = "";
   return;
  }
 
- if(!members.some(m => m.id === peerEvaluatorId)) peerEvaluatorId = pickPreferredId(members, "") || members[0].id;
- evSel.innerHTML = members.map(m =>
-  `<option value="${escapeHTML(m.id)}" ${m.id === peerEvaluatorId ? "selected" : ""}>${escapeHTML(m.name)}</option>`
- ).join("");
+ if(!me){
+  peerTargetId = "";
+  peerDraftKey = "";
+  tgSel.innerHTML = `<option value="">로그인 후 선택할 수 있어요</option>`;
+  form.innerHTML = `<div class="empty">🔐 로그인 후 팀원의 장점을 칭찬할 수 있어요.<br>본인은 칭찬 대상에서 제외됩니다.<br><button class="primary small" data-act="goLogin" style="margin-top:8px">홈에서 로그인하기</button></div>`;
+  if(saveBtn) saveBtn.classList.add("hidden");
+  if(sumCard) sumCard.classList.add("hidden");
+  sum.innerHTML = "";
+  return;
+ }
 
- const candidates = members.filter(m => m.id !== peerEvaluatorId);
+ /* 본인(myMemberId)은 칭찬 대상에서 완전히 제외 */
+ const candidates = members.filter(m => m && m.id !== me.id);
  if(!candidates.some(m => m.id === peerTargetId)) peerTargetId = candidates.length ? candidates[0].id : "";
 
  if(!candidates.length){
-  tgSel.innerHTML = `<option value="">평가할 다른 팀원 없음</option>`;
-  form.innerHTML = `<div class="empty">본인 외에 평가할 팀원이 없습니다.</div>`;
+  tgSel.innerHTML = `<option value="">칭찬할 다른 팀원 없음</option>`;
+  form.innerHTML = `<div class="empty">본인 외에 칭찬할 팀원이 없습니다.</div>`;
+  if(saveBtn) saveBtn.classList.add("hidden");
+  if(sumCard) sumCard.classList.add("hidden");
   sum.innerHTML = "";
   return;
  }
@@ -6123,54 +6196,64 @@ function renderPeerPane(){
  const saved = peerRatingBy(peerEvaluatorId, peerTargetId);
  form.innerHTML = PEER_ATTRIBUTES.map(a => {
   const cur = Number(draft[a.key]) || 0;
+  const btns = PEER_SCALE.map(s => `<button type="button" class="rate-btn ${cur === s.n ? "on" : ""}" data-act="setPeerScore" data-id="${a.key}" data-arg="${s.n}" aria-label="${escapeHTML(a.label)} ${s.n}점 ${escapeHTML(s.label)}" aria-pressed="${cur === s.n ? "true" : "false"}"><span class="rate-emoji" aria-hidden="true">${s.emoji}</span><small>${s.n} ${escapeHTML(s.label)}</small></button>`).join("");
   return `<div class="peer-attr">
    <div class="peer-attr-head">
     <div class="peer-attr-name">${escapeHTML(a.label)} <small>${escapeHTML(a.sub)}</small></div>
-    <div class="peer-attr-val">${cur ? `${cur}점` : "점수 선택"}${saved ? " · 수정" : ""}</div>
+    <div class="peer-attr-val">${cur ? `${escapeHTML(peerScaleLabel(cur))} ${cur}점` : "강점 선택"}${saved ? " · 수정" : ""}</div>
    </div>
-   <div class="rate-btns">
-    ${[1,2,3,4,5].map(n => `<button type="button" class="rate-btn ${n <= cur ? "on" : ""}" data-act="setPeerScore" data-id="${a.key}" data-arg="${n}" aria-label="${escapeHTML(a.label)} ${n}점" aria-pressed="${n === cur ? "true" : "false"}">★<small>${n}</small></button>`).join("")}
-   </div>
+   <div class="rate-btns">${btns}</div>
   </div>`;
  }).join("");
 
+ if(saveBtn) saveBtn.classList.remove("hidden");
+ if(sumCard) sumCard.classList.remove("hidden");
  const target = members.find(m => m.id === peerTargetId);
- renderRadarSection(sum, target, { title:"📊 현재 오각형", showRateButton:false });
+ renderRadarSection(sum, target, { title:"📊 받은 장점 오각형", showRateButton:false });
 }
 
 function setPeerScore(attrKey, score){
  if(!PEER_ATTRIBUTES.some(a => a.key === attrKey)) return;
- const n = Number(score);
- if(!(n >= 1 && n <= 5)) return;
+ const s = peerScaleFor(score);
+ if(!s) return;
  ensurePeerDraft();
- peerDraft[attrKey] = Math.round(n);
+ peerDraft[attrKey] = s.n;
  renderPeerPane();
 }
 
 async function savePeerRating(){
- const evaluatorId = peerEvaluatorId || ($("peerEvaluator") ? $("peerEvaluator").value : "");
- const targetId = peerTargetId || ($("peerTarget") ? $("peerTarget").value : "");
- if(!evaluatorId || !targetId) return alert("평가자와 평가할 팀원을 선택하세요.");
- if(evaluatorId === targetId) return alert("본인은 스스로 평가할 수 없습니다. 다른 팀원을 선택하세요.");
- if(!memberById(evaluatorId) || !memberById(targetId)) return alert("회원 정보를 찾을 수 없습니다.");
+ /* 로그인한 본인만 칭찬 작성 가능 — 평가자 id는 항상 로그인 계정 */
+ const me = myIdentityMember();
+ if(!me) return alert("로그인 후 동료 장점 칭찬을 남길 수 있어요.");
+ const evaluatorId = me.id;
+ const targetId = String(peerTargetId || ($("peerTarget") ? $("peerTarget").value : ""));
+ if(!targetId) return alert("칭찬할 팀원을 선택하세요.");
+ if(evaluatorId === targetId) return alert("본인은 스스로 칭찬할 수 없습니다. 다른 팀원을 선택하세요.");
+ if(!memberById(targetId)) return alert("회원 정보를 찾을 수 없습니다.");
+
+ peerEvaluatorId = evaluatorId;
+ const key = evaluatorId + ">" + targetId;
+ if(peerDraftKey !== key){ peerDraft = peerDraftForPair(evaluatorId, targetId); peerDraftKey = key; }
+ const draft = peerDraft || {};
  for(const a of PEER_ATTRIBUTES){
-  const v = Number(peerDraft[a.key]);
+  const v = Number(draft[a.key]);
   if(!(v >= 1 && v <= 5)) return alert(`‘${a.label}’ 항목을 1~5점으로 선택하세요.`);
  }
  const payload = { targetId, evaluatorId, updatedAt:new Date().toISOString() };
- PEER_ATTRIBUTES.forEach(a => { payload[a.key] = Math.round(Number(peerDraft[a.key])); });
+ PEER_ATTRIBUTES.forEach(a => { payload[a.key] = Math.round(Number(draft[a.key])); });
 
  let ok = false;
  await change(d => {
   if(!Array.isArray(d.peerRatings)) d.peerRatings = [];
-  if(payload.targetId === payload.evaluatorId) throw new Error("본인은 평가할 수 없습니다.");
-  if(!d.members.some(m => m && m.id === payload.evaluatorId) || !d.members.some(m => m && m.id === payload.targetId)) throw new Error("회원 정보를 찾을 수 없습니다.");
+  if(payload.targetId === payload.evaluatorId) throw new Error("본인은 칭찬할 수 없습니다.");
+  if(!d.members.some(m => m && m.id === payload.evaluatorId)) throw new Error("로그인한 회원 정보를 찾을 수 없습니다.");
+  if(!d.members.some(m => m && m.id === payload.targetId)) throw new Error("회원 정보를 찾을 수 없습니다.");
   const idx = d.peerRatings.findIndex(r => r && r.targetId === payload.targetId && r.evaluatorId === payload.evaluatorId);
   if(idx >= 0) d.peerRatings[idx] = { ...d.peerRatings[idx], ...payload };
   else d.peerRatings.push(payload);
   ok = true;
  });
- if(ok) toast("동료 평가가 저장되었습니다 · 평균에 반영됩니다");
+ if(ok) toast("동료 장점 칭찬이 저장되었습니다 · 평균에 반영됩니다");
 }
 
 function renderRanking(){
@@ -7310,11 +7393,6 @@ function render(){
  renderWishes();
  renderRecordOptions();
  renderMatches();
- const hiddenAdmin = adminUIHidden();
- const matchAddCard = $("matchAddCard");
- if(matchAddCard) matchAddCard.classList.toggle("hidden", hiddenAdmin);
- const officialRecordCard = $("officialRecordCard");
- if(officialRecordCard) officialRecordCard.classList.toggle("hidden", hiddenAdmin);
  renderReports();
  renderStats();
  renderAttendanceStats();
@@ -7324,6 +7402,7 @@ function render(){
  renderMyAttCheck();
  renderAdminBars();
  syncTabsUI();
+ syncCollapseUI();
 }
 
 /* =========================================================
@@ -7375,10 +7454,34 @@ document.addEventListener("click", async e => {
    if(parts[0] && parts[1]){ calYear = parts[0]; calMonth = parts[1] - 1; }
    calSelectedDate = target;
    setTab("home");
+   homeCalendarOpen = true; // 캘린더로 이동할 땐 펼쳐서 보여줌
+   syncCollapseUI();
+   renderCalendar();
    const card = $("calendarCard");
    if(card && card.scrollIntoView) card.scrollIntoView({ behavior:"smooth", block:"start" });
    break;
   }
+  case "toggleHomeCalendar":
+   homeCalendarOpen = !homeCalendarOpen;
+   syncCollapseUI();
+   renderCalendar();
+   break;
+  case "toggleGuestForm":
+   guestFormOpen = !guestFormOpen;
+   syncGuestFormUI();
+   break;
+  case "toggleMatchForm":
+   matchFormOpen = !matchFormOpen;
+   syncCollapseUI();
+   break;
+  case "toggleOfficialForm":
+   officialFormOpen = !officialFormOpen;
+   syncCollapseUI();
+   break;
+  case "toggleMemberForm":
+   memberFormOpen = !memberFormOpen;
+   syncMemberFormUI();
+   break;
 
   /* 달력 */
   case "calPrevMonth":
@@ -7472,6 +7575,8 @@ document.addEventListener("click", async e => {
    attDraft = null;
    attDraftDate = null;
    setTab("attendance");
+   guestFormOpen = true; // 게스트 추가로 바로 이동하므로 폼을 펼쳐둠
+   syncGuestFormUI();
    const card = $("guestCard");
    if(card && card.scrollIntoView) setTimeout(() => card.scrollIntoView({ behavior:"smooth", block:"center" }), 60);
    break;
@@ -7581,11 +7686,8 @@ document.addEventListener("click", async e => {
   case "goPeerRate": {
    const targetId = arg;
    const members = data.members || [];
-   if(targetId && members.some(m => m.id === targetId)){
-    if(!peerEvaluatorId || peerEvaluatorId === targetId){
-     const other = members.find(m => m.id !== targetId);
-     peerEvaluatorId = other ? other.id : "";
-    }
+   const me = myIdentityMember();
+   if(me && targetId && targetId !== me.id && members.some(m => m.id === targetId)){
     peerTargetId = targetId;
     peerDraftKey = "";
    }
@@ -7771,16 +7873,6 @@ function onWishOwnerChange(value){
  renderMyNameBars();
 }
 
-function onPeerEvaluatorChange(value){
- /* 동료 평가 평가자 선택은 로그인 계정(내 이름)을 바꾸지 않는다 */
- const v = String(value || "");
- if(v && memberById(v)) peerEvaluatorId = v;
- if(peerTargetId === peerEvaluatorId) peerTargetId = "";
- peerDraftKey = "";
- renderPeerPane();
- renderMyNameBars();
-}
-
 function onReportMemberChange(){
  /* 기록 제보의 선수 선택은 '누가 골을 넣었나'이므로 내 이름을 바꾸지 않는다 */
  renderMyNameBars();
@@ -7802,10 +7894,11 @@ $("statsMember").addEventListener("change", e => {
  renderPersonalStats();
 });
 
-$("peerEvaluator").addEventListener("change", e => onPeerEvaluatorChange(e.target.value));
-
 $("peerTarget").addEventListener("change", e => {
- peerTargetId = e.target.value;
+ const v = String(e && e.target ? e.target.value || "" : "");
+ /* 로그인한 본인은 칭찬 대상으로 선택할 수 없다 */
+ if(v && v === myMemberId){ renderPeerPane(); return; }
+ peerTargetId = v;
  peerDraftKey = "";
  renderPeerPane();
 });
