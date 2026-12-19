@@ -1,6 +1,6 @@
 {
   "name": "Our Kickers Forever",
-  "short_name": "OKF",
+  "short_name": "Kickers",
   "description": "풋살 클럽 출석 체크 · 자동 팀배정 · 경기 기록 · 통계",
   "start_url": "./",
   "scope": "./",
