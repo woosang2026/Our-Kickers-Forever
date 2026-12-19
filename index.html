@@ -43,7 +43,7 @@ h1,h2,h3,h4{margin:0}
 
 /* ---------- Header ---------- */
 .app-header{
- padding:16px 14px 14px;
+ padding:calc(16px + env(safe-area-inset-top, 0px)) 14px 14px;
  background:linear-gradient(180deg,rgba(7,20,17,.72) 0%,rgba(7,20,17,.42) 48%,rgba(7,20,17,0) 100%);
 }
 .brand{display:flex;align-items:flex-start;gap:11px}
